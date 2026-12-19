@@ -1,0 +1,163 @@
+{
+  "input": "assets/map/huashan/props.alpha.png",
+  "rows": 2,
+  "cols": 2,
+  "threshold": 100,
+  "edge_threshold": 150,
+  "component_mode": "all",
+  "component_padding": 8,
+  "min_component_area": 100,
+  "edge_touch_margin": 0,
+  "accepted": [
+    {
+      "index": 0,
+      "label": "fern",
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        713,
+        551
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        102,
+        115,
+        646,
+        526
+      ],
+      "padded_crop_bbox": [
+        94,
+        107,
+        654,
+        534
+      ],
+      "edge_touch": false,
+      "output_size": [
+        560,
+        427
+      ],
+      "status": "accepted",
+      "image": "assets/map/huashan/props/fern/prop.png"
+    },
+    {
+      "index": 1,
+      "label": "lantern",
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        713,
+        0,
+        1426,
+        551
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        168,
+        82,
+        527,
+        526
+      ],
+      "padded_crop_bbox": [
+        160,
+        74,
+        535,
+        534
+      ],
+      "edge_touch": false,
+      "output_size": [
+        375,
+        460
+      ],
+      "status": "accepted",
+      "image": "assets/map/huashan/props/lantern/prop.png"
+    },
+    {
+      "index": 2,
+      "label": "altar",
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        551,
+        713,
+        1102
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        115,
+        112,
+        634,
+        439
+      ],
+      "padded_crop_bbox": [
+        107,
+        104,
+        642,
+        447
+      ],
+      "edge_touch": false,
+      "output_size": [
+        535,
+        343
+      ],
+      "status": "accepted",
+      "image": "assets/map/huashan/props/altar/prop.png"
+    },
+    {
+      "index": 3,
+      "label": "crystals",
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        713,
+        551,
+        1426,
+        1102
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        127,
+        68,
+        565,
+        460
+      ],
+      "padded_crop_bbox": [
+        119,
+        60,
+        573,
+        468
+      ],
+      "edge_touch": false,
+      "output_size": [
+        454,
+        408
+      ],
+      "status": "accepted",
+      "image": "assets/map/huashan/props/crystals/prop.png"
+    }
+  ],
+  "rejected": [],
+  "edge_touch_props": []
+}

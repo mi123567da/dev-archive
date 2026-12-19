@@ -1,0 +1,6 @@
+{
+  "status": "superseded",
+  "active_manifest": "res://assets/map/mossy-cavern/art-manifest.json",
+  "rollback_manifest": "art-manifest.before-mossy.json",
+  "old_assets_loaded": false
+}

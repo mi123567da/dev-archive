@@ -1,0 +1,665 @@
+{
+  "format": "pishan.district-art.v2",
+  "map_mode": "side_scroll_mode",
+  "visual_model": "parallax_layers",
+  "map_scale": 7.5,
+  "stage_canvas": [
+    1536,
+    1024
+  ],
+  "camera_canvas": [
+    1280,
+    720
+  ],
+  "camera_zoom": 1.1,
+  "camera_chunk_world": [
+    1163.6363636363635,
+    654.5454545454545
+  ],
+  "stage_segment_count": 9,
+  "stage_length_world": 12540.0,
+  "segment_ids": [
+    "camera-00",
+    "camera-01",
+    "camera-02",
+    "camera-03",
+    "camera-04",
+    "camera-05",
+    "camera-06",
+    "camera-07",
+    "camera-08"
+  ],
+  "segmentation": "Camera-width chunks; scenery plates mirror repeat within each district. Existing paths/collisions remain source of truth.",
+  "transition_seconds": 0.65,
+  "hysteresis_source_px": 12,
+  "selection": "First matching source_rect, using actor position; underworld selected by gameplay region. Upper summit overrides east/west. Foothill fallback includes central ancient path.",
+  "districts": [
+    {
+      "id": "underworld",
+      "name": "幽冥 · 紫晶魂河",
+      "region": "underworld",
+      "source_rect": [
+        0,
+        600,
+        1673,
+        1100
+      ],
+      "layers": [
+        {
+          "id": "far",
+          "image": "res://assets/map/youming-08/cavern.png",
+          "parallax": [
+            0.025,
+            0.015
+          ],
+          "display_size": [
+            1600.0,
+            800.0
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -140,
+          "repeat_x": true,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "repeat_mode": "mirror"
+        },
+        {
+          "id": "near",
+          "image": "res://assets/map/huashan-hd/underworld-near-bg.png",
+          "parallax": [
+            0.1,
+            0.03
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -120,
+          "repeat_x": true,
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "repeat_mode": "mirror"
+        }
+      ],
+      "scenery": [
+        {
+          "id": "ym08_soul_dead_roots",
+          "image": "res://assets/map/youming-08/dead-roots.png",
+          "anchor": "soul",
+          "offset": [110.0, -285.0],
+          "width_world": 220.0,
+          "z": -130
+        },
+        {
+          "id": "ym08_soul_cold_fungus",
+          "image": "res://assets/map/youming-08/cold-fungus.png",
+          "anchor": "soul",
+          "offset": [-560.0, -300.0],
+          "width_world": 180.0,
+          "z": -130
+        },
+        {
+          "id": "ym08_portal_seep",
+          "image": "res://assets/map/youming-08/seep.png",
+          "anchor": "underworld_portal",
+          "offset": [-236.0, -165.0],
+          "width_world": 70.0,
+          "z": -130
+        },
+        {
+          "id": "ym08_portal_slime_moss",
+          "image": "res://assets/map/youming-08/slime-moss.png",
+          "anchor": "underworld_portal",
+          "offset": [-473.0, -292.0],
+          "width_world": 200.0,
+          "z": -130
+        }
+      ],
+      "props": [
+        {
+          "id": "soul_rear_crystal",
+          "image": "res://assets/map/huashan/props/crystals/prop.png",
+          "anchor": "soul",
+          "offset": [
+            -310,
+            0
+          ],
+          "height_world": 190,
+          "z": -1,
+          "collision": "none",
+          "occlusion_policy": "behind_actor",
+          "anchor_point": "bottom_center",
+          "repeat": "none"
+        },
+        {
+          "id": "return_soul_lamp",
+          "image": "res://assets/map/mossy-cavern/huashan-oct02/soul-lantern.png",
+          "anchor": "underworld_portal",
+          "offset": [
+            230,
+            0
+          ],
+          "height_world": 170,
+          "z": -1,
+          "collision": "none",
+          "occlusion_policy": "behind_actor",
+          "anchor_point": "bottom_center",
+          "repeat": "none"
+        }
+      ]
+    },
+    {
+      "id": "summit",
+      "name": "山顶 · 月下云海",
+      "region": "mountain",
+      "source_rect": [
+        520,
+        0,
+        1250,
+        220
+      ],
+      "layers": [
+        {
+          "id": "sky",
+          "image": "res://assets/map/huashan-hd/mountain-sky.png",
+          "parallax": [
+            0,
+            0
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -140,
+          "repeat_x": false,
+          "repeat_mode": "mirror",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "far",
+          "image": "res://assets/map/huashan-hd/mountain-far-bg.png",
+          "parallax": [
+            0.035,
+            0.015
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            179.818
+          ],
+          "z": -130,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            0.82,
+            0.9,
+            1,
+            0.88
+          ]
+        },
+        {
+          "id": "mid",
+          "image": "res://assets/map/huashan-hd/mountain-mid-bg.png",
+          "parallax": [
+            0.09,
+            0.03
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            234.545
+          ],
+          "z": -120,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            0.74,
+            0.82,
+            1,
+            0.35
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "summit_incense",
+          "image": "res://assets/map/mossy-cavern/huashan-oct02/incense.png",
+          "anchor": "summit",
+          "offset": [
+            -215,
+            0
+          ],
+          "height_world": 98,
+          "z": -1,
+          "collision": "none",
+          "occlusion_policy": "behind_actor",
+          "anchor_point": "bottom_center",
+          "repeat": "none"
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "name": "西峰炉庭 · 铜火岩谷",
+      "region": "mountain",
+      "source_rect": [
+        0,
+        0,
+        600,
+        470
+      ],
+      "layers": [
+        {
+          "id": "sky",
+          "image": "res://assets/map/huashan-hd/mountain-sky.png",
+          "parallax": [
+            0,
+            0
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -140,
+          "repeat_x": false,
+          "repeat_mode": "mirror",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "far",
+          "image": "res://assets/map/districts_v2/west-forge-far.png",
+          "parallax": [
+            0.055,
+            0.025
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -130,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "mid",
+          "image": "res://assets/map/huashan-hd/mountain-mid-bg.png",
+          "parallax": [
+            0.13,
+            0.05
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            156.364
+          ],
+          "z": -120,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            0.75,
+            0.59,
+            0.52,
+            0.3
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "forge_furnace",
+          "image": "res://assets/map/districts_v2/forge-furnace.png",
+          "anchor": "forge",
+          "offset": [
+            400,
+            0
+          ],
+          "height_world": 255,
+          "z": -1,
+          "collision": "none",
+          "occlusion_policy": "behind_actor",
+          "anchor_point": "bottom_center",
+          "repeat": "none"
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "name": "东峰 · 金霞石林",
+      "region": "mountain",
+      "source_rect": [
+        1100,
+        0,
+        1673,
+        470
+      ],
+      "layers": [
+        {
+          "id": "sky",
+          "image": "res://assets/map/huashan-hd/mountain-sky.png",
+          "parallax": [
+            0,
+            0
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -140,
+          "repeat_x": false,
+          "repeat_mode": "mirror",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "far",
+          "image": "res://assets/map/districts_v2/east-golden-far.png",
+          "parallax": [
+            0.055,
+            0.025
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -130,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "mid",
+          "image": "res://assets/map/huashan-hd/mountain-mid-bg.png",
+          "parallax": [
+            0.12,
+            0.05
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            195.455
+          ],
+          "z": -120,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            0.91,
+            0.8,
+            0.59,
+            0.35
+          ]
+        }
+      ],
+      "scenery": [
+        {
+          "id": "east_bow_pass",
+          "image": "res://assets/map/districts_v2/east-bow-pass.png",
+          "anchor": "bow",
+          "offset": [-690.909, -301.818],
+          "width_world": 1309.091,
+          "z": -114
+        }
+      ],
+      "props": [
+        {
+          "id": "east_shrine",
+          "image": "res://assets/map/mossy-cavern/huashan-oct02/shrine.png",
+          "anchor": "bow",
+          "offset": [
+            -382,
+            0
+          ],
+          "height_world": 166,
+          "base_embed_world": 21,
+          "z": -1,
+          "collision": "none",
+          "occlusion_policy": "behind_actor",
+          "anchor_point": "bottom_center",
+          "repeat": "none"
+        }
+      ]
+    },
+    {
+      "id": "foothill",
+      "name": "山脚 · 青竹庭院",
+      "region": "mountain",
+      "source_rect": [
+        0,
+        0,
+        1673,
+        600
+      ],
+      "layers": [
+        {
+          "id": "sky",
+          "image": "res://assets/map/huashan-hd/mountain-sky.png",
+          "parallax": [
+            0,
+            0
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -140,
+          "repeat_x": false,
+          "repeat_mode": "mirror",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "far",
+          "image": "res://assets/map/huashan-hd/mountain-far-bg.png",
+          "parallax": [
+            0.05,
+            0.025
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "z": -130,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "mid",
+          "image": "res://assets/map/huashan-hd/mountain-mid-bg.png",
+          "parallax": [
+            0.12,
+            0.05
+          ],
+          "display_size": [
+            1350.982,
+            900.655
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0.0,
+            78.182
+          ],
+          "z": -120,
+          "repeat_x": true,
+          "repeat_mode": "mirror",
+          "tint": [
+            0.72,
+            0.88,
+            0.84,
+            0.65
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "central_bamboo",
+          "image": "res://maps/terrain_v2/field_art_2.png",
+          "anchor": "mother_mid",
+          "offset": [
+            -303,
+            0
+          ],
+          "height_world": 127,
+          "base_embed_world": 12,
+          "z": -1,
+          "collision": "none",
+          "occlusion_policy": "behind_actor",
+          "anchor_point": "bottom_center",
+          "repeat": "none"
+        }
+      ]
+    }
+  ],
+  "collision_source": "res://data/painted_collision.json",
+  "collision_mode": "external_unchanged",
+  "shared_platform_library": {
+    "image": "res://assets/map/huashan-hd/path-strip.png",
+    "metadata": "res://assets/map/huashan-hd/path-strip.json",
+    "repeat_policy": "repeat along measured surface distance",
+    "surface_row_px": 28
+  },
+  "separation": "Sky / far / near / props independent. No playable geometry or interactives baked into new backgrounds.",
+  "sources": "sources.json"
+}

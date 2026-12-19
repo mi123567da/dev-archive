@@ -1,0 +1,15 @@
+{
+  "source": "path-strip-raw.png",
+  "crop": [
+    0,
+    386,
+    1536,
+    740
+  ],
+  "surface_row_px": 28,
+  "texture_size": [
+    1536,
+    354
+  ],
+  "policy": "repeat_x; warp along authored surface; root motion/collision unchanged"
+}

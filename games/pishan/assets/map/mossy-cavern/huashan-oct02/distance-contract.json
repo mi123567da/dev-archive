@@ -1,0 +1,15 @@
+{
+  "geometry_sha256": "3f9871f24c684dca7fcc4743b1ed35ced67f20f814af34c0b1322e18bac32d2f",
+  "terrain_source_sha256": "3d6e389336b67d0dc3ccd00ea2eabc0ca2e32062971ea6d6511a2db3b0c0f0d0",
+  "dimensions_px": [
+    4000,
+    2268
+  ],
+  "origin_world": [
+    0,
+    -3400
+  ],
+  "world_units_per_pixel": 3.0,
+  "distance_range": 384,
+  "mask_semantics": "solid union; shading only; actual Polygon2D clips all pixels"
+}

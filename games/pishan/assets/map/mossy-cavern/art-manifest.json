@@ -1,0 +1,464 @@
+{
+  "schema": "pishan.world_art.v2",
+  "artist": "Maaot",
+  "pack": "Mossy Cavern",
+  "source_url": "https://maaot.itch.io/mossy-cavern",
+  "runtime_root": "res://assets/map/mossy-cavern/",
+  "style": "Unified broad-facet painted stone; subdued cold distance; Huashan votive landmarks and biome-specific low accents",
+  "license_record": "source/LICENSE.txt",
+  "original_archive": "source/Mossy Assets.zip",
+  "runtime_assets": {
+    "edge.png": {
+      "source": "Mossy - TileSet.png",
+      "crop": [
+        512,
+        0,
+        1024,
+        180
+      ],
+      "scale": 0.3,
+      "policy": "all exposed polygon edges only, normal sampled against union of terrain solids",
+      "role": "superseded top-leaf extraction, not used"
+    },
+    "stone-fill.png": {
+      "source": "rock.png derived from Mossy - Decorations&Hazards.png",
+      "crop": [
+        430,
+        250,
+        690,
+        390
+      ],
+      "uv_world_scale": 0.9,
+      "shader": "terrain.gdshader",
+      "policy": "Mirrored UV; 130-unit exposed boundary depth fade; actual solid polygon clips all rim pixels"
+    },
+    "column.png": {
+      "source": "Mossy - BackgroundDecoration.png",
+      "crop": [
+        0,
+        0,
+        1100,
+        4096
+      ],
+      "parallax_factors": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "placement": "Three restrained cold-tinted depths; biome column variants used at runtime",
+      "spacing": [
+        890,
+        790,
+        690
+      ]
+    },
+    "rock.png": {
+      "source": "Mossy - Decorations&Hazards.png",
+      "display_heights": [
+        29.9
+      ]
+    },
+    "fern.png": {
+      "source": "Mossy - Decorations&Hazards.png",
+      "display_height": 48,
+      "anchor": "bottom center",
+      "extraction": "largest alpha connected component",
+      "runtime_scale": 0.65
+    },
+    "stalk.png": {
+      "source": "Mossy - Decorations&Hazards.png",
+      "display_height": 28,
+      "anchor": "bottom center",
+      "extraction": "largest alpha connected component",
+      "placement": "Only the foot_root_secret entry; no green reeds in underworld"
+    },
+    "hanging.png": {
+      "source": "Mossy - Hanging Plants.png",
+      "role": "retained for future dressing, not drawn currently"
+    },
+    "rock-edge.png": {
+      "source": "Mossy - TileSet.png",
+      "crop": [
+        512,
+        1280,
+        1024,
+        1536
+      ],
+      "rotation_degrees": 180,
+      "processing": "original alpha retained; inward final 80px alpha fade into shader rock fill",
+      "scale": [
+        0.48,
+        0.36
+      ],
+      "policy": "Legacy source-pack crop retained for rollback, replaced at runtime by three biome strip variants inside exact solid materials",
+      "role": "Source-pack strip retained as rollback source, biome strip variants are sampled in material"
+    }
+  },
+  "geometry_owner": "map_data.gd, collision unchanged",
+  "characters": "unchanged, 24 frames preserved",
+  "old_generated_art": "retained in huashan for rollback, no longer loaded at runtime",
+  "runtime_build": {
+    "spatial_index": "256-unit square buckets covering exact solid and edge AABBs",
+    "boundary_query": "600-unit radius, same distance threshold as original; retain nearest 8 by insertion",
+    "verification": "Historical 2026-10-01 spatial-index proof: 5265 exposed edges/hash1695074236. Current frozen geometry fingerprint and GUI verification are recorded in environment_upgrade_2026_10_02.",
+    "profiling": "Existing PISHAN_PROFILE_ART counters retained; no FPS claim",
+    "rim_policy": "Original nine biome textures remain active: fills in solid shader, rim strips blended within solid polygons, columns in parallax"
+  },
+  "biome_variants": {
+    "origin_type": "AI-generated image, then cropped; not a crop from an author pack",
+    "source_image": "source/ai-biome-atlas-source.png",
+    "source_sha256": "b3f72337859140271d0ab8f77b8e8243efab1c1a796396dd432a901084dfe576",
+    "source_dimensions_px": [
+      1254,
+      1254
+    ],
+    "generation_prompt_status": "Original prompt was not persisted; the brief below is a paraphrase from the task handoff, not the original prompt.",
+    "reconstruction_brief": "Create a unified hand-painted cave-rock style, informed by the user-selected Maaot Mossy Cavern and same-author DarkCave references. Supply a 3 by 3 atlas: rows foothill gray stone with sparse moss, summit blue-gray stone, underworld dark violet crystal stone; columns exposed rim strip, repeatable rock face fill, natural rock pillar. No Yoge runtime assets.",
+    "style_references": [
+      {
+        "author": "Maaot",
+        "pack": "Mossy Cavern",
+        "role": "User-selected visual reference; original files remain separately attributed in source."
+      },
+      {
+        "author": "Maaot",
+        "pack": "DarkCave",
+        "role": "User-selected same-author reference, retained under assets/map/_references."
+      }
+    ],
+    "source_asset_pixel_lineage": "Generated image provenance is known, but the exact original prompt and reference attachments were not preserved, so direct pixel reuse from visual references cannot be independently verified.",
+    "user_context": "User authorized free, non-commercial personal use and style adaptation of downloaded references.",
+    "runtime_thresholds_world_y": {
+      "summit_full_at_or_above": -1650,
+      "summit_blend_end": -1150,
+      "underworld_blend_start": 750,
+      "underworld_full_at": 1150
+    },
+    "files": {
+      "foothill/rock-edge.png": {
+        "path": "variants/biomes/foothill/rock-edge.png",
+        "source_crop_px": [
+          6,
+          128,
+          600,
+          265
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          600,
+          265
+        ],
+        "sha256": "0b0d746d586d7583e83fd30ba6fec49b941ab21891feeca5cc6fcf89478bbeec",
+        "role": "Exposed boundary surface dressing"
+      },
+      "foothill/stone-fill.png": {
+        "path": "variants/biomes/foothill/stone-fill.png",
+        "source_crop_px": [
+          610,
+          22,
+          365,
+          372
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          365,
+          372
+        ],
+        "sha256": "7edccaf3c7007d35dc7d45487a54fd3ede86a853ed05d0c1c9729dbd78d4fce5",
+        "role": "Terrain face texture blended by world height"
+      },
+      "foothill/column.png": {
+        "path": "variants/biomes/foothill/column.png",
+        "source_crop_px": [
+          1016,
+          11,
+          234,
+          391
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          234,
+          391
+        ],
+        "sha256": "06288bc293581bf5d9eeec74cc056fe9a3c14462d65cd0b66b9f49278d705edf",
+        "role": "Parallax cave silhouette"
+      },
+      "summit/rock-edge.png": {
+        "path": "variants/biomes/summit/rock-edge.png",
+        "source_crop_px": [
+          6,
+          528,
+          600,
+          276
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          600,
+          276
+        ],
+        "sha256": "c75a2c6a1ca465185551aa0a372b827491f156da9036d192fc45e9daf261841d",
+        "role": "Exposed boundary surface dressing"
+      },
+      "summit/stone-fill.png": {
+        "path": "variants/biomes/summit/stone-fill.png",
+        "source_crop_px": [
+          610,
+          429,
+          365,
+          370
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          365,
+          370
+        ],
+        "sha256": "4b4721f44f3e9ec729b8b6a6a9076cd55587d440c45890d8d7188fd5c7a2a011",
+        "role": "Terrain face texture blended by world height"
+      },
+      "summit/column.png": {
+        "path": "variants/biomes/summit/column.png",
+        "source_crop_px": [
+          1017,
+          429,
+          233,
+          375
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          233,
+          375
+        ],
+        "sha256": "41814b566dc08f176180617bf444b6937efc297bb01b9a0a19f5a8ce00e79b20",
+        "role": "Parallax cave silhouette"
+      },
+      "underworld/rock-edge.png": {
+        "path": "variants/biomes/underworld/rock-edge.png",
+        "source_crop_px": [
+          6,
+          930,
+          600,
+          271
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          600,
+          271
+        ],
+        "sha256": "929c033b1c3a08e3b595ce917ac2a3f9b9252c45b0b6ac365cea148921773f1e",
+        "role": "Exposed boundary surface dressing"
+      },
+      "underworld/stone-fill.png": {
+        "path": "variants/biomes/underworld/stone-fill.png",
+        "source_crop_px": [
+          610,
+          826,
+          365,
+          371
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          365,
+          371
+        ],
+        "sha256": "b8fa49a5c40d520fb4e14a3f634523c2c198d4e9b149c7b1a3359558d6f15c68",
+        "role": "Terrain face texture blended by world height"
+      },
+      "underworld/column.png": {
+        "path": "variants/biomes/underworld/column.png",
+        "source_crop_px": [
+          1017,
+          824,
+          237,
+          375
+        ],
+        "alpha_crop": "Crop to alpha > 16 bounds with 4px margin; original alpha retained",
+        "dimensions_px": [
+          237,
+          375
+        ],
+        "sha256": "dbb57a87f775b53e6d197c034989cdf2d620c07e5bacdec3ee589cc556eb41d0",
+        "role": "Parallax cave silhouette"
+      }
+    }
+  },
+  "environment_upgrade_2026_10_02": {
+    "origin_type": "AI-generated through built-in image_gen, not source-pack crop",
+    "tool": "image_gen.imagegen built-in",
+    "source_image": "huashan-oct02/props-source.png",
+    "source_sha256": "d1c432d8977f7d275a455e23850362da11ecc51014681dc299974d5f5bd2673e",
+    "source_dimensions_px": [
+      1254,
+      1254
+    ],
+    "source_alpha_range": [
+      0,
+      255
+    ],
+    "prompt_path": "huashan-oct02/props-source.prompt.txt",
+    "exact_prompt": "Use case: stylized-concept. Asset type: production transparent prop sheet for a side-view hand-painted 2D Chinese myth mountain-cavern platform game called Pishan. Use the visible rock atlas immediately above as the style and palette reference: controlled broad slate-gray rock planes, restrained brush facets, dark crevices, very small moss accents; crisp painterly silhouettes, no pixel art. Create exactly four separate compact environmental objects in an evenly spaced 2 by 2 sheet, row-major: top-left a small weathered Chinese mountain stone votive shrine, square squat gray stone niche with a simple carved lotus relief and one muted warm amber votive ember; top-right an ancient bronze incense vessel on short feet, with two short smoldering incense sticks and very faint wisps, subdued oxidized dark bronze; bottom-left a low compact tuft of four young bamboo leaves emerging from gray rock crevices, no tall cane, restrained jade-green leaves; bottom-right a small ancient Chinese ghost lantern, squat violet-gray carved stone pedestal supporting a closed lotus-shaped lantern with a dim pale blue-violet inner flame, eerie but dignified. All four are compact decorative props, front-facing side-view with just a little visible top face. Each entire prop must fit inside the central 55 percent of its own square cell, with wide completely transparent gutters on all four sides. No perspective floor plane or cast shadow. No platforms or terrain slabs, no characters, no large architecture, no lettering, no labels, no symbols floating in air, no grid, no borders, no watermark. Transparent RGBA background with actual alpha, not checkerboard. This is an extraction-ready sheet, not an illustrated scene. Soft light from upper left. Maintain the exact same painterly material language as the reference, with no neon and no white rim.",
+    "visual_reference": "Existing ai-biome-atlas-source.png made visible immediately before generation; reference for material language, not claimed original author artwork",
+    "processing": "2x2 alpha cell extraction; crop to alpha>16 bounds with 4px margin; alpha preserved. No procedural art drawn.",
+    "files": {
+      "shrine": {
+        "path": "huashan-oct02/shrine.png",
+        "source_cell_px": [
+          0,
+          0,
+          627,
+          627
+        ],
+        "cell_alpha_crop_px": [
+          165,
+          102,
+          560,
+          582
+        ],
+        "dimensions_px": [
+          395,
+          480
+        ],
+        "sha256": "416db473958dfb1cf122a82bb8fe83290f7e3a5b697d0e9590b1e0fa943d40c5",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 49939,
+        "edge_touch": false,
+        "anchor": "bottom center",
+        "z_index": -2,
+        "collision": "none",
+        "occlusion_policy": "Always behind actors; short display height; base grounded on exact solid union."
+      },
+      "incense": {
+        "path": "huashan-oct02/incense.png",
+        "source_cell_px": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "cell_alpha_crop_px": [
+          125,
+          159,
+          480,
+          578
+        ],
+        "dimensions_px": [
+          355,
+          419
+        ],
+        "sha256": "3b092c5550c6da0751999f4f795dc71695879caf122088ae51897d6d1cfafe49",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 69941,
+        "edge_touch": false,
+        "anchor": "bottom center",
+        "z_index": -2,
+        "collision": "none",
+        "occlusion_policy": "Always behind actors; short display height; base grounded on exact solid union."
+      },
+      "bamboo": {
+        "path": "huashan-oct02/bamboo.png",
+        "source_cell_px": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "cell_alpha_crop_px": [
+          154,
+          133,
+          571,
+          523
+        ],
+        "dimensions_px": [
+          417,
+          390
+        ],
+        "sha256": "1671b33270b454a3b93cc541c556a693ebb201086db1ac7be15a7790a0976cbf",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 76416,
+        "edge_touch": false,
+        "anchor": "bottom center",
+        "z_index": -2,
+        "collision": "none",
+        "occlusion_policy": "Always behind actors; short display height; base grounded on exact solid union."
+      },
+      "soul-lantern": {
+        "path": "huashan-oct02/soul-lantern.png",
+        "source_cell_px": [
+          627,
+          627,
+          1254,
+          1254
+        ],
+        "cell_alpha_crop_px": [
+          129,
+          80,
+          451,
+          525
+        ],
+        "dimensions_px": [
+          322,
+          445
+        ],
+        "sha256": "72ada858b2e16a4ac4ed14c2872969e0d1abe8fdf6c7df5180f0131f6767ae77",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 51036,
+        "edge_touch": false,
+        "anchor": "bottom center",
+        "z_index": -2,
+        "collision": "none",
+        "occlusion_policy": "Always behind actors; short display height; base grounded on exact solid union."
+      }
+    },
+    "placement": "Main-route landmarks/gate approaches use incense; mountain loop and secret entrances use stone shrines; bamboo marks the bamboo secret; underworld loop joins/return and portal use soul lanterns. Exact solid-ground snapping. All below player render layer, none has collision.",
+    "rollback": "backups/2026-10-02-环境优化",
+    "geometry_distance_data": {
+      "path": "huashan-oct02/solid-distance-data.png",
+      "sha256": "a6fdd2f7c0dd99dc3e028a017eb869a9de4e9a7f6f56267d4afcc1943bff160a",
+      "source": "frozen-geometry.json: exact collision polygon union; metadata only, not creative visual artwork",
+      "origin_world": [
+        0,
+        -3400
+      ],
+      "dimensions_px": [
+        4000,
+        2268
+      ],
+      "world_units_per_pixel": 3.0,
+      "channels": "R=inside-solid distance /384; GB=outward normal mapped to 0..1",
+      "edge_policy": "The real Polygon2D still clips every visible pixel. The sampled field only affects shading, never collision.",
+      "geometry_sha256": "3314e9110ead00f2f4381b36baac8f9fda8e81c69e7f79cc04c83ff69872ff0c",
+      "regeneration": "Re-export with tools/art_oct02_export_geometry.gd and process tools/art_oct02_distance.py after changing terrain.",
+      "world_geometry_sha256": "3f9871f24c684dca7fcc4743b1ed35ced67f20f814af34c0b1322e18bac32d2f",
+      "terrain_source_sha256": "3d6e389336b67d0dc3ccd00ea2eabc0ca2e32062971ea6d6511a2db3b0c0f0d0"
+    },
+    "runtime_verification": {
+      "gui_capture": "generatedpreviews/art-oct02/",
+      "render_backend": "GUI OpenGL 3.3 Compatibility, NVIDIA RTX 5070 Ti Laptop GPU",
+      "capture_result": "9 rendered views, every actor surface grounding check passed; no ERROR in final corrected capture",
+      "runtime_counts": {
+        "shrine": 17,
+        "incense": 14,
+        "bamboo": 1,
+        "soul-lantern": 10,
+        "source_fern": 14,
+        "source_rock": 1,
+        "source_stalk": 1
+      },
+      "geometry_validation": "Shared distance data hash matches runtime exact ordered polygon coordinates; missing/mismatched data uses existing boundary shader and explicit PISHAN_ART warning",
+      "visual_inspection": "Start, central cave and underworld inspected after removing nearest-edge discontinuities and excluding source fill texture's black/transparent crop border",
+      "limits": "Distance data sampled at 3 world units per texel, scalar quantization 384/255 world units; actual visible extents always clipped by exact Polygon2D. No FPS claim."
+    },
+    "prompt_sha256": "a2a42698a48970c3b46e9ed090008ead1d2c8334316707d2c18e55afc6bd67c7"
+  }
+}

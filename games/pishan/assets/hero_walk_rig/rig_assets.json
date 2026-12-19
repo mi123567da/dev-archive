@@ -1,0 +1,264 @@
+{
+  "provenance": "local-art/3636a9cc684e.png",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "p0": [
+        152,
+        276
+      ],
+      "p1": [
+        117,
+        156
+      ],
+      "target0": "neck",
+      "target1": "head",
+      "width_scale": 0.7,
+      "z": 70
+    },
+    {
+      "name": "torso",
+      "file": "parts/torso.png",
+      "p0": [
+        445,
+        86
+      ],
+      "p1": [
+        315,
+        966
+      ],
+      "target0": "neck",
+      "target1": "waist",
+      "width_scale": 0.26,
+      "z": 40
+    },
+    {
+      "name": "hip",
+      "file": "parts/hip.png",
+      "p0": [
+        111,
+        33
+      ],
+      "p1": [
+        116,
+        183
+      ],
+      "target0": "waist",
+      "target1": "pelvis",
+      "width_scale": 0.82,
+      "z": 45
+    },
+    {
+      "name": "skirt",
+      "file": "parts/skirt.png",
+      "p0": [
+        151,
+        27
+      ],
+      "p1": [
+        151,
+        262
+      ],
+      "target0": "skirt_top",
+      "target1": "skirt_bottom",
+      "width_scale": 0.68,
+      "z": 60
+    },
+    {
+      "name": "left_upper_arm",
+      "file": "parts/left_upper_arm.png",
+      "p0": [
+        73,
+        60
+      ],
+      "p1": [
+        68,
+        256
+      ],
+      "target0": "left_shoulder",
+      "target1": "left_elbow",
+      "width_scale": 0.65,
+      "z": 80
+    },
+    {
+      "name": "left_forearm",
+      "file": "parts/left_forearm.png",
+      "p0": [
+        52,
+        41
+      ],
+      "p1": [
+        40,
+        261
+      ],
+      "target0": "left_elbow",
+      "target1": "left_wrist",
+      "width_scale": 0.65,
+      "z": 81
+    },
+    {
+      "name": "left_hand",
+      "file": "parts/left_hand.png",
+      "p0": [
+        51,
+        38
+      ],
+      "p1": [
+        52,
+        183
+      ],
+      "target0": "left_wrist",
+      "target1": "left_fingers",
+      "width_scale": 0.58,
+      "z": 82
+    },
+    {
+      "name": "left_shoe",
+      "file": "parts/left_shoe.png",
+      "p0": [
+        236,
+        127
+      ],
+      "p1": [
+        8,
+        127
+      ],
+      "target0": "left_heel",
+      "target1": "left_toe",
+      "width_scale": 0.76,
+      "z": 32
+    },
+    {
+      "name": "right_upper_arm",
+      "file": "parts/right_upper_arm.png",
+      "p0": [
+        81,
+        63
+      ],
+      "p1": [
+        80,
+        249
+      ],
+      "target0": "right_shoulder",
+      "target1": "right_elbow",
+      "width_scale": 0.65,
+      "z": 10
+    },
+    {
+      "name": "right_forearm",
+      "file": "parts/right_forearm.png",
+      "p0": [
+        51,
+        41
+      ],
+      "p1": [
+        73,
+        261
+      ],
+      "target0": "right_elbow",
+      "target1": "right_wrist",
+      "width_scale": 0.65,
+      "z": 11
+    },
+    {
+      "name": "right_hand",
+      "file": "parts/right_hand_palm.png",
+      "p0": [
+        385,
+        74
+      ],
+      "p1": [
+        365,
+        1204
+      ],
+      "target0": "right_wrist",
+      "target1": "right_fingers",
+      "width_scale": 0.085,
+      "z": 12
+    },
+    {
+      "name": "right_shoe",
+      "file": "parts/right_shoe.png",
+      "p0": [
+        250,
+        133
+      ],
+      "p1": [
+        9,
+        133
+      ],
+      "target0": "right_heel",
+      "target1": "right_toe",
+      "width_scale": 0.76,
+      "z": 22
+    },
+    {
+      "name": "left_thigh",
+      "file": "parts/left_thigh.png",
+      "p0": [
+        75,
+        43
+      ],
+      "p1": [
+        108,
+        228
+      ],
+      "target0": "left_hip",
+      "target1": "left_knee",
+      "width_scale": 1.12,
+      "z": 30
+    },
+    {
+      "name": "left_shin",
+      "file": "parts/left_shin.png",
+      "p0": [
+        75,
+        78
+      ],
+      "p1": [
+        81,
+        253
+      ],
+      "target0": "left_knee",
+      "target1": "left_ankle",
+      "width_scale": 0.8,
+      "z": 31
+    },
+    {
+      "name": "right_thigh",
+      "file": "parts/right_thigh.png",
+      "p0": [
+        94,
+        42
+      ],
+      "p1": [
+        58,
+        222
+      ],
+      "target0": "right_hip",
+      "target1": "right_knee",
+      "width_scale": 1.12,
+      "z": 20
+    },
+    {
+      "name": "right_shin",
+      "file": "parts/right_shin.png",
+      "p0": [
+        65,
+        85
+      ],
+      "p1": [
+        74,
+        265
+      ],
+      "target0": "right_knee",
+      "target1": "right_ankle",
+      "width_scale": 0.8,
+      "z": 21
+    }
+  ],
+  "provenance_torso": "local-art/de946b8ef03c.png",
+  "provenance_torso_closed": "local-art/83f89fbdae1b.png",
+  "provenance_torso_side": "local-art/2352fecfefe0.png"
+}

@@ -1,0 +1,219 @@
+{
+  "format": "pishan.hd-parallax.v1",
+  "map_mode": "side_scroll_mode",
+  "stage_canvas": [
+    1536,
+    1024
+  ],
+  "stage_segment_count": 9,
+  "visual_model": "parallax_layers",
+  "runtime_object_model": [
+    "platform_objects",
+    "separate_props",
+    "scene_hooks"
+  ],
+  "collision_model": "precise_shapes",
+  "reference_only": "stage-reference.png",
+  "default_region": "mountain",
+  "regions": {
+    "mountain": [
+      {
+        "id": "sky",
+        "image": "res://assets/map/huashan-hd/mountain-sky.png",
+        "parallax": [
+          0,
+          0
+        ],
+        "display_size": [
+          1728,
+          1152
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "z": -140,
+        "repeat_x": false,
+        "tint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "repeat_mode": "mirror"
+      },
+      {
+        "id": "far",
+        "image": "res://assets/map/huashan-hd/mountain-far-bg.png",
+        "parallax": [
+          0.05,
+          0.025
+        ],
+        "display_size": [
+          1728,
+          1152
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "z": -130,
+        "repeat_x": true,
+        "tint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "repeat_mode": "mirror"
+      },
+      {
+        "id": "mid",
+        "image": "res://assets/map/huashan-hd/mountain-mid-bg.png",
+        "parallax": [
+          0.12,
+          0.05
+        ],
+        "display_size": [
+          1728,
+          1152
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0,
+          90
+        ],
+        "z": -120,
+        "repeat_x": true,
+        "tint": [
+          0.82,
+          0.9,
+          1,
+          0.72
+        ],
+        "repeat_mode": "mirror"
+      }
+    ],
+    "underworld": [
+      {
+        "id": "far",
+        "image": "res://assets/map/huashan-hd/underworld-far-bg.png",
+        "parallax": [
+          0.025,
+          0.015
+        ],
+        "display_size": [
+          1728,
+          1152
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "z": -140,
+        "repeat_x": true,
+        "tint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "repeat_mode": "mirror"
+      },
+      {
+        "id": "near",
+        "image": "res://assets/map/huashan-hd/underworld-near-bg.png",
+        "parallax": [
+          0.1,
+          0.03
+        ],
+        "display_size": [
+          1728,
+          1152
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "z": -120,
+        "repeat_x": true,
+        "tint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "repeat_mode": "mirror"
+      }
+    ]
+  },
+  "districts": [
+    {
+      "id": "west",
+      "source_x": [
+        0,
+        600
+      ],
+      "region": "mountain"
+    },
+    {
+      "id": "central",
+      "source_x": [
+        600,
+        1100
+      ],
+      "region": "mountain"
+    },
+    {
+      "id": "east",
+      "source_x": [
+        1100,
+        1672
+      ],
+      "region": "mountain"
+    },
+    {
+      "id": "underworld",
+      "source_y": [
+        600,
+        941
+      ],
+      "region": "underworld"
+    }
+  ],
+  "sources": {
+    "new_art": "built-in image_gen; prompt files adjacent",
+    "existing_props": "data/painted_scene_props.json",
+    "physical_geometry": "data/painted_collision.json",
+    "source_image_usage": "overview reference only; never enlarged for gameplay"
+  },
+  "shared_platform_library": {
+    "image": "res://assets/map/huashan-hd/path-strip.png",
+    "metadata": "res://assets/map/huashan-hd/path-strip.json",
+    "repeat_policy": "repeat along measured surface distance",
+    "surface_row_px": 28
+  },
+  "shared_terrain_library": {
+    "image": "res://assets/map/huashan-hd/stone-fill.png",
+    "mapping": "world coordinates; opaque repeated fill; exact surviving collision polygons"
+  }
+}
