@@ -1,0 +1,1502 @@
+{
+  "idle": [
+    {
+      "file": "portrait/video/idle/frame_00.png",
+      "bottom": 482,
+      "hands": [
+        [
+          321,
+          291
+        ],
+        [
+          193,
+          291
+        ]
+      ],
+      "source_frame": 0
+    },
+    {
+      "file": "portrait/video/idle/frame_01.png",
+      "bottom": 482,
+      "hands": [
+        [
+          321,
+          291
+        ],
+        [
+          193,
+          291
+        ]
+      ],
+      "source_frame": 6
+    },
+    {
+      "file": "portrait/video/idle/frame_02.png",
+      "bottom": 482,
+      "hands": [
+        [
+          321,
+          290
+        ],
+        [
+          191,
+          290
+        ]
+      ],
+      "source_frame": 11
+    },
+    {
+      "file": "portrait/video/idle/frame_03.png",
+      "bottom": 482,
+      "hands": [
+        [
+          323,
+          289
+        ],
+        [
+          190,
+          288
+        ]
+      ],
+      "source_frame": 17
+    },
+    {
+      "file": "portrait/video/idle/frame_04.png",
+      "bottom": 482,
+      "hands": [
+        [
+          324,
+          287
+        ],
+        [
+          189,
+          287
+        ]
+      ],
+      "source_frame": 22
+    },
+    {
+      "file": "portrait/video/idle/frame_05.png",
+      "bottom": 482,
+      "hands": [
+        [
+          327,
+          286
+        ],
+        [
+          189,
+          285
+        ]
+      ],
+      "source_frame": 28
+    },
+    {
+      "file": "portrait/video/idle/frame_06.png",
+      "bottom": 482,
+      "hands": [
+        [
+          329,
+          285
+        ],
+        [
+          188,
+          284
+        ]
+      ],
+      "source_frame": 34
+    },
+    {
+      "file": "portrait/video/idle/frame_07.png",
+      "bottom": 482,
+      "hands": [
+        [
+          329,
+          284
+        ],
+        [
+          187,
+          284
+        ]
+      ],
+      "source_frame": 39
+    },
+    {
+      "file": "portrait/video/idle/frame_08.png",
+      "bottom": 482,
+      "hands": [
+        [
+          330,
+          285
+        ],
+        [
+          186,
+          284
+        ]
+      ],
+      "source_frame": 45
+    },
+    {
+      "file": "portrait/video/idle/frame_09.png",
+      "bottom": 482,
+      "hands": [
+        [
+          328,
+          287
+        ],
+        [
+          186,
+          286
+        ]
+      ],
+      "source_frame": 51
+    },
+    {
+      "file": "portrait/video/idle/frame_10.png",
+      "bottom": 482,
+      "hands": [
+        [
+          325,
+          288
+        ],
+        [
+          187,
+          288
+        ]
+      ],
+      "source_frame": 56
+    },
+    {
+      "file": "portrait/video/idle/frame_11.png",
+      "bottom": 482,
+      "hands": [
+        [
+          324,
+          290
+        ],
+        [
+          189,
+          290
+        ]
+      ],
+      "source_frame": 62
+    },
+    {
+      "file": "portrait/video/idle/frame_12.png",
+      "bottom": 482,
+      "hands": [
+        [
+          323,
+          292
+        ],
+        [
+          191,
+          292
+        ]
+      ],
+      "source_frame": 68
+    },
+    {
+      "file": "portrait/video/idle/frame_13.png",
+      "bottom": 482,
+      "hands": [
+        [
+          322,
+          292
+        ],
+        [
+          192,
+          292
+        ]
+      ],
+      "source_frame": 73
+    },
+    {
+      "file": "portrait/video/idle/frame_14.png",
+      "bottom": 482,
+      "hands": [
+        [
+          322,
+          292
+        ],
+        [
+          193,
+          292
+        ]
+      ],
+      "source_frame": 79
+    },
+    {
+      "file": "portrait/video/idle/frame_15.png",
+      "bottom": 482,
+      "hands": [
+        [
+          322,
+          292
+        ],
+        [
+          193,
+          292
+        ]
+      ],
+      "source_frame": 84
+    }
+  ],
+  "walk": [
+    {
+      "file": "portrait/video/walk/frame_00.png",
+      "bottom": 482,
+      "hands": [
+        [
+          237,
+          295
+        ],
+        [
+          281,
+          295
+        ]
+      ],
+      "source_frame": 35
+    },
+    {
+      "file": "portrait/video/walk/frame_01.png",
+      "bottom": 479,
+      "hands": [
+        [
+          248,
+          295
+        ],
+        [
+          272,
+          294
+        ]
+      ],
+      "source_frame": 37
+    },
+    {
+      "file": "portrait/video/walk/frame_02.png",
+      "bottom": 478,
+      "hands": [
+        [
+          259,
+          296
+        ],
+        [
+          256,
+          291
+        ]
+      ],
+      "source_frame": 39
+    },
+    {
+      "file": "portrait/video/walk/frame_03.png",
+      "bottom": 478,
+      "hands": [
+        [
+          269,
+          295
+        ],
+        [
+          241,
+          289
+        ]
+      ],
+      "source_frame": 41
+    },
+    {
+      "file": "portrait/video/walk/frame_04.png",
+      "bottom": 478,
+      "hands": [
+        [
+          285,
+          295
+        ],
+        [
+          219,
+          286
+        ]
+      ],
+      "source_frame": 44
+    },
+    {
+      "file": "portrait/video/walk/frame_05.png",
+      "bottom": 478,
+      "hands": [
+        [
+          294,
+          295
+        ],
+        [
+          211,
+          286
+        ]
+      ],
+      "source_frame": 46
+    },
+    {
+      "file": "portrait/video/walk/frame_06.png",
+      "bottom": 478,
+      "hands": [
+        [
+          297,
+          296
+        ],
+        [
+          201,
+          283
+        ]
+      ],
+      "source_frame": 48
+    },
+    {
+      "file": "portrait/video/walk/frame_07.png",
+      "bottom": 481,
+      "hands": [
+        [
+          300,
+          299
+        ],
+        [
+          197,
+          285
+        ]
+      ],
+      "source_frame": 50
+    },
+    {
+      "file": "portrait/video/walk/frame_08.png",
+      "bottom": 482,
+      "hands": [
+        [
+          301,
+          301
+        ],
+        [
+          199,
+          288
+        ]
+      ],
+      "source_frame": 52
+    },
+    {
+      "file": "portrait/video/walk/frame_09.png",
+      "bottom": 482,
+      "hands": [
+        [
+          298,
+          300
+        ],
+        [
+          205,
+          289
+        ]
+      ],
+      "source_frame": 54
+    },
+    {
+      "file": "portrait/video/walk/frame_10.png",
+      "bottom": 482,
+      "hands": [
+        [
+          293,
+          298
+        ],
+        [
+          215,
+          288
+        ]
+      ],
+      "source_frame": 56
+    },
+    {
+      "file": "portrait/video/walk/frame_11.png",
+      "bottom": 482,
+      "hands": [
+        [
+          281,
+          297
+        ],
+        [
+          226,
+          289
+        ]
+      ],
+      "source_frame": 58
+    },
+    {
+      "file": "portrait/video/walk/frame_12.png",
+      "bottom": 482,
+      "hands": [
+        [
+          270,
+          296
+        ],
+        [
+          239,
+          289
+        ]
+      ],
+      "source_frame": 60
+    },
+    {
+      "file": "portrait/video/walk/frame_13.png",
+      "bottom": 482,
+      "hands": [
+        [
+          251,
+          292
+        ],
+        [
+          258,
+          289
+        ]
+      ],
+      "source_frame": 63
+    },
+    {
+      "file": "portrait/video/walk/frame_14.png",
+      "bottom": 482,
+      "hands": [
+        [
+          240,
+          291
+        ],
+        [
+          273,
+          291
+        ]
+      ],
+      "source_frame": 65
+    },
+    {
+      "file": "portrait/video/walk/frame_15.png",
+      "bottom": 482,
+      "hands": [
+        [
+          229,
+          292
+        ],
+        [
+          282,
+          293
+        ]
+      ],
+      "source_frame": 67
+    }
+  ],
+  "run": [
+    {
+      "file": "portrait/video/run/frame_00.png",
+      "bottom": 482,
+      "hands": [
+        [
+          258,
+          265
+        ],
+        [
+          150,
+          227
+        ]
+      ],
+      "source_frame": 26
+    },
+    {
+      "file": "portrait/video/run/frame_01.png",
+      "bottom": 482,
+      "hands": [
+        [
+          226,
+          272
+        ],
+        [
+          159,
+          252
+        ]
+      ],
+      "source_frame": 27
+    },
+    {
+      "file": "portrait/video/run/frame_02.png",
+      "bottom": 482,
+      "hands": [
+        [
+          208,
+          277
+        ],
+        [
+          191,
+          275
+        ]
+      ],
+      "source_frame": 28
+    },
+    {
+      "file": "portrait/video/run/frame_03.png",
+      "bottom": 482,
+      "hands": [
+        [
+          186,
+          271
+        ],
+        [
+          219,
+          278
+        ]
+      ],
+      "source_frame": 29
+    },
+    {
+      "file": "portrait/video/run/frame_04.png",
+      "bottom": 482,
+      "hands": [
+        [
+          163,
+          250
+        ],
+        [
+          243,
+          274
+        ]
+      ],
+      "source_frame": 30
+    },
+    {
+      "file": "portrait/video/run/frame_05.png",
+      "bottom": 482,
+      "hands": [
+        [
+          153,
+          229
+        ],
+        [
+          267,
+          266
+        ]
+      ],
+      "source_frame": 31
+    },
+    {
+      "file": "portrait/video/run/frame_06.png",
+      "bottom": 482,
+      "hands": [
+        [
+          148,
+          207
+        ],
+        [
+          286,
+          254
+        ]
+      ],
+      "source_frame": 32
+    },
+    {
+      "file": "portrait/video/run/frame_07.png",
+      "bottom": 482,
+      "hands": [
+        [
+          149,
+          191
+        ],
+        [
+          298,
+          243
+        ]
+      ],
+      "source_frame": 34
+    },
+    {
+      "file": "portrait/video/run/frame_08.png",
+      "bottom": 482,
+      "hands": [
+        [
+          146,
+          222
+        ],
+        [
+          272,
+          260
+        ]
+      ],
+      "source_frame": 36
+    },
+    {
+      "file": "portrait/video/run/frame_09.png",
+      "bottom": 482,
+      "hands": [
+        [
+          148,
+          245
+        ],
+        [
+          243,
+          270
+        ]
+      ],
+      "source_frame": 37
+    },
+    {
+      "file": "portrait/video/run/frame_10.png",
+      "bottom": 482,
+      "hands": [
+        [
+          176,
+          266
+        ],
+        [
+          211,
+          278
+        ]
+      ],
+      "source_frame": 38
+    },
+    {
+      "file": "portrait/video/run/frame_11.png",
+      "bottom": 482,
+      "hands": [
+        [
+          198,
+          273
+        ],
+        [
+          214,
+          281
+        ]
+      ],
+      "source_frame": 39
+    },
+    {
+      "file": "portrait/video/run/frame_12.png",
+      "bottom": 482,
+      "hands": [
+        [
+          171,
+          256
+        ],
+        [
+          239,
+          277
+        ]
+      ],
+      "source_frame": 40
+    },
+    {
+      "file": "portrait/video/run/frame_13.png",
+      "bottom": 482,
+      "hands": [
+        [
+          163,
+          239
+        ],
+        [
+          257,
+          271
+        ]
+      ],
+      "source_frame": 41
+    },
+    {
+      "file": "portrait/video/run/frame_14.png",
+      "bottom": 482,
+      "hands": [
+        [
+          153,
+          216
+        ],
+        [
+          276,
+          261
+        ]
+      ],
+      "source_frame": 42
+    },
+    {
+      "file": "portrait/video/run/frame_15.png",
+      "bottom": 482,
+      "hands": [
+        [
+          148,
+          196
+        ],
+        [
+          297,
+          246
+        ]
+      ],
+      "source_frame": 44
+    }
+  ],
+  "jump": [
+    {
+      "file": "portrait/video/jump/frame_00.png",
+      "bottom": 482,
+      "hands": [
+        [
+          333,
+          248
+        ],
+        [
+          314,
+          265
+        ]
+      ],
+      "source_frame": 15
+    },
+    {
+      "file": "portrait/video/jump/frame_01.png",
+      "bottom": 483,
+      "hands": [
+        [
+          300,
+          305
+        ],
+        [
+          287,
+          297
+        ]
+      ],
+      "source_frame": 20
+    },
+    {
+      "file": "portrait/video/jump/frame_02.png",
+      "bottom": 482,
+      "hands": [
+        [
+          159,
+          253
+        ],
+        [
+          140,
+          232
+        ]
+      ],
+      "source_frame": 25
+    },
+    {
+      "file": "portrait/video/jump/frame_03.png",
+      "bottom": 481,
+      "hands": [
+        [
+          191,
+          174
+        ],
+        [
+          170,
+          160
+        ]
+      ],
+      "source_frame": 29
+    },
+    {
+      "file": "portrait/video/jump/frame_04.png",
+      "bottom": 472,
+      "hands": [
+        [
+          193,
+          215
+        ],
+        [
+          164,
+          205
+        ]
+      ],
+      "source_frame": 31
+    },
+    {
+      "file": "portrait/video/jump/frame_05.png",
+      "bottom": 457,
+      "hands": [
+        [
+          233,
+          290
+        ],
+        [
+          191,
+          291
+        ]
+      ],
+      "source_frame": 34
+    },
+    {
+      "file": "portrait/video/jump/frame_06.png",
+      "bottom": 446,
+      "hands": [
+        [
+          228,
+          330
+        ],
+        [
+          182,
+          334
+        ]
+      ],
+      "source_frame": 37
+    },
+    {
+      "file": "portrait/video/jump/frame_07.png",
+      "bottom": 449,
+      "hands": [
+        [
+          238,
+          327
+        ],
+        [
+          185,
+          332
+        ]
+      ],
+      "source_frame": 40
+    },
+    {
+      "file": "portrait/video/jump/frame_08.png",
+      "bottom": 456,
+      "hands": [
+        [
+          260,
+          298
+        ],
+        [
+          207,
+          300
+        ]
+      ],
+      "source_frame": 43
+    },
+    {
+      "file": "portrait/video/jump/frame_09.png",
+      "bottom": 467,
+      "hands": [
+        [
+          271,
+          274
+        ],
+        [
+          225,
+          276
+        ]
+      ],
+      "source_frame": 46
+    },
+    {
+      "file": "portrait/video/jump/frame_10.png",
+      "bottom": 476,
+      "hands": [
+        [
+          309,
+          254
+        ],
+        [
+          254,
+          256
+        ]
+      ],
+      "source_frame": 49
+    },
+    {
+      "file": "portrait/video/jump/frame_11.png",
+      "bottom": 483,
+      "hands": [
+        [
+          298,
+          274
+        ],
+        [
+          243,
+          278
+        ]
+      ],
+      "source_frame": 52
+    },
+    {
+      "file": "portrait/video/jump/frame_12.png",
+      "bottom": 483,
+      "hands": [
+        [
+          231,
+          335
+        ],
+        [
+          175,
+          334
+        ]
+      ],
+      "source_frame": 59
+    },
+    {
+      "file": "portrait/video/jump/frame_13.png",
+      "bottom": 482,
+      "hands": [
+        [
+          201,
+          326
+        ],
+        [
+          162,
+          315
+        ]
+      ],
+      "source_frame": 67
+    },
+    {
+      "file": "portrait/video/jump/frame_14.png",
+      "bottom": 482,
+      "hands": [
+        [
+          217,
+          304
+        ],
+        [
+          183,
+          300
+        ]
+      ],
+      "source_frame": 74
+    },
+    {
+      "file": "portrait/video/jump/frame_15.png",
+      "bottom": 482,
+      "hands": [
+        [
+          241,
+          287
+        ],
+        [
+          215,
+          283
+        ]
+      ],
+      "source_frame": 80
+    }
+  ],
+  "shoot": [
+    {
+      "file": "portrait/shoot/frame_00.png",
+      "bottom": 602,
+      "hands": [
+        [
+          166.25,
+          397
+        ],
+        [
+          216,
+          405
+        ]
+      ]
+    },
+    {
+      "file": "portrait/shoot/frame_01.png",
+      "bottom": 602,
+      "hands": [
+        [
+          166.25,
+          397
+        ],
+        [
+          295,
+          405
+        ]
+      ]
+    },
+    {
+      "file": "portrait/shoot/frame_02.png",
+      "bottom": 602,
+      "hands": [
+        [
+          166.25,
+          397
+        ],
+        [
+          383,
+          408
+        ]
+      ]
+    },
+    {
+      "file": "portrait/shoot/frame_03.png",
+      "bottom": 604,
+      "hands": [
+        [
+          166.25,
+          397
+        ],
+        [
+          235,
+          400
+        ]
+      ]
+    }
+  ],
+  "sword": [
+    {
+      "file": "portrait/sword/frame_00.png",
+      "bottom": 602,
+      "hands": [
+        [
+          369,
+          275
+        ],
+        [
+          380,
+          301
+        ]
+      ]
+    },
+    {
+      "file": "portrait/sword/frame_01.png",
+      "bottom": 602,
+      "hands": [
+        [
+          112,
+          322
+        ],
+        [
+          197,
+          361
+        ]
+      ]
+    },
+    {
+      "file": "portrait/sword/frame_02.png",
+      "bottom": 602,
+      "hands": [
+        [
+          318,
+          457
+        ],
+        [
+          334,
+          445
+        ]
+      ]
+    },
+    {
+      "file": "portrait/sword/frame_03.png",
+      "bottom": 602,
+      "hands": [
+        [
+          315,
+          329
+        ],
+        [
+          347,
+          358
+        ]
+      ]
+    }
+  ],
+  "axe": [
+    {
+      "file": "portrait/axe/frame_00.tres",
+      "bottom": 602,
+      "hands": [
+        [
+          180,
+          192
+        ],
+        [
+          270,
+          221
+        ]
+      ]
+    },
+    {
+      "file": "portrait/axe/frame_01.tres",
+      "bottom": 602,
+      "hands": [
+        [
+          126,
+          370
+        ],
+        [
+          151,
+          381
+        ]
+      ]
+    },
+    {
+      "file": "portrait/axe/frame_02.tres",
+      "bottom": 602,
+      "hands": [
+        [
+          148,
+          463
+        ],
+        [
+          206,
+          475
+        ]
+      ]
+    },
+    {
+      "file": "portrait/axe/frame_03.tres",
+      "bottom": 602,
+      "hands": [
+        [
+          277,
+          259
+        ],
+        [
+          299,
+          284
+        ]
+      ]
+    }
+  ],
+  "hurt": [
+    {
+      "file": "portrait/hurt/frame_00.png",
+      "bottom": 602,
+      "hands": [
+        [
+          193,
+          211
+        ],
+        [
+          241,
+          249
+        ]
+      ]
+    },
+    {
+      "file": "portrait/hurt/frame_01.png",
+      "bottom": 602,
+      "hands": [
+        [
+          240,
+          218
+        ],
+        [
+          285,
+          198
+        ]
+      ]
+    },
+    {
+      "file": "portrait/hurt/frame_02.png",
+      "bottom": 602,
+      "hands": [
+        [
+          164,
+          303
+        ],
+        [
+          197,
+          296
+        ]
+      ]
+    },
+    {
+      "file": "portrait/hurt/frame_03.png",
+      "bottom": 602,
+      "hands": [
+        [
+          222,
+          330
+        ],
+        [
+          393,
+          332
+        ]
+      ]
+    }
+  ],
+  "wall": [
+    {
+      "file": "portrait/wall/frame_00.png",
+      "bottom": 597,
+      "hands": [
+        [
+          244,
+          172
+        ],
+        [
+          245,
+          257
+        ]
+      ]
+    },
+    {
+      "file": "portrait/wall/frame_01.png",
+      "bottom": 581,
+      "hands": [
+        [
+          241,
+          173
+        ],
+        [
+          243,
+          262
+        ]
+      ]
+    },
+    {
+      "file": "portrait/wall/frame_02.png",
+      "bottom": 597,
+      "hands": [
+        [
+          241,
+          190
+        ],
+        [
+          240,
+          251
+        ]
+      ]
+    },
+    {
+      "file": "portrait/wall/frame_03.png",
+      "bottom": 585,
+      "hands": [
+        [
+          245,
+          154
+        ],
+        [
+          329,
+          273
+        ]
+      ]
+    }
+  ],
+  "crawl": [
+    {
+      "file": "portrait/crawl/frame_00.png",
+      "bottom": 480,
+      "hands": [
+        [
+          50,
+          464
+        ],
+        [
+          197,
+          443
+        ]
+      ],
+      "source_frame": 1
+    },
+    {
+      "file": "portrait/crawl/frame_01.png",
+      "bottom": 480,
+      "hands": [
+        [
+          62,
+          464
+        ],
+        [
+          176,
+          420
+        ]
+      ],
+      "source_frame": 4
+    },
+    {
+      "file": "portrait/crawl/frame_02.png",
+      "bottom": 480,
+      "hands": [
+        [
+          78,
+          464
+        ],
+        [
+          149,
+          410
+        ]
+      ],
+      "source_frame": 6
+    },
+    {
+      "file": "portrait/crawl/frame_03.png",
+      "bottom": 480,
+      "hands": [
+        [
+          93,
+          464
+        ],
+        [
+          108,
+          406
+        ]
+      ],
+      "source_frame": 8
+    },
+    {
+      "file": "portrait/crawl/frame_04.png",
+      "bottom": 480,
+      "hands": [
+        [
+          119,
+          464
+        ],
+        [
+          59,
+          410
+        ]
+      ],
+      "source_frame": 11
+    },
+    {
+      "file": "portrait/crawl/frame_05.png",
+      "bottom": 480,
+      "hands": [
+        [
+          143,
+          464
+        ],
+        [
+          41,
+          418
+        ]
+      ],
+      "source_frame": 13
+    },
+    {
+      "file": "portrait/crawl/frame_06.png",
+      "bottom": 480,
+      "hands": [
+        [
+          169,
+          464
+        ],
+        [
+          35,
+          431
+        ]
+      ],
+      "source_frame": 15
+    },
+    {
+      "file": "portrait/crawl/frame_07.png",
+      "bottom": 480,
+      "hands": [
+        [
+          188,
+          464
+        ],
+        [
+          42,
+          456
+        ]
+      ],
+      "source_frame": 18
+    },
+    {
+      "file": "portrait/crawl/frame_08.png",
+      "bottom": 480,
+      "hands": [
+        [
+          196,
+          462
+        ],
+        [
+          50,
+          458
+        ]
+      ],
+      "source_frame": 20
+    },
+    {
+      "file": "portrait/crawl/frame_09.png",
+      "bottom": 478,
+      "hands": [
+        [
+          188,
+          444
+        ],
+        [
+          62,
+          459
+        ]
+      ],
+      "source_frame": 23
+    },
+    {
+      "file": "portrait/crawl/frame_10.png",
+      "bottom": 479,
+      "hands": [
+        [
+          167,
+          435
+        ],
+        [
+          73,
+          459
+        ]
+      ],
+      "source_frame": 25
+    },
+    {
+      "file": "portrait/crawl/frame_11.png",
+      "bottom": 478,
+      "hands": [
+        [
+          130,
+          426
+        ],
+        [
+          86,
+          459
+        ]
+      ],
+      "source_frame": 27
+    },
+    {
+      "file": "portrait/crawl/frame_12.png",
+      "bottom": 479,
+      "hands": [
+        [
+          70,
+          418
+        ],
+        [
+          112,
+          459
+        ]
+      ],
+      "source_frame": 30
+    },
+    {
+      "file": "portrait/crawl/frame_13.png",
+      "bottom": 479,
+      "hands": [
+        [
+          40,
+          420
+        ],
+        [
+          134,
+          459
+        ]
+      ],
+      "source_frame": 32
+    },
+    {
+      "file": "portrait/crawl/frame_14.png",
+      "bottom": 479,
+      "hands": [
+        [
+          28,
+          431
+        ],
+        [
+          162,
+          458
+        ]
+      ],
+      "source_frame": 34
+    },
+    {
+      "file": "portrait/crawl/frame_15.png",
+      "bottom": 479,
+      "hands": [
+        [
+          31,
+          460
+        ],
+        [
+          189,
+          459
+        ]
+      ],
+      "source_frame": 37
+    }
+  ]
+}

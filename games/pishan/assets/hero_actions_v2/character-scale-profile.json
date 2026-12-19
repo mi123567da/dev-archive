@@ -1,0 +1,18 @@
+{
+  "raw_cell_size": [
+    640,
+    640
+  ],
+  "output_cell_size": [
+    640,
+    640
+  ],
+  "uniform_scale": 0.8,
+  "origin": [
+    320,
+    600
+  ],
+  "reference": "res://assets/hero_seedance/walk/frame_00.png",
+  "original_anatomical_height_px": 410,
+  "policy": "Same raw-cell scale for all five supplemental actions. Ground feet by translation only. Air wall poses retain fixed raw-cell origin."
+}

@@ -1,0 +1,562 @@
+{
+  "version": 2,
+  "sample_rate": 44100,
+  "assets": {
+    "footstep_0": {
+      "path": "res://assets/audio_v2/footstep_0.wav",
+      "loop": false,
+      "seconds": 0.10301587301587302,
+      "sha256": "f08c9ebef9cc7fd27d797b6c159393e70e1fae72c29f7178f5d1a5b576fa3b7a",
+      "sources": [
+        "impact-sounds/Audio/footstep_concrete_000.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "footstep_1": {
+      "path": "res://assets/audio_v2/footstep_1.wav",
+      "loop": false,
+      "seconds": 0.10473922902494331,
+      "sha256": "bf29235a891816761adbb888271a3b5945c99d37f1242c7b72f83fa68f270bcb",
+      "sources": [
+        "impact-sounds/Audio/footstep_concrete_001.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "footstep_2": {
+      "path": "res://assets/audio_v2/footstep_2.wav",
+      "loop": false,
+      "seconds": 0.10988662131519275,
+      "sha256": "5fd684862c536bbc5118e8c9f3e23b0a0e06625000df0b7518ac83db964179ba",
+      "sources": [
+        "impact-sounds/Audio/footstep_concrete_002.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "jump": {
+      "path": "res://assets/audio_v2/jump.wav",
+      "loop": false,
+      "seconds": 0.319297052154195,
+      "sha256": "c1ac52c9da9c030109a7d224601a8c57720a840a8b3f70024c38be7756a5c3b7",
+      "sources": [
+        "rpg-audio/Audio/cloth2.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "land": {
+      "path": "res://assets/audio_v2/land.wav",
+      "loop": false,
+      "seconds": 0.5268027210884354,
+      "sha256": "0bd6bba45885df6b824821281fe1e9187884012bd741da1674a7c6f790a3a822",
+      "sources": [
+        "impact-sounds/Audio/impactSoft_heavy_000.ogg",
+        "impact-sounds/Audio/footstep_concrete_003.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "bow": {
+      "path": "res://assets/audio_v2/bow.wav",
+      "loop": false,
+      "seconds": 0.35267573696145127,
+      "sha256": "68bc5ed49675cdc7c3bb72f93781a5192058ba61f03577647656aa69ff5596d1",
+      "sources": [
+        "rpg-audio/Audio/knifeSlice.ogg",
+        "rpg-audio/Audio/metalLatch.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "arrow_hit": {
+      "path": "res://assets/audio_v2/arrow_hit.wav",
+      "loop": false,
+      "seconds": 0.20208616780045352,
+      "sha256": "024ac91436b034c7d822066d8feaddb7814242ded9f9f1b3aa5ce39909a1981e",
+      "sources": [
+        "impact-sounds/Audio/impactWood_light_001.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "sword_hit": {
+      "path": "res://assets/audio_v2/sword_hit.wav",
+      "loop": false,
+      "seconds": 0.568798185941043,
+      "sha256": "b52a3eab0258dd3d011028afe7c72b90795ed25920761802c57601c8f01886f4",
+      "sources": [
+        "impact-sounds/Audio/impactMetal_light_002.ogg",
+        "rpg-audio/Audio/knifeSlice2.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "axe_hit": {
+      "path": "res://assets/audio_v2/axe_hit.wav",
+      "loop": false,
+      "seconds": 1.041609977324263,
+      "sha256": "5366bb47cb833d1994cf5d8c6d0f5b0310a5e74575eaee5311950006ed769455",
+      "sources": [
+        "rpg-audio/Audio/chop.ogg",
+        "impact-sounds/Audio/impactMining_000.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "hurt": {
+      "path": "res://assets/audio_v2/hurt.wav",
+      "loop": false,
+      "seconds": 0.44634920634920633,
+      "sha256": "76f203ad7c4796de1e05ca72b200c480267e21fd1ef38ca1d378d9be084ee3b7",
+      "sources": [
+        "impact-sounds/Audio/impactPunch_medium_001.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "interact": {
+      "path": "res://assets/audio_v2/interact.wav",
+      "loop": false,
+      "seconds": 0.925124716553288,
+      "sha256": "b64e31282d5d0e6b7dd53ffcb42b2c783aa4baf3537e878ed448df3b9464469e",
+      "sources": [
+        "impact-sounds/Audio/impactBell_heavy_000.ogg"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "huashan_music": {
+      "path": "res://assets/audio_v2/huashan_music.wav",
+      "loop": true,
+      "seconds": 24.0,
+      "sha256": "8bbb77609adb1d36946ef71c469b37b223be67b2e68cb21a99cf2fad7542c45c",
+      "sources": [
+        "local:periodic additive pentatonic composition seed score in work/build_audio.py"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "youming_music": {
+      "path": "res://assets/audio_v2/youming_music.wav",
+      "loop": true,
+      "seconds": 24.0,
+      "sha256": "a0bde7e40e778bfea203d655ff0fef09ac6e0e89d2ddb6dc96d09d30940118c9",
+      "sources": [
+        "local:periodic additive low-register composition score in work/build_audio.py"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "huashan_wind": {
+      "path": "res://assets/audio_v2/huashan_wind.wav",
+      "loop": true,
+      "seconds": 24.0,
+      "sha256": "d526668c3a1b2b507f9665e4f3b8365f341336fd76fc6a41c99fbd9565b5dd5a",
+      "sources": [
+        "local:periodic FFT-filtered wind seed 2026102907"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "youming_ambience": {
+      "path": "res://assets/audio_v2/youming_ambience.wav",
+      "loop": true,
+      "seconds": 24.0,
+      "sha256": "4216014265943b4680ad9a9ff004cef1e09ef0208124199f13c7196e6d0cd76d",
+      "sources": [
+        "local:periodic filtered air and 73Hz drone seed 2026102908"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "teleport": {
+      "path": "res://assets/audio_v2/teleport.wav",
+      "loop": false,
+      "seconds": 2.321156462585034,
+      "sha256": "d34328a17dc4a3637dc3ee57848a66ae0edd902d5f0465e3504cd11f56c19389",
+      "sources": [
+        "impact-sounds/Audio/impactBell_heavy_001.ogg",
+        "local:quadratic phase sweep with sin² envelope"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "victory": {
+      "path": "res://assets/audio_v2/victory.wav",
+      "loop": false,
+      "seconds": 6.0,
+      "sha256": "73b5f12d57af339bc4df3903bdf5dae5dfe4fa7d271320576ee23844bb1059a5",
+      "sources": [
+        "local:original four-note D-major chime; additive synthesis, no external sample"
+      ],
+      "license": "CC0-1.0",
+      "processing": "decoded/resampled/layered/DC removed/5ms edge fades (one-shots)/peak normalized; loops use periodic synthesis"
+    },
+    "foothill_theme": {
+      "path": "res://assets/audio_v2/foothill_theme.ogg",
+      "loop": true,
+      "seconds": 48,
+      "sha256": "3a3d79fd1c4d8666f0e185904eebedefb0aa27b062bb1e63157771d83dcea5b7",
+      "sources": [
+        "local:audio_v2/compose_mountain.py; original score seed 20261118; no external samples"
+      ],
+      "license": "CC0-1.0",
+      "processing": "humanized additive flute and strings, filtered breath, stereo pan and cross delay; Vorbis q6"
+    },
+    "east_peak_theme": {
+      "path": "res://assets/audio_v2/east_peak_theme.ogg",
+      "loop": true,
+      "seconds": 48,
+      "sha256": "892fa10a37f3164bbd0879f3a6c9a2e4ca5a56eb3bd3cc9c7d9f43d05e6a79f9",
+      "sources": [
+        "local:audio_v2/compose_mountain.py; original score seed 20261118; no external samples"
+      ],
+      "license": "CC0-1.0",
+      "processing": "humanized additive flute and strings, filtered breath, stereo pan and cross delay; Vorbis q6"
+    },
+    "bow_acquired": {
+      "path": "res://assets/audio_v2/bow_acquired.ogg",
+      "loop": false,
+      "seconds": 12,
+      "sha256": "99c3bbd9344f65927d241fcf01e937bdde47fab1e9b7e5c3d501fde4dfa66785",
+      "sources": [
+        "local:audio_v2/compose_mountain.py; original score seed 20261118; no external samples"
+      ],
+      "license": "CC0-1.0",
+      "processing": "humanized additive flute and strings, filtered breath, stereo pan and cross delay; Vorbis q6"
+    },
+    "dash_whiff": {
+      "path": "res://assets/audio_v2/dash_whiff.wav",
+      "loop": false,
+      "seconds": 0.52,
+      "sha256": "7890aceebdea00f2a934d9e241111aef2cf71f88eef07c962b6323e9a72874b9",
+      "sources": [
+        "procedural synthesis (original, no third-party sample)"
+      ],
+      "license": "original",
+      "processing": "44.1 kHz mono 16-bit, DC removed, edge fades, peak normalized"
+    },
+    "sword_hit_2": {
+      "path": "res://assets/audio_v2/sword_hit_2.wav",
+      "loop": false,
+      "seconds": 0.42,
+      "sha256": "fd4aa56b5ad7082227e99f9457699a3bd1126b565099048003fd2d8a5db20551",
+      "sources": [
+        "procedural synthesis (original, no third-party sample)"
+      ],
+      "license": "original",
+      "processing": "44.1 kHz mono 16-bit, DC removed, edge fades, peak normalized"
+    },
+    "sword_hit_3": {
+      "path": "res://assets/audio_v2/sword_hit_3.wav",
+      "loop": false,
+      "seconds": 0.95,
+      "sha256": "1d80251b82d64f7c1aac80730f9cc89b6a3de7cffc07b6638739dba99741ae6d",
+      "sources": [
+        "procedural synthesis (original, no third-party sample)"
+      ],
+      "license": "original",
+      "processing": "44.1 kHz mono 16-bit, DC removed, edge fades, peak normalized"
+    },
+    "crawl_step": {
+      "path": "res://assets/audio_v2/crawl_step.wav",
+      "loop": false,
+      "seconds": 0.3,
+      "sha256": "da0417358ad7ebc195f1e859c0edb8092d75e38ad53dd73b4176fbbb4c1a8f91",
+      "sources": [
+        "procedural synthesis (original, no third-party sample)"
+      ],
+      "license": "original",
+      "processing": "44.1 kHz mono 16-bit, DC removed, edge fades, peak normalized"
+    }
+  },
+  "events": {
+    "footstep": {
+      "label": "石路脚步（三变体）",
+      "assets": [
+        "footstep_0",
+        "footstep_1",
+        "footstep_2"
+      ],
+      "gain_db": -13,
+      "cooldown": 0.13,
+      "priority": 0
+    },
+    "jump": {
+      "label": "起跳／空中二段跳",
+      "assets": [
+        "jump"
+      ],
+      "gain_db": -12,
+      "cooldown": 0.11,
+      "priority": 1
+    },
+    "land": {
+      "label": "落地",
+      "assets": [
+        "land"
+      ],
+      "gain_db": -9,
+      "cooldown": 0.14,
+      "priority": 1
+    },
+    "bow": {
+      "label": "弓弦放箭",
+      "assets": [
+        "bow"
+      ],
+      "gain_db": -10,
+      "cooldown": 0.09,
+      "priority": 2
+    },
+    "arrow_hit": {
+      "label": "箭矢命中",
+      "assets": [
+        "arrow_hit"
+      ],
+      "gain_db": -9,
+      "cooldown": 0.065,
+      "priority": 2
+    },
+    "sword_hit": {
+      "label": "剑刃命中",
+      "assets": [
+        "sword_hit"
+      ],
+      "gain_db": -8,
+      "cooldown": 0.075,
+      "priority": 3
+    },
+    "axe_hit": {
+      "label": "斧刃命中",
+      "assets": [
+        "axe_hit"
+      ],
+      "gain_db": -7,
+      "cooldown": 0.12,
+      "priority": 3
+    },
+    "hurt": {
+      "label": "角色受击",
+      "assets": [
+        "hurt"
+      ],
+      "gain_db": -8,
+      "cooldown": 0.18,
+      "priority": 4
+    },
+    "interact": {
+      "label": "地标互动",
+      "assets": [
+        "interact"
+      ],
+      "gain_db": -16,
+      "cooldown": 0.18,
+      "priority": 2
+    },
+    "teleport": {
+      "label": "幽冥传送",
+      "assets": [
+        "teleport"
+      ],
+      "gain_db": -10,
+      "cooldown": 0.3,
+      "priority": 5
+    },
+    "victory": {
+      "label": "胜利与救母",
+      "assets": [
+        "victory"
+      ],
+      "gain_db": -10,
+      "cooldown": 1.5,
+      "priority": 6
+    },
+    "dash": {
+      "label": "冲刺破风",
+      "assets": [
+        "dash_whiff"
+      ],
+      "gain_db": -11,
+      "cooldown": 0.18,
+      "priority": 2
+    },
+    "sword_combo_2": {
+      "label": "连击·第二段",
+      "assets": [
+        "sword_hit_2"
+      ],
+      "gain_db": -10,
+      "cooldown": 0.05,
+      "priority": 2
+    },
+    "sword_combo_3": {
+      "label": "连击·第三段重击",
+      "assets": [
+        "sword_hit_3"
+      ],
+      "gain_db": -7,
+      "cooldown": 0.05,
+      "priority": 3
+    },
+    "crawl": {
+      "label": "爬行摩擦",
+      "assets": [
+        "crawl_step"
+      ],
+      "gain_db": -17,
+      "cooldown": 0.22,
+      "priority": 1
+    }
+  },
+  "regions": {
+    "mountain": [
+      "huashan_music",
+      "huashan_wind"
+    ],
+    "underworld": [
+      "youming_music",
+      "youming_ambience"
+    ],
+    "foothill": [
+      "foothill_theme",
+      "huashan_wind"
+    ],
+    "east_peak": [
+      "east_peak_theme",
+      "huashan_wind"
+    ]
+  },
+  "sources": {
+    "impact-sounds/Audio/footstep_concrete_000.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/footstep_concrete_001.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/footstep_concrete_002.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "rpg-audio/Audio/cloth2.ogg": {
+      "page": "https://kenney.nl/assets/rpg-audio",
+      "archive": "kenney_rpg-audio.zip",
+      "archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "original_sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/impactSoft_heavy_000.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/footstep_concrete_003.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "rpg-audio/Audio/knifeSlice.ogg": {
+      "page": "https://kenney.nl/assets/rpg-audio",
+      "archive": "kenney_rpg-audio.zip",
+      "archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "original_sha256": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "rpg-audio/Audio/metalLatch.ogg": {
+      "page": "https://kenney.nl/assets/rpg-audio",
+      "archive": "kenney_rpg-audio.zip",
+      "archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "original_sha256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/impactWood_light_001.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/impactMetal_light_002.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "25a96f90a9a1f88a531e824e126f0519504625e5635e65a72e4f31611428db29",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "rpg-audio/Audio/knifeSlice2.ogg": {
+      "page": "https://kenney.nl/assets/rpg-audio",
+      "archive": "kenney_rpg-audio.zip",
+      "archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "original_sha256": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "rpg-audio/Audio/chop.ogg": {
+      "page": "https://kenney.nl/assets/rpg-audio",
+      "archive": "kenney_rpg-audio.zip",
+      "archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "original_sha256": "d00c2b3c9fff07e376145c8c8c45c90e5084ec192f6ce0387db233f7b86f1486",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/impactMining_000.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "36b4ea107222d073c67ca64dde26944975609202d5090b2f2021213c1a7e35cd",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/impactPunch_medium_001.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/impactBell_heavy_000.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds/Audio/impactBell_heavy_001.ogg": {
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "archive": "kenney_impact-sounds.zip",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_sha256": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "assets": {
+    "east_drop_chain_snap": {
+      "path": "res://assets/audio_v2/east_drop_chain_snap.wav",
+      "loop": false,
+      "seconds": 0.44,
+      "sha256": "82d566729457f1b7583a553dd823a881318dac63d9918af88bc5e1aea12186e7",
+      "sources": [
+        "local: original procedural Foley, no external samples"
+      ],
+      "license": "CC0-1.0",
+      "processing": "inharmonic metal resonances and progressively softer link impacts, DC blocked and edge faded"
+    },
+    "east_drop_hinge_turn": {
+      "path": "res://assets/audio_v2/east_drop_hinge_turn.wav",
+      "loop": false,
+      "seconds": 1.22,
+      "sha256": "ed05d2f5a5a50f0a089b4747d8c19ae0d5bff92e00b0054b0e7a2f0763146e5d",
+      "sources": [
+        "local: original procedural Foley, no external samples"
+      ],
+      "license": "CC0-1.0",
+      "processing": "layered stick-slip friction and damped wooden knocks, DC blocked and edge faded"
+    },
+    "east_drop_ground_contact": {
+      "path": "res://assets/audio_v2/east_drop_ground_contact.wav",
+      "loop": false,
+      "seconds": 0.56,
+      "sha256": "755fbabc55694d234105b90ac5b394fc5546b5aedca5d2b8c6df9be6f5528818",
+      "sources": [
+        "local: original procedural Foley, no external samples"
+      ],
+      "license": "CC0-1.0",
+      "processing": "damped wood on earth, short gravel bursts and a soft plank settle, DC blocked and edge faded"
+    }
+  },
+  "events": {
+    "east_drop_chain_snap": {
+      "label": "东峰落桥／铁锁断链",
+      "assets": [
+        "east_drop_chain_snap"
+      ],
+      "gain_db": -8,
+      "cooldown": 0.44,
+      "priority": 5
+    },
+    "east_drop_hinge_turn": {
+      "label": "东峰落桥／木桥转轴",
+      "assets": [
+        "east_drop_hinge_turn"
+      ],
+      "gain_db": -10,
+      "cooldown": 1.22,
+      "priority": 5
+    },
+    "east_drop_ground_contact": {
+      "label": "东峰落桥／触地收声",
+      "assets": [
+        "east_drop_ground_contact"
+      ],
+      "gain_db": -8,
+      "cooldown": 0.56,
+      "priority": 5
+    }
+  }
+}

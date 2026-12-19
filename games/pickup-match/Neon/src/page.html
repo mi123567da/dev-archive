@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1eb">
+<meta name="referrer" content="no-referrer">
+<title>取件码消消乐</title>
+<link rel="icon" href="data:image/svg+xml,@@ICON@@">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <header>
+    <h1>@@LOGO@@取件码消消乐</h1>
+    <div class="utilities">
+      <button class="icon" id="sndBtn" type="button" aria-label="提示音" aria-pressed="true"></button>
+      <button class="icon" id="settingsBtn" type="button" aria-label="设置与备份" title="设置与备份" data-icon="gear"></button>
+    </div>
+    <div class="actions">
+      <button class="btn second" id="openCam" type="button" aria-label="拍照或从相册添加" title="拍照或从相册添加"><span data-icon="cam"></span><span class="photoLabel">图片识别</span></button>
+      <button class="btn primary" id="openAdd" type="button"><span data-icon="plus"></span>添加取件码</button>
+    </div>
+  </header>
+  <p class="storage" id="storage" role="alert" hidden></p>
+  <section class="hero" aria-label="取件进度">
+    <div class="scene" aria-hidden="true">@@SCENE@@</div>
+    <div class="tally">
+      <div class="statement" id="statement" aria-live="polite"></div>
+      <div class="meter" role="progressbar" id="bar" aria-label="已取比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+      <div class="totals"><span>已取 <strong id="doneN">0</strong> / <span id="totN">0</span> 件</span><span id="percent">0%</span></div>
+    </div>
+  </section>
+  <section class="collection" aria-label="取件清单">
+    <div class="tools">
+      <div class="switch" role="group" aria-label="切换清单">
+        <button id="pendingTab" aria-pressed="true">待取 <b id="pendingCount">0</b></button>
+        <button id="doneTab" aria-pressed="false">已取 <b id="doneCount">0</b></button>
+      </div>
+      <div class="controls">
+        <button class="icon" id="findBtn" data-icon="search" aria-label="搜索清单" title="搜索清单" aria-expanded="false" aria-controls="searchBar"></button>
+        <label class="sort" id="sortBox"><span data-icon="sort"></span><span id="sortLabel">按取件码</span><span data-icon="down"></span>
+          <select id="sort" aria-label="待取排序方式"><option value="code">按取件码</option><option value="place">按取件点</option><option value="time">最近添加</option></select>
+        </label>
+        <button id="clearDone" class="quiet danger" hidden><span data-icon="trash"></span>清空已取</button>
+      </div>
+    </div>
+    <div id="searchBar" hidden><span data-icon="search"></span><input id="search" type="search" placeholder="搜索取件码、快递公司或取件点" aria-label="搜索取件码、快递公司或取件点" autocomplete="off" maxlength="80"><button class="quiet" id="stopSearch">取消</button></div>
+    <div class="infoLine" id="demoBar" hidden><span><span data-icon="info"></span><span>当前为示例，添加后自动替换</span></span><button class="quiet" id="clearDemo">清除示例</button></div>
+    <div class="infoLine" id="hint" hidden><span><span data-icon="swipe"></span>右滑或点对勾标记已取，点取件码可编辑</span></div>
+    <ul id="pending" class="tickets" aria-label="待取件"></ul>
+    <ul id="doneList" class="tickets" aria-label="已取件" hidden></ul>
+    <div id="emptyBox" class="empty" hidden></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head"><h2 id="sheetTitle">添加取件码</h2><button class="icon" id="sheetClose" aria-label="关闭" data-icon="x"></button></div>
+  <div class="scrollArea" id="sheetBody">
+    <div id="inputArea" class="stack">
+      <label for="paste" class="field">粘贴取件短信，或直接输入取件码</label>
+      <textarea id="paste" rows="3" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="30000" placeholder="一次可以粘贴多条，也可以每行输入一个码&#10;例：您的中通包裹已到幸福里驿站，请凭 3-2-0481 取件。"></textarea>
+      <div class="media"><button class="btn second" id="btnCam"><span data-icon="cam"></span>拍照</button><button class="btn second" id="btnPick"><span data-icon="img"></span>相册 / 截图</button><button class="btn second" id="addRow"><span data-icon="plus"></span>手动填写</button></div>
+      <figure id="photoFig" hidden>
+        <img id="photoImg" alt="待核对的取件码图片"><button id="removePhoto" class="icon" data-icon="x" aria-label="移除图片"></button>
+        <figcaption id="pstate" role="status"></figcaption>
+      </figure>
+      <p id="parseNote" class="note" role="status"></p>
+    </div>
+    <ul id="rows" class="stack"></ul>
+    <button id="another" class="quiet" hidden><span data-icon="plus"></span>再加一行</button>
+    <div id="settings" class="stack" hidden>
+      <label class="setting"><span><span data-icon="moon"></span>外观</span><select id="theme" aria-label="外观"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+      <button class="setting" id="exportBtn"><span><span data-icon="save"></span>导出清单备份</span><span data-icon="right"></span></button>
+      <button class="setting" id="importBtn"><span><span data-icon="folder"></span>导入清单备份</span><span data-icon="right"></span></button>
+      <p class="note" id="settingsNote" role="status">取件码保存在当前浏览器里。换设备、移动文件或清理浏览器数据前，请先导出备份。备份包含取件码，请妥善保管。</p>
+      <div class="privacy"><span data-icon="lock"></span>短信和图片只在本机识别，原文与图片不会写入清单备份。</div>
+    </div>
+    <div id="ask" class="note" hidden></div>
+  </div>
+  <div class="sheet-foot" id="sheetFoot">
+    <button class="btn second danger" id="delBtn" hidden>删除</button>
+    <button class="btn second" id="copyBtn" hidden><span data-icon="copy"></span>复制</button>
+    <button class="btn second" id="cancelBtn" hidden>取消</button>
+    <button class="btn primary" id="addGo" disabled>添加</button>
+  </div>
+</dialog>
+<input id="fCam" type="file" accept="image/*" capture="environment" hidden>
+<input id="fPick" type="file" accept="image/*" hidden>
+<input id="fJSON" type="file" accept="application/json,.json" hidden>
+<noscript>请使用启用了 JavaScript 的浏览器打开此文件。</noscript>
+<script>
+(() => {
+'use strict';
+@@SCRIPT@@
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>劈山 · 弓索捷径</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f5cd87;--fog:#a8c3c4;--ink:#102329;--mint:#88d8ca}
+body{background:#07161b;color:#eef4e7;margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{position:relative;width:min(100vw,177.77778dvh);height:auto;aspect-ratio:16/9;container-type:inline-size;background:#10232a;overflow:hidden;user-select:none;touch-action:none}
+header,footer{height:4.6875cqw;display:flex;align-items:center;gap:1cqw;padding-inline:2.1cqw;position:relative;z-index:1;font-size:1.27cqw}
+header{background:#10242b;border-bottom:1px solid #386068}
+footer{background:#0e2229;border-top:1px solid #375b62;justify-content:space-between}
+.brand{font-family:"STKaiti","KaiTi",serif;color:var(--gold);font-weight:bold;letter-spacing:.28cqw;font-size:2.05cqw}
+svg{width:2.15cqw;height:2.15cqw;stroke:var(--gold);fill:none;stroke-width:1.7}
+#room{font-size:1.54cqw;font-weight:bold;letter-spacing:.1cqw;padding-left:1.2cqw;border-left:1px solid #365458}
+#route{margin-right:auto;color:#f6d59d;margin-left:1.25cqw;font-size:1.29cqw}
+#route small{color:#9bb7bc;padding-right:.75cqw}
+#items{display:flex;gap:.55cqw;color:#628186}
+#items i{font-style:normal;padding:.1cqw;font-size:1.21cqw}
+#items .active{color:var(--gold)}
+#count{color:var(--mint);font-size:1.26cqw}
+#hint{color:#fbda9e;font-size:1.33cqw}
+#keys{color:var(--fog);font-size:1.15cqw;display:flex;gap:1.02cqw;align-items:center}
+kbd{padding:.075cqw .4cqw;border:1px solid #4d696d;border-radius:.3cqw;color:#e4efeb;font-family:inherit;margin-right:.25cqw;font-size:1.13cqw}
+button{font:inherit;color:#e6f2ee;background:#1b383e;border:1px solid #537174;cursor:pointer;border-radius:.4cqw;padding:.42cqw .86cqw}
+button:hover,button:focus-visible{color:var(--gold);border-color:var(--gold);outline:none}
+#screen{display:block;width:100%;height:46.875cqw}
+#page{position:absolute;inset:0;background:#08171ce8;display:grid;place-items:center;z-index:3}
+#page[hidden]{display:none}
+article{width:74cqw;background:#112830;border:1px solid #608486;padding:2.2cqw 2.7cqw;border-radius:.95cqw;font-size:1.34cqw;box-shadow:0 2cqw 6cqw #03101380}
+h1{margin:0;color:var(--gold);font-size:2.02cqw;letter-spacing:.24cqw}
+h2{font-size:1.32cqw;color:var(--mint);font-weight:500;margin:1cqw 0 .5cqw}
+p{margin:.55cqw 0;line-height:1.7}
+section{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw}
+#ways,#track{display:grid;grid-template-columns:repeat(3,1fr);gap:.4cqw .7cqw}
+#ways span{background:#17353d;padding:.53cqw .78cqw;border-left:.18cqw solid #628386}
+#ways .next{border-left-color:var(--gold);color:var(--gold)}
+#track{grid-template-columns:repeat(6,1fr);font-size:1.16cqw;margin:.56cqw 0 1.5cqw;color:#869fa1}
+#track b{font-weight:400;color:#dfefe9}#track strong{color:var(--gold)}
+hr{height:1px;border:none;background:#355157;margin:1.3cqw 0}
+#touch{display:none;position:absolute;bottom:5.7cqw;justify-content:space-between;width:100%;padding:0 1cqw}
+#touch button{width:5.8cqw;height:5.6cqw;background:#0a2835b8;border-radius:1cqw;font-size:1.85cqw;touch-action:none}
+#touch button:active{background:#73582d}
+@media(pointer:coarse){#touch{display:flex}#keys{display:none}#hint{font-size:1.6cqw}}
+</style>
+</head>
+<body>
+<main aria-label="劈山弓索捷径，路线灰盒">
+<header>
+<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m4 21 7-12 8 13m-5-5 5-9 9 13M7 23h18"/></svg>
+<span class="brand">劈山</span><span id="room"></span><span id="route"></span>
+<div id="items"><i>弓</i><i>斧</i><i>魂</i></div><span id="count"></span><button id="map" aria-label="行程与暂停">行程　M</button>
+</header>
+<canvas id="screen" width="1280" height="600" aria-label="横版行动场景，左右移动，空格键跳跃，E互动，K挥斧"></canvas>
+<footer><span id="hint" aria-live="polite"></span><div id="keys"><span><kbd>A D</kbd>移动</span><span><kbd>空格</kbd>跳跃</span><span><kbd>↓ 空格</kbd>下穿</span><span><kbd>E</kbd>互动</span><span><kbd>K</kbd>挥斧</span><span><kbd>Q</kbd>回稳地</span></div></footer>
+<div id="touch"><div><button data-key="ArrowLeft">左</button> <button data-key="ArrowRight">右</button> <button data-key="ArrowDown">下</button></div><div><button data-key="KeyK">劈</button> <button data-key="KeyE">用</button> <button data-key="Space">跳</button></div></div>
+<div id="page" hidden>
+<article role="dialog" aria-labelledby="title" aria-modal="true">
+<section><h1 id="title">山中行程</h1><span id="location"></span><button id="resume">继续　Esc</button></section>
+<hr>
+<p id="task"></p>
+<h2>此处通路</h2><div id="ways"></div>
+<h2 id="visited"></h2><div id="track"></div>
+<p>左右移动，空格起跳，接近最高点再跳能到更高的台面。下方亮起时，按住 ↓ 再按空格。</p>
+<p>在灯座前按 E，通过红色朱纹前先面向它按 K。乘索时按空格松手，按 Q 回到最近站稳处。</p>
+<hr>
+<section><div>乙案 · 无贴图试走　/　进度只留在本页，关闭即清空</div><button id="diag">显示碰撞线　F2</button><button id="restart">重新出发</button></section>
+</article></div>
+</main>
+<script>
+const DB={"config":{"stepHz":60,"worldWidth":1280,"body":[30,58],"spawn":["S",288,404,0],"safeEdge":30,"safeTicks":12,"gateRadius":48,"cave":{"speed":410,"jump":636,"g":1600,"accel":4400,"brake":2900,"grace":0.105,"buffer":0.13,"maxFall":1024,"spring":1060,"pad":12},"surface":{"speed":390,"jump":590,"g":1450,"grace":0,"buffer":0.075,"pad":0,"snap":12},"camera":{"width":1160,"height":543.75,"canvas":[1280,600],"look":0.22,"lookResponse":3.6,"smoothing":7,"gutter":32,"dropMargin":48,"offset":92,"maxPan":132},"rides":{"B29":[1540,224,367,82,2.7],"B30":[1450,191,468,47,2.45],"B26":[520,890,187,0,2.35]}},"rooms":{"fern":{"name":"青萝潭","cave":true,"grid":[2,2],"lines":[[[0,536],[370,536],[518,466],[732,466],[891,536],[1280,536]],[[393,318],[625,318]],[[668,176],[946,176]],[[992,327],[1190,327]]],"ports":[{"edge":0,"to":"brook","at":[1190,536.0,0],"out":[1,0],"fromP11":[1190,536]},{"edge":3,"to":"axis","at":[802,176.0,2],"out":[0,-1],"fromP11":[802,176]},{"edge":7,"to":"pool","at":[633,466.0,0],"out":[0,1],"fromP11":[633,466]},{"edge":16,"to":"coal","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":17,"to":"S","at":[243,536.0,0],"out":[0,0],"fromP11":[243,536]}],"seeds":[{"id":"fern","at":[1086,327.0,3]}],"springs":[],"zone":"mist","framing":[58.0,584.0],"rescueY":681},"brook":{"name":"流萤栈","cave":true,"grid":[3,2],"lines":[[[0,536],[170,536],[294,492]],[[428,492],[549,492],[680,446],[825,446]],[[961,499],[1060,536],[1280,536]],[[590,269],[839,269]]],"ports":[{"edge":0,"to":"fern","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":1,"to":"falls","at":[1190,536.0,2],"out":[1,0],"fromP11":[1190,536]}],"seeds":[{"id":"brook","at":[714,269.0,3]}],"springs":[],"zone":"mist","framing":[418.0,584.0],"rescueY":681},"falls":{"name":"鸣泉崖","cave":true,"grid":[4,2],"lines":[[[0,536],[300,536],[459,485],[885,485],[1050,536],[1280,536]],[[288,334],[536,334]],[[540,198],[842,198]],[[960,351],[1200,351]]],"ports":[{"edge":1,"to":"brook","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":2,"to":"sun","at":[689,198.0,2],"out":[0,-1],"fromP11":[689,198]}],"seeds":[{"id":"falls","at":[401,334.0,1]}],"springs":[[689,485.0,0]],"zone":"mist","framing":[80.0,584.0],"rescueY":681},"sun":{"name":"栖日台","cave":true,"grid":[4,1],"lines":[[[0,536],[1280,536]],[[540,362],[918,362]],[[897,204],[1164,204]],[[195,368],[430,368]]],"ports":[{"edge":2,"to":"falls","at":[1140,536.0,0],"out":[0,1],"fromP11":[1140,536]},{"edge":14,"to":"summit","at":[1035,204.0,2],"out":[0,-1],"fromP11":[1035,204]},{"edge":15,"to":"axis","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":18,"to":"E","at":[758,362.0,1],"out":[0,0],"fromP11":[758,362]}],"seeds":[{"id":"sun","at":[322,368.0,3]},{"id":"arch","at":[1230,536.0,0]}],"springs":[],"zone":"high","framing":[86.0,584.0],"rescueY":681},"axis":{"name":"千灯井","cave":true,"grid":[2,1],"lines":[[[0,536],[317,536],[451,533],[811,533],[946,536],[1280,536]],[[211,389],[422,389]],[[480,260],[805,260]],[[862,376],[1086,376]]],"ports":[{"edge":3,"to":"fern","at":[634,533.0,0],"out":[0,1],"fromP11":[634,533]},{"edge":6,"to":"bell","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":11,"to":"wind","at":[616,260.0,2],"out":[0,-1],"fromP11":[616,260]},{"edge":15,"to":"sun","at":[1190,536.0,0],"out":[1,0],"fromP11":[1190,536]},{"edge":26,"to":"M","at":[524,533.0,0],"out":[0,0],"fromP11":[524,533]}],"seeds":[{"id":"axis","at":[978,376.0,3]}],"springs":[],"zone":"high","framing":[142.0,584.0],"rescueY":681},"coal":{"name":"赤石谷","cave":true,"grid":[0,2],"lines":[[[0,573],[248,573],[479,482],[628,482],[796,536],[1280,536]],[[48,407],[282,407]],[[290,253],[566,253]],[[770,350],[1097,350]]],"ports":[{"edge":4,"to":"fire","at":[391,253.0,2],"out":[0,-1],"fromP11":[391,253]},{"edge":10,"to":"soul","at":[177,573.0,0],"out":[0,1],"fromP11":[177,573]},{"edge":16,"to":"fern","at":[1190,536.0,0],"out":[1,0],"fromP11":[1190,536]}],"seeds":[{"id":"root","at":[940,350.0,3]},{"id":"coal","at":[553,482.0,0]}],"springs":[],"zone":"fire","framing":[135.0,621.0],"rescueY":718},"fire":{"name":"烛龙炉","cave":true,"grid":[0,1],"lines":[[[0,538],[228,538],[411,448],[666,448],[869,536],[1280,536]],[[397,271],[744,271]]],"ports":[{"edge":4,"to":"coal","at":[153,538.0,0],"out":[0,1],"fromP11":[153,538]},{"edge":5,"to":"bell","at":[1190,536.0,0],"out":[1,0],"fromP11":[1190,536]},{"edge":19,"to":"W","at":[494,448.0,0],"out":[0,0],"fromP11":[494,448]}],"seeds":[{"id":"fire","at":[584,271.0,1]}],"springs":[],"zone":"fire","framing":[330.0,586.0],"rescueY":683},"bell":{"name":"悬钟廊","cave":true,"grid":[1,1],"lines":[[[0,536],[276,536],[490,442],[726,442],[937,536],[1280,536]],[[292,287],[562,287]]],"ports":[{"edge":5,"to":"fire","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":6,"to":"axis","at":[1190,536.0,0],"out":[1,0],"fromP11":[1190,536]}],"seeds":[{"id":"bell","at":[406,287.0,1]}],"springs":[],"zone":"fire","framing":[418.0,584.0],"rescueY":681},"pool":{"name":"忘川渡","cave":true,"grid":[2,3],"lines":[[[0,536],[327,536],[505,452],[785,452],[981,536],[1280,536]],[[257,314],[484,314]],[[485,196],[718,196]],[[871,295],[1165,295]]],"ports":[{"edge":7,"to":"fern","at":[601,196.0,2],"out":[0,-1],"fromP11":[601,196]},{"edge":8,"to":"lotus","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":20,"to":"D","at":[663,452.0,0],"out":[0,0],"fromP11":[663,452]}],"seeds":[{"id":"pool","at":[974,295.0,3]},{"id":"pearl","at":[1136,536.0,0]}],"springs":[],"zone":"night","framing":[78.0,584.0],"rescueY":681},"lotus":{"name":"照影沼","cave":true,"grid":[1,3],"lines":[[[0,536],[269,536]],[[402,488],[517,488],[662,444],[838,444]],[[972,498],[1074,536],[1280,536]],[[524,271],[735,271]]],"ports":[{"edge":8,"to":"pool","at":[1190,536.0,2],"out":[1,0],"fromP11":[1190,536]},{"edge":9,"to":"soul","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]}],"seeds":[{"id":"lotus","at":[611,271.0,3]}],"springs":[],"zone":"night","framing":[418.0,584.0],"rescueY":681},"soul":{"name":"归魂台","cave":true,"grid":[0,3],"lines":[[[0,555],[192,555],[370,609],[559,609],[740,536],[1280,536]],[[334,428],[610,428]],[[624,343],[852,343]],[[867,160],[1220,160]],[[69,365],[264,365]]],"ports":[{"edge":9,"to":"lotus","at":[1190,536.0,0],"out":[1,0],"fromP11":[1190,536]},{"edge":10,"to":"coal","at":[1045,160.0,3],"out":[0,-1],"fromP11":[1045,160]},{"edge":21,"to":"T","at":[468,428.0,1],"out":[0,0],"fromP11":[468,428]}],"seeds":[{"id":"soul","at":[161,365.0,4]}],"springs":[],"zone":"night","framing":[42.0,584.0],"rescueY":754},"wind":{"name":"扶摇关","cave":true,"grid":[2,0],"lines":[[[0,536],[360,536],[542,465],[690,465],[835,397],[885,397],[1040,477],[1148,536],[1280,536]],[[201,344],[455,344]]],"ports":[{"edge":11,"to":"axis","at":[226,536.0,0],"out":[0,1],"fromP11":[226,536]},{"edge":12,"to":"bridge","at":[1190,536.0,0],"out":[1,0],"fromP11":[1190,536]}],"seeds":[{"id":"wind","at":[311,344.0,1]}],"springs":[],"zone":"high","framing":[418.0,584.0],"rescueY":681},"bridge":{"name":"鹊羽桥","cave":true,"grid":[3,0],"lines":[[[0,536],[190,536],[304,487]],[[470,441],[795,441]],[[961,487],[1084,536],[1280,536]]],"ports":[{"edge":12,"to":"wind","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":13,"to":"summit","at":[1190,536.0,2],"out":[1,0],"fromP11":[1190,536]}],"seeds":[{"id":"bridge","at":[634,441.0,1]}],"springs":[],"zone":"high","framing":[418.0,584.0],"rescueY":681},"summit":{"name":"月桂峰","cave":true,"grid":[4,0],"lines":[[[0,536],[299,536],[515,456],[688,456],[897,536],[1280,536]],[[604,304],[967,304]],[[166,362],[385,362]]],"ports":[{"edge":13,"to":"bridge","at":[90,536.0,0],"out":[-1,0],"fromP11":[90,536]},{"edge":14,"to":"sun","at":[1110,536.0,0],"out":[0,1],"fromP11":[1110,536]},{"edge":22,"to":"P","at":[820,304.0,1],"out":[0,0],"fromP11":[820,304]}],"seeds":[{"id":"summit","at":[249,362.0,2]}],"springs":[],"zone":"high","framing":[186.0,584.0],"rescueY":681},"S":{"name":"山脚庭院","cave":false,"grid":null,"lines":[[[0,404],[364,404],[538,330],[810,330],[978,255],[1280,255]],[[494,504],[795,504],[927,538],[1280,538]]],"ports":[{"edge":17,"to":"fern","at":[1080,255.0,0],"out":[0,0],"fromP11":[5857.5,3928.0]},{"edge":23,"to":"U","at":[1090,538.0,1],"out":[0,0],"fromP11":[5857.5,3928.0]},{"edge":27,"to":"P","at":[105,404.0,0],"out":[0,0],"fromP11":[5857.5,3928.0]}],"seeds":[],"springs":[],"zone":"mist","framing":[137.0,586.0],"rescueY":683},"E":{"name":"东峰弓台","cave":false,"grid":null,"lines":[[[0,483],[303,483],[490,401],[755,401],[925,334],[1280,334]]],"ports":[{"edge":18,"to":"sun","at":[126,483.0,0],"out":[0,0],"fromP11":[11910.0,1430.5]},{"edge":28,"to":"W","at":[1115,334.0,0],"out":[0,0],"fromP11":[11910.0,1430.5]}],"seeds":[],"springs":[],"zone":"high","framing":[216.0,531.0],"rescueY":628},"W":{"name":"西峰炉庭","cave":false,"grid":null,"lines":[[[0,443],[264,443],[387,396],[968,396],[1080,437],[1280,437]],[[423,568],[908,568]]],"ports":[{"edge":19,"to":"fire","at":[650,568.0,1],"out":[0,0],"fromP11":[870.0,2690.5]},{"edge":28,"to":"E","at":[134,443.0,0],"out":[0,0],"fromP11":[870.0,2690.5]},{"edge":29,"to":"U","at":[1156,437.0,0],"out":[0,0],"fromP11":[870.0,2690.5]}],"seeds":[],"springs":[],"zone":"fire","framing":[278.0,616.0],"rescueY":713},"U":{"name":"山脚幽门","cave":false,"grid":null,"lines":[[[0,312],[397,312],[550,380],[830,380],[1050,292],[1280,292]],[[483,546],[1220,546]]],"ports":[{"edge":23,"to":"S","at":[124,312.0,0],"out":[0,0],"fromP11":[7665.0,4033.0]},{"edge":24,"to":"D","at":[1010,546.0,1],"out":[0,0],"fromP11":[7665.0,4033.0]},{"edge":29,"to":"W","at":[1110,292.0,0],"out":[0,0],"fromP11":[7665.0,4033.0]}],"seeds":[],"springs":[],"zone":"mist","framing":[174.0,594.0],"rescueY":691},"D":{"name":"幽冥归途","cave":false,"grid":null,"lines":[[[0,452],[275,452],[499,530],[734,530],[1003,416],[1280,416]]],"ports":[{"edge":20,"to":"pool","at":[1090,416.0,0],"out":[0,0],"fromP11":[10357.5,5698.0]},{"edge":24,"to":"U","at":[124,452.0,0],"out":[0,0],"fromP11":[10357.5,5698.0]}],"seeds":[],"springs":[],"zone":"night","framing":[298.0,500.0],"rescueY":675},"T":{"name":"幽冥魂台","cave":false,"grid":null,"lines":[[[0,485],[360,485],[581,388],[830,388],[1014,310],[1280,310]]],"ports":[{"edge":21,"to":"soul","at":[148,485.0,0],"out":[0,0],"fromP11":[2167.5,4708.0]},{"edge":25,"to":"M","at":[1120,310.0,0],"out":[0,0],"fromP11":[2167.5,4708.0]}],"seeds":[],"springs":[],"zone":"night","framing":[192.0,533.0],"rescueY":630},"M":{"name":"中央古道","cave":false,"grid":null,"lines":[[[0,559],[1280,559]],[[340,397],[768,397]],[[713,234],[1210,234]]],"ports":[{"edge":25,"to":"T","at":[133,559.0,0],"out":[0,0],"fromP11":[7575.0,2420.5]},{"edge":26,"to":"axis","at":[542,397.0,1],"out":[0,0],"fromP11":[7575.0,2420.5]},{"edge":30,"to":"P","at":[1080,234.0,2],"out":[0,0],"fromP11":[7575.0,2420.5]}],"seeds":[],"springs":[],"zone":"high","framing":[116.0,607.0],"rescueY":704},"P":{"name":"月下山顶","cave":false,"grid":null,"lines":[[[0,485],[247,485],[437,399],[586,344],[915,344],[1092,418],[1280,418]]],"ports":[{"edge":22,"to":"summit","at":[124,485.0,0],"out":[0,0],"fromP11":[7500.0,770.5]},{"edge":27,"to":"S","at":[1160,418.0,0],"out":[0,0],"fromP11":[7500.0,770.5]},{"edge":30,"to":"M","at":[499,376.1141,0],"out":[0,0],"fromP11":[7500.0,770.5]}],"seeds":[],"springs":[],"zone":"high","framing":[226.0,533.0],"rescueY":630}},"edges":[{"id":"B01","a":"fern","b":"brook","name":"古道","need":0,"seal":0,"main":true},{"id":"B02","a":"brook","b":"falls","name":"古道","need":0,"seal":0,"main":true},{"id":"B03","a":"falls","b":"sun","name":"古道","need":0,"seal":0,"main":true},{"id":"B04","a":"axis","b":"fern","name":"古道","need":1,"seal":0,"main":false},{"id":"B05","a":"coal","b":"fire","name":"古道","need":1,"seal":0,"main":false},{"id":"B06","a":"fire","b":"bell","name":"古道","need":15,"seal":1,"main":false},{"id":"B07","a":"bell","b":"axis","name":"古道","need":15,"seal":2,"main":false},{"id":"B08","a":"fern","b":"pool","name":"古道","need":15,"seal":4,"main":false},{"id":"B09","a":"pool","b":"lotus","name":"古道","need":15,"seal":8,"main":true},{"id":"B10","a":"lotus","b":"soul","name":"古道","need":0,"seal":0,"main":true},{"id":"B11","a":"soul","b":"coal","name":"古道","need":16,"seal":0,"main":false},{"id":"B12","a":"axis","b":"wind","name":"古道","need":16,"seal":0,"main":false},{"id":"B13","a":"wind","b":"bridge","name":"古道","need":16,"seal":0,"main":false},{"id":"B14","a":"bridge","b":"summit","name":"古道","need":16,"seal":0,"main":false},{"id":"B15","a":"summit","b":"sun","name":"古道","need":16,"seal":0,"main":false},{"id":"B16","a":"sun","b":"axis","name":"合并穿云涧","need":1,"seal":0,"main":false},{"id":"B17","a":"fern","b":"coal","name":"合并盘根洞","need":1,"seal":0,"main":false},{"id":"B18","a":"fern","b":"S","name":"莲门","need":0,"seal":0,"main":true},{"id":"B19","a":"sun","b":"E","name":"莲门","need":0,"seal":0,"main":true},{"id":"B20","a":"fire","b":"W","name":"莲门","need":0,"seal":0,"main":false},{"id":"B21","a":"pool","b":"D","name":"莲门","need":0,"seal":0,"main":true},{"id":"B22","a":"soul","b":"T","name":"莲门","need":0,"seal":0,"main":true},{"id":"B23","a":"summit","b":"P","name":"莲门","need":0,"seal":0,"main":false},{"id":"B24","a":"S","b":"U","name":"山脚石径","need":0,"seal":0,"main":false},{"id":"B25","a":"U","b":"D","name":"幽门双渡","need":15,"seal":0,"main":true},{"id":"B26","a":"T","b":"M","name":"随魂升井","need":16,"seal":0,"main":true},{"id":"B27","a":"M","b":"axis","name":"中峰井口","need":16,"seal":0,"main":false},{"id":"B28","a":"P","b":"S","name":"结局裂隙","need":17,"seal":0,"main":false},{"id":"B29","a":"E","b":"W","name":"弓索横渡","need":1,"seal":0,"main":true},{"id":"B30","a":"W","b":"U","name":"炉下滑索","need":15,"seal":0,"main":true},{"id":"B31","a":"M","b":"P","name":"中央登顶","need":16,"seal":0,"main":true}],"quests":[{"room":"E","at":[634,401.0,0],"title":"取后羿弓","key":"E"},{"room":"W","at":[429,396.0,0],"title":"射破拘押门","key":"E"},{"room":"W","at":[429,396.0,0],"title":"救出工人","key":"E"},{"room":"W","at":[568,396.0,0],"title":"随阿梁到井口","key":"E"},{"room":"W","at":[721,396.0,0],"title":"察看铁楔","key":"E"},{"room":"W","at":[855,396.0,0],"title":"扛第一根梁","key":"E"},{"room":"W","at":[455,396.0,0],"title":"撑左侧","key":"E"},{"room":"W","at":[855,396.0,0],"title":"扛第二根梁","key":"E"},{"room":"W","at":[917,396.0,0],"title":"撑右侧","key":"E"},{"room":"W","at":[721,396.0,0],"title":"取铁楔","key":"E"},{"room":"W","at":[627,396.0,0],"title":"入炉","key":"E"},{"room":"W","at":[627,396.0,0],"title":"落锤一","key":"E"},{"room":"W","at":[627,396.0,0],"title":"落锤二","key":"E"},{"room":"W","at":[627,396.0,0],"title":"落锤三","key":"E"},{"room":"W","at":[912,396.0,0],"title":"试劈斧纹岩","key":"K"},{"room":"T","at":[708,388.0,0],"title":"接回母亲残魂","key":"E"},{"room":"P","at":[774,344.0,0],"title":"站稳重击救母","key":"K"}]};
+/* P12, 08 player.gd / lotus_motor.gd 参数及行走逻辑的受限移植。授权见资料/LICENSE.txt。 */
+'use strict';
+function makeGame(db) {
+ const {config:c,rooms,edges,quests}=db, dt=1/c.stepHz, cam=c.camera;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+ function height(line,x,pad=0) {
+   if(x<line[0][0]-pad||x>line.at(-1)[0]+pad)return null;
+   x=clamp(x,line[0][0],line.at(-1)[0]);
+   for(let i=1;i<line.length;i++){
+     const [x0,y0]=line[i-1],[x1,y1]=line[i];
+     if(x<=x1)return y0+(x-x0)*(y1-y0)/(x1-x0);
+   }
+ }
+ const names={1:'后羿弓',15:'开山斧',16:'母亲残魂',17:'救出母亲'};
+ let s;
+ function locate(room,point,face=1){
+   const [x,y,f]=point;
+   Object.assign(s,{room,x,y,f,vx:0,vy:0,face,air:1,grace:0,buf:0,ignore:-1,hit:null,ride:null,
+     stable:0,checkpoint:[x,y,f],groundY:y,wait:0,look:0,airTime:0,hold:false});
+   s.seen.add(room);
+   camera(true);
+ }
+ function reset(){
+   s={tick:0,progress:0,seals:0,seeds:new Set(),seen:new Set(),rescues:0,visits:0,cd:0,
+     event:'',toast:'',toastTime:0,moving:0,drop:0,hitTime:0};
+   locate(c.spawn[0],c.spawn.slice(1));
+   refresh();return s;
+ }
+ function toast(t,sec=1.35){s.toast=t;s.toastTime=sec}
+ function port(){return rooms[s.room].ports.find(p=>p.at[2]===s.f&&Math.abs(s.x-p.at[0])<=c.gateRadius)}
+ function quest(){let q=quests[s.progress];return q&&q.room===s.room?q:null}
+ function near(q){return q&&q.at[2]===s.f&&Math.abs(q.at[0]-s.x)<=c.gateRadius}
+ function locked(p){return s.progress<edges[p.edge].need}
+ function sealed(p){let b=edges[p.edge].seal;return !!(b&&!(b&s.seals))}
+ function nextPort(start,target){
+   if(start===target)return null;
+   let visited=new Set([start]),list=[[start,null]];
+   for(const [key,first] of list){
+     for(const p of rooms[key].ports){
+       if(visited.has(p.to)||locked(p))continue;
+       if(p.to===target)return first||p;
+       visited.add(p.to);list.push([p.to,first||p]);
+     }
+   }
+   return null;
+ }
+ function refresh(){
+   const target=quests[s.progress]?.room||'S';
+   s.goal=quest()||nextPort(s.room,target);
+ }
+ function lower(x=s.x,y=s.y,at=s.f){
+   if(at<0)return null;
+   const r=rooms[s.room],pad=r.cave?c.cave.pad:c.surface.pad;
+   // 先命中下一张物理站面，再审核承重余量。边沿遮挡时不能透过它预报更低一层。
+   let best=null;
+   for(let i=0;i<r.lines.length;i++){
+     if(i===at)continue;
+     const v=height(r.lines[i],x,pad);
+     if(v!==null&&v>y&&(!best||v<best[1]))best=[x,v,i];
+   }
+   if(!best||best[1]-y<80||best[1]-y>cam.height-cam.dropMargin-110)return null;
+   const l=r.lines[best[2]];
+   return Math.min(x-l[0][0],l.at(-1)[0]-x)>=c.safeEdge?best:null;
+ }
+ function camera(snap=false){
+   const decay=k=>snap?1:1-Math.exp(-k*dt);
+   const ride=s.ride;
+   let range=ride?ride.spec[0]+300:c.worldWidth, half=cam.height/2;
+   let desired=clamp(s.vx*cam.look,-cam.maxPan,cam.maxPan);
+   s.look+=(desired-s.look)*decay(cam.lookResponse);
+   let cx=range<cam.width?range/2:clamp(s.x+s.look,cam.width/2,range-cam.width/2);
+   let cy=ride?s.y-62:(s.f>=0?s.y:clamp(s.groundY,s.y-130,s.y+120))-cam.offset;
+   if(!ride&&s.f>=0){
+     const [top,bottom]=rooms[s.room].framing;
+     cy=clamp(cy,bottom-half,top+half);
+   }
+   let below=lower();
+   if(below)cy=Math.max(cy,below[1]-half+cam.dropMargin+14);
+   let t=decay(cam.smoothing);
+   s.cx=snap?cx:s.cx+(cx-s.cx)*t;
+   s.cy=snap?cy:s.cy+(cy-s.cy)*t;
+   // 连续运动时把脚面和完整下穿目标都夹在净画幅内，HUD 另占空间。
+   let bottom=s.y+cam.gutter;
+   if(below)bottom=Math.max(bottom,below[1]+cam.dropMargin);
+   s.cy=clamp(s.cy,bottom-half,s.y+half-110);
+   s.cx=clamp(s.cx,s.x-cam.width/2+cam.gutter,s.x+cam.width/2-cam.gutter);
+ }
+ function arrive(p){
+   let to=p.to,back=rooms[to].ports.find(q=>q.edge===p.edge);
+   locate(to,back.at,back.at[0]>640?-1:1);s.wait=.18;s.hold=true;
+   s.visits++;s.event='gate';s.toastTime=0;
+   if(edges[p.edge].id==='B25')s.cd=.8;
+   refresh();
+ }
+ function rescue(why){
+   const dest=s.checkpoint, face=s.face,room=s.room;
+   locate(room,dest,face);s.wait=.16;s.hold=true;s.rescues++;
+   s.event='recover';toast(why+' · 已回到稳固脚点');
+ }
+ function rideAt(t,spec){
+   const [w,a,b,d]=spec;
+   return [150+w*t,a+(b-a)*t+4*d*t*(1-t)];
+ }
+ function startRide(p,spec){
+   let reverse=s.room===edges[p.edge].b;
+   s.ride={p,spec,reverse,time:0,off:false};
+   [s.x,s.y]=rideAt(reverse?1:0,spec);
+   s.vx=s.vy=0;s.f=-1;s.look=0;s.face=reverse?-1:1;s.toastTime=0;
+   s.event='ride';camera(true);
+ }
+ function rideStep(k){
+   const v=s.ride;
+   if(k.jump&&!v.off){
+     v.off=true;s.vx*=.14;s.vy=0;s.event='release';
+   }
+   if(v.off){
+     s.x+=s.vx*dt;s.vy+=c.surface.g*dt;s.y+=s.vy*dt;
+     if(s.y>Math.max(v.spec[1],v.spec[2])+190)rescue('中途松手');
+   }else{
+     v.time+=dt;
+     let t=Math.min(1,v.time/v.spec[4]);
+     if(t>=1){arrive(v.p);return}
+     let f=t*t*(3-2*t), [x,y]=rideAt(v.reverse?1-f:f,v.spec);
+     s.vx=(x-s.x)/dt;s.vy=(y-s.y)/dt;s.x=x;s.y=y;
+   }
+   camera();
+ }
+ function action(k){
+   const q=quest(), p=port();
+   if(s.f<0){toast('先落地再行动',.75);return}
+   if(near(q)){
+     if((q.key==='K')!==!!k.axe){toast('按 '+q.key+' · '+q.title);return}
+     if(s.progress===16&&Math.abs(s.vx)>5){toast('松开方向键，站稳再重击');return}
+     s.progress++;s.event='quest';s.hitTime=k.axe?.36:.16;
+     toast(s.progress===17?'山门已开 · 带母亲回家':q.title+'  ✓',.85);
+     refresh();return;
+   }
+   if(!p){toast('走近灯座或任务光柱',.8);return}
+   const e=edges[p.edge];
+   if(locked(p)){toast('尚需'+names[e.need]);return}
+   if(sealed(p)){
+     if(!k.axe){toast('面朝朱纹，按 K 破印');return}
+     if(p.out[0]&&s.face!==p.out[0]){toast('请转身朝向朱纹');return}
+     s.hit={p,t:.20};s.hitTime=.44;s.event='swing';return;
+   }
+   if(k.axe){toast('按 E 前往'+rooms[p.to].name,.9);return}
+   if(e.id==='B25'&&s.cd>0){toast('幽门尚在冷却',.45);return}
+   if(c.rides[e.id]){startRide(p,c.rides[e.id]);return}
+   arrive(p);
+ }
+ function swing(){
+   let h=s.hit;if(!h)return;
+   h.t-=dt;
+   if(h.t>1e-8)return;
+   const p=h.p;s.hit=null;
+   if(s.f===p.at[2]&&Math.hypot(s.x-p.at[0],s.y-p.at[1]+46)<=166){
+     s.seals|=edges[p.edge].seal;s.event='break';toast('朱纹已破 · E 通过',.9);refresh();
+   }else toast('挥空了，回到朱纹旁再试');
+ }
+
+ function move(k){
+   const R=rooms[s.room],m=R.cave?c.cave:c.surface, prev=s.f;
+   let axis=clamp(k.axis||0,-1,1);
+   if(axis)s.face=Math.sign(axis);
+   s.grace=prev>=0?m.grace:Math.max(0,s.grace-dt);
+   s.buf=k.jump?m.buffer:Math.max(0,s.buf-dt);
+   if(R.cave){
+     const a=dt*(prev>=0||axis?m.accel:m.brake);
+     s.vx+=clamp(axis*m.speed-s.vx,-a,a);
+   }else s.vx=axis*m.speed;
+   s.vy=Math.min(m.maxFall||1500,s.vy+m.g*dt);
+   if(s.buf>0){
+     if(k.down&&prev>=0){
+       const down=lower();
+       if(down){
+         s.ignore=prev;s.f=-1;s.vy=146;s.air=0;s.grace=0;s.event='drop';s.drop++;
+       }else toast('脚下没有可下穿的安全台面',.85);
+       s.buf=0;
+     }else if(prev>=0||s.grace>0||s.air>0){
+       if(prev<0&&s.grace<=0)s.air--;
+       const spring=prev>=0&&R.springs.some(([x,y])=>Math.abs(x-s.x)<53&&Math.abs(y-s.y)<7);
+       s.ignore=-1;s.f=-1;s.grace=0;s.buf=0;
+       s.vy=-(spring?m.spring:m.jump);s.event=spring?'spring':'jump';
+     }
+   }
+   if(R.cave&&s.progress>=16&&k.float&&s.vy>115)s.vy=115;
+   // 组合键触发后垂直下穿一次，移动键在落地后重新生效。
+   if(s.ignore>=0)s.vx=0;
+   let x=clamp(s.x+s.vx*dt,34,c.worldWidth-34),y=s.y+s.vy*dt;
+   if(x===34||x===c.worldWidth-34)s.vx=0;
+   // 只对同一折线连续投影，遇到断层立刻离地。空中以相对脚面位移检测最早接触。
+   let floor=-1;
+   if(s.f>=0){
+     let v=height(R.lines[s.f],x,m.pad);
+     if(v!==null&&Math.abs(v-s.y)<=(m.snap||12)){
+       y=v;floor=s.f;
+     }
+   }
+   if(floor<0&&s.vy>=0){
+     let best=Infinity;
+     for(let i=0;i<R.lines.length;i++){
+       if(i===s.ignore||i===prev)continue;
+       let l=R.lines[i],newY=height(l,x,m.pad);
+       if(newY===null)continue;
+       let oldY=height(l,s.x,m.pad)??newY;
+       let d0=oldY-s.y,d1=newY-y;
+       if(d0<-.01||d1>.00001)continue;
+       let t=d0/Math.max(.0001,d0-d1);
+       if(t<best){best=t;floor=i}
+     }
+     if(floor>=0)y=height(R.lines[floor],x,m.pad);
+   }
+   if(floor>=0){
+     if(prev<0)s.event='land';
+     s.vy=0;s.air=1;s.ignore=-1;s.groundY=y;s.airTime=0;
+     const l=R.lines[floor],ok=Math.min(x-l[0][0],l.at(-1)[0]-x)>=c.safeEdge+12;
+     s.stable=ok&&prev===floor?s.stable+1:0;
+     if(s.stable>=c.safeTicks)s.checkpoint=[x,y,floor];
+   }else{
+     s.airTime+=dt;s.stable=0;
+   }
+   s.x=x;s.y=y;s.f=floor;
+   if(s.y>R.rescueY){rescue('坠落');return}
+   if(s.f>=0&&Math.abs(s.vx)>5)s.moving+=Math.abs(s.vx)*dt;
+   for(const item of R.seeds){
+     if(!s.seeds.has(item.id)&&Math.hypot(x-item.at[0],y-item.at[1])<=42){
+       s.seeds.add(item.id);toast('拾得莲子  '+s.seeds.size+' / 17',.84);
+     }
+   }
+ }
+ function step(k={}){
+   s.tick++;s.event='';
+   for(let key of ['cd','toastTime','wait','hitTime'])s[key]=Math.max(0,s[key]-dt);
+   if(k.recover){rescue('回到落脚处');return}
+   if(s.ride){rideStep(k);return}
+   if(s.hold&&!k.axis&&!k.use&&!k.axe&&!k.jump&&!k.down)s.hold=false;
+   if(s.wait>0||s.hold){camera();return}
+   if((k.use||k.axe)&&!s.hit){
+     const oldProgress=s.progress;
+     action(k);
+     if(s.ride||s.event==='gate'||s.progress!==oldProgress)return;
+   }
+   move(k);swing();camera();
+ }
+ function tip(){
+   if(s.ride)return s.ride.off?'松索坠落 · 返回上一安全落点':edges[s.ride.p.edge].name+'　·　空格松手　/　Q 退回';
+   if(s.hold)return '松开按键，再开始移动';
+   if(s.toastTime>0)return s.toast;
+   if(near(quest()))return quest().key+'　'+quest().title;
+   const p=port();
+   if(p){
+     let e=edges[p.edge],title=rooms[p.to].name;
+     if(locked(p))return title+'　·　需'+names[e.need];
+     if(sealed(p))return p.out[0]&&p.out[0]!==s.face?'转身面对朱纹　·　K 破印':'K　破除朱纹　·　'+title;
+     return 'E　'+(e.name==='古道'?'前往':e.name+' · ')+title;
+   }
+   if(rooms[s.room].springs.some(a=>near({at:a})))return '空格　借泉跃上高台';
+   if(lower())return '↓ + 空格　下穿至亮起的站台';
+   if(s.room==='S'&&s.progress===17)return '母子归家　·　仍可探索余下的古道';
+   if(s.room==='brook'||s.room==='lotus'||s.room==='bridge')return '接近断崖时起跳　·　空中再按一次可二段跳';
+   if(['M','sun','soul','falls'].includes(s.room))return '在最高点再按一次空格，跃上第二层';
+   return '靠近灯座按 E 通行　·　M 查看行程';
+ }
+ reset();
+ return {get s(){return s},db,step,reset,port,quest,near,height,lower,locked,sealed,rideAt,tip,nextPort,names};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=makeGame;
+
+(()=>{
+'use strict';
+const G=makeGame(DB),{rooms,edges,config:C,quests}=DB;
+const $=id=>document.getElementById(id),cv=$('screen'),g=cv.getContext('2d',{alpha:false});
+const camera=C.camera,W=camera.width,H=camera.height,k=1280/W;
+const gold='#ffd589',pale='#b9e8dc',cyan='#7de3cf',red='#ff8971',ink='#102831';
+const theme={
+ mist:['#153b4c','#78b3b6','#cde1cb','#53868e','#396770','#224852','#18353e','#88bcb7'],
+ night:['#1c253d','#526389','#a8b7c6','#4e6083','#374968','#263556','#1d2b46','#9faadb'],
+ fire:['#482e37','#b76f59','#f7bd81','#a5604b','#733f3a','#492e36','#34282e','#db9b70'],
+ high:['#21465d','#7d9eae','#f5dcad','#748e9d','#486878','#2b4659','#1a3340','#c2d7ce']
+};
+let paused=false,debug=false,backKey='',grad,sky,queued={},keys=new Set(),last=null,acc=0;
+function line(points,color,w=1){
+ g.beginPath();for(let [i,p] of points.entries())i?g.lineTo(...p):g.moveTo(...p);
+ g.strokeStyle=color;g.lineWidth=w;g.stroke();
+}
+function poly(points,color){g.beginPath();for(let [i,p] of points.entries())i?g.lineTo(...p):g.moveTo(...p);g.closePath();g.fillStyle=color;g.fill()}
+function dot(x,y,r,color){g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=color;g.fill()}
+function box(x,y,w,h,t){g.fillStyle=t;g.fillRect(x,y,w,h)}
+function text(v,x,y,col,size=16,weight=500,align='center'){
+ g.font=weight+' '+size+'px "Microsoft YaHei UI","Microsoft YaHei",sans-serif';g.textAlign=align;
+ g.textBaseline='middle';g.fillStyle=col;g.fillText(v,x,y);
+}
+function path(x,y,r,t){poly([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],t)}
+function background(s,pal){
+ if(sky!==pal){
+   sky=pal;grad=g.createLinearGradient(0,0,0,H);
+   grad.addColorStop(0,pal[0]);grad.addColorStop(.63,pal[1]);grad.addColorStop(1,pal[2]);
+ }
+ box(0,0,W,H,grad);
+ let sun=826-(s.cx-640)*.07;
+ dot(sun,112,77,'#fff3c80f');dot(sun,112,61,'#ffe6af16');dot(sun,112,49,'#ffedbc');
+ let n=Object.keys(rooms).indexOf(s.room);
+ for(let a=0;a<3;a++){
+   let dx=-(s.cx-640)*(.06+.07*a),dy=-(s.cy-350)*.09+41*a;
+   let pts=[[-200,H+8]];
+   for(let m=-2;m<13;m++){
+     const u=m*144+dx-a*48,b=188+dy+67*Math.sin(m*1.81+n*.8+a*2.7)+a*49;
+     pts.push([u,b+65],[u+59,b],[u+91,b+17],[u+100,b+48]);
+   }
+   pts.push([1450,H+8]);poly(pts,pal[3+a]);
+ }
+ for(let j=0;j<6;j++){
+   let x=(j*297+230+n*197+s.tick*.08)%(W+470)-220,y=135+(j*82+n*33)%265;
+   poly([[x-80,y],[x,y-4],[x+132,y],[x+47,y+4]],'#e8f3e526');
+ }
+ for(let a=0;a<3;a++){
+   let x=212+a*29+(s.tick*.08)%160, y=121-a*11+Math.sin(s.tick*.03+a)*4;
+   line([[x-8,y-4],[x,y],[x+10,y-6]],'#1837479c',1.7);
+ }
+}
+function shelf(points,i,pal,s){
+ const [a,y]=points[0],[b,z]=points.at(-1),len=b-a;
+ const base=i===0&&!['S','U','W'].includes(s.room);
+ const depth=base?520:Math.min(82,26+len*.08);
+ const edge=points.map(([x,u])=>[x,u+9]);
+ const underside=points.map(([x,u],j)=>[x+(j===0?22:j===points.length-1?-22:0),u+depth]).reverse();
+ poly([...points,...underside],pal[6]);
+ poly([...points,...edge.reverse()],pal[7]);
+ for(let j=0;j<points.length-1;j++){
+   let [x,u]=points[j],[v,t]=points[j+1],w=v-x;
+   poly([[x+7,u+11],[x+w*.76,u*.24+t*.76+11],[x+w*.39,u+Math.min(depth,45)]],'#feffed0d');
+ }
+ line(points,'#d2eddc',2.5);
+ if(!base){
+   for(let x=a+25;x<b-12;x+=38){let yy=G.height(points,x);line([[x,yy+13],[x-5,yy+18]],'#f6f3cd55',2)}
+ }
+ if(debug){
+   line(points,'#53fff0',2);
+   points.forEach(([x,y])=>dot(x,y,4,'#f9a864'));
+   text('L'+i,a+30,y+27,cyan,14);
+ }
+}
+function tag(x,y,str,color,primary=false){
+ const w=str.length*15.6+24,h=25;
+ const s=G.s,left=s.cx-W/2+w/2+7,right=s.cx+W/2-w/2-7;
+ x=Math.max(left,Math.min(right,x));
+ if(y<s.cy-H/2+13||y>s.cy+H/2-13)return;
+ // 跳过门牌高度时，文字移至人物另一侧，避免压住头和披带。
+ if(Math.abs(x-s.x)<w/2+46&&y>s.y-83&&y<s.y+15){
+   const gap=w/2+56,dx=s.x+gap<=right?gap:-gap;
+   x=Math.max(left,Math.min(right,s.x+dx));
+ }
+ poly([[x-w/2-5,y],[x-w/2,y-13],[x+w/2,y-13],[x+w/2+5,y],[x+w/2,y+13],[x-w/2,y+13]],primary?'#3c321f':'#102932e8');
+ if(primary)line([[x-w/2,y+13],[x+w/2,y+13]],gold,1.6);
+ text(str,x,y+.5,color,15.4,600);
+}
+function gate(p,s){
+ const e=edges[p.edge], [x,y]=p.at,guide=s.goal===p,closed=G.locked(p),seal=!closed&&G.sealed(p);
+ const color=closed?'#adc2c4':seal?red:guide?gold:pale;
+ if(Math.abs(s.cx-x)>W/2+15)return;
+ const cable=C.rides[e.id];
+ if(cable&&e.id!=='B26'){
+   const end=x<640?-180:1460;
+   line([[x,y-66],[end,y-125]],'#253f43',5);line([[x,y-66],[end,y-125]],'#ceaf76',2);
+ }
+ const base=guide?'#a57843':'#446264';
+ box(x-26,y-6,52,6,base);
+ line([[x-19,y-5],[x-19,y-60],[x,y-75],[x+19,y-60],[x+19,y-5]],ink,6);
+ line([[x-19,y-5],[x-19,y-60],[x,y-75],[x+19,y-60],[x+19,y-5]],color,2);
+ if(guide){dot(x,y-42,28,'#ffe38f1a');dot(x,y-42,20,'#ffc45f26')}
+ if(seal){
+   line([[x-13,y-21],[x+13,y-61]],red,5);line([[x-13,y-61],[x+13,y-21]],red,5);
+ }else if(closed){
+   line([[x-6,y-40],[x-6,y-49],[x,y-52],[x+6,y-49],[x+6,y-40]],color,2);
+   box(x-9,y-42,18,14,color);dot(x,y-36,2,ink);
+ }else{
+   path(x,y-42,11,color);path(x,y-42,5,base);line([[x,y-29],[x,y-17]],color,2);
+ }
+ let dx=s.room==='axis'&&x===524?-6:s.room==='axis'&&x===634?9:0;
+ let label=rooms[p.to].name;
+ if(guide&&cable)label=e.name;
+ tag(x+dx,y-97,label,color,guide);
+}
+function hero(s){
+ const x=s.x,y=s.y,o=s.face;
+ g.save();g.translate(x,y);g.scale(o,1);
+ let run=s.f>=0&&Math.abs(s.vx)>4;
+ const phase=run?Math.sin(s.moving*.045):0,arm=s.hitTime>0?Math.cos((.45-s.hitTime)*6):0;
+ if(s.f>=0){g.fillStyle='#05141a88';g.beginPath();g.ellipse(0,0,19,3.5,0,0,Math.PI*2);g.fill()}
+ for(let j of [-1,1]){
+   let xx=j*(s.f<0?10:6+phase*8),lift=run?Math.max(0,j*Math.cos(s.moving*.045))*6:s.f<0&&j===1?8:0;
+   line([[0,-23],[xx/2+2,-12-lift],[xx,-3-lift]],'#132435',8);
+   line([[xx-3,-2-lift],[xx+5,-2-lift]],'#422d29',4);
+ }
+ let wave=Math.sin(s.tick*.12)*3;
+ poly([[-3,-43],[-20,-46],[-31,-42+wave],[-49,-48+wave],[-38,-36+wave],[-20,-35],[-4,-38]],'#db5035');
+ poly([[-9,-40],[9,-40],[11,-27],[16,-15],[1,-19],[-16,-14],[-10,-30]],'#fff0cf');
+ poly([[-8,-40],[7,-28],[10,-33],[4,-40]],'#417172');
+ box(-10,-29,21,4,'#b54b32');
+ line([[-6,-39],[-14,-30],[-12-phase*5,-25]],'#e5c795',6);
+ line([[7,-38],[11+phase*5,-31],[16+phase*6,-30-arm*16]],'#ffedc7',6);
+ dot(1,-50,10,'#18303a');dot(3,-49,7.4,'#f4bd8d');
+ poly([[-9,-48],[-9,-56],[-4,-61],[6,-59],[12,-56],[6,-54],[-2,-53],[-5,-45]],'#152832');
+ dot(-4,-62,4.8,'#142934');line([[-7,-58],[0,-58]],gold,1.8);
+ line([[-10,-42],[9,-41]],'#ed613b',5);
+ dot(7,-50,1.2,ink);
+ if(s.ride&&!s.ride.off){line([[6,-38],[14,-57],[5,-73]],'#f8d7a3',5);dot(5,-74,5,gold)}
+ if(s.progress>=1){
+   line([[-15,-47],[-20,-39],[-21,-28],[-14,-17]],gold,2);line([[-15,-47],[-14,-17]],'#f3e7ba',1);
+ }
+ if(s.hitTime>0){
+   g.save();g.translate(10,-32);g.rotate(1.25-arm*1.75);
+   line([[0,0],[1,-44]],'#e8bb6b',4);poly([[0,-41],[17,-48],[16,-28],[0,-35]],'#e1f1db');g.restore();
+ }
+ g.restore();
+ if(debug){
+   g.strokeStyle='#ff987d';g.lineWidth=1.3;g.strokeRect(x-15,y-58,30,58);dot(x,y,3,'#ff6b67');
+ }
+}
+
+function render(){
+ const s=G.s,room=rooms[s.room],pal=theme[room.zone],ride=s.ride;
+ g.setTransform(k,0,0,k,0,0);background(s,pal);
+ g.save();g.translate(W/2-s.cx,H/2-s.cy);
+ if(ride){
+   let ps=[];
+   for(let i=0;i<=64;i++){let [x,y]=G.rideAt(i/64,ride.spec);ps.push([x+5,y-74])}
+   line(ps,ink,7);line(ps,gold,2.4);
+   for(let j of [0,1]){
+     let [x,y]=G.rideAt(j,ride.spec),end=edges[ride.p.edge][j?'b':'a'];
+     shelf([[x-95,y],[x+95,y]],1,pal,s);
+     tag(x,y-111,rooms[end].name,gold,true);
+     line([[x,y],[x,y-74]],ink,6);
+   }
+ }else{
+   room.lines.forEach((l,i)=>shelf(l,i,pal,s));
+   const below=G.lower();
+   if(below){
+     let [x,y,f]=below,ln=room.lines[f];
+     const a=Math.max(x-62,ln[0][0]+4),b=Math.min(x+62,ln.at(-1)[0]-4);
+     let ls=[[a,G.height(ln,a)],...ln.filter(([xx])=>xx>a&&xx<b),[b,G.height(ln,b)]];
+     line(ls,'#62f3d9',5);
+     for(let q=0;q<=2;q++)dot(x,s.y+22+q*9,2.4,cyan);
+     if(!room.ports.some(p=>Math.abs(p.at[0]-x)<90&&p.at[2]===f))tag(x,y-25,'下穿落点',cyan);
+   }
+   for(const [x,y] of room.springs){
+     for(let i=0;i<3;i++){
+       let yy=y-8-i*9;
+       line([[x-34,yy],[x-16,yy-6],[x,yy],[x+16,yy-6],[x+34,yy]],'#86f7ee',3);
+     }
+     for(let i=0;i<7;i++)dot(x+Math.cos(i*3)*29,y-27-(s.tick+i*18)%68,2.6,'#a3faf08c');
+     tag(x,y-104,'鸣泉 · 起跳',cyan);
+   }
+   for(const seed of room.seeds){
+     if(s.seeds.has(seed.id))continue;
+     let [x,y]=seed.at;y-=30+Math.sin(s.tick*.057)*3;
+     dot(x,y,14,'#62ebc632');path(x,y-3,7,cyan);
+     poly([[x-13,y-3],[x-5,y],[x,y+10],[x+5,y],[x+13,y-3],[x+8,y+7],[x,y+11],[x-8,y+7]],'#ddfbed');
+   }
+   room.ports.forEach(p=>gate(p,s));
+   const q=G.quest();
+   if(q){
+     let [x,y]=q.at;
+     box(x-20,y-7,40,7,'#d39154');
+     poly([[x-18,y-7],[x-8,y-96],[x+8,y-96],[x+18,y-7]],'#ffd08336');
+     path(x,y-43,16,gold);path(x,y-43,9,ink);path(x,y-43,5,'#f9d173');
+     tag(x,y-104,q.title,gold,true);
+   }
+ }
+ hero(s);g.restore();
+ if(debug){
+   box(0,0,W,28,'#0c2329ee');
+   text('x '+s.x.toFixed(1)+'   y '+s.y.toFixed(1)+'   ·   L'+s.f+'   ·   vx '+s.vx.toFixed(1)+'   vy '+s.vy.toFixed(1)+'   ·   视心 '+s.cx.toFixed(0)+' / '+s.cy.toFixed(0)+'   ·   60 Hz',16,14,cyan,14,500,'left');
+ }
+ const goal=s.goal;
+ let here=ride?edges[ride.p.edge].name:room.name;
+ let caption=ride?rooms[ride.p.to].name:goal?.title||(goal?rooms[goal.to].name:'母子归家');
+ const key=here+' '+caption+' '+s.progress+' '+s.seeds.size;
+ if(key!==backKey){
+   backKey=key;$('room').textContent=here;
+   $('route').innerHTML='<small>'+(ride?'前往':goal?.title?'当前任务':s.progress===17?'归途':'下一站')+'</small>'+caption;
+   $('count').textContent='莲子 '+s.seeds.size+'/17';
+   Array.from($('items').children).forEach((el,i)=>el.classList.toggle('active',s.progress>=[1,15,16][i]));
+ }
+ const tip=G.tip();
+ if($('hint').textContent!==tip)$('hint').textContent=tip;
+}
+function clear(){queued={};keys.clear();acc=0;last=null}
+function toggle(forced){
+ paused=forced===undefined?!paused:forced;
+ clear();$('page').hidden=!paused;
+ if(!paused){$('resume').blur();return}
+ const s=G.s,m=rooms[s.room],q=quests[s.progress];
+ $('restart').textContent='重新出发';
+ $('title').textContent=s.progress===17?'山开月明 · 救母归来':'山中行程';
+ $('location').textContent=m.name+'　·　莲子 '+s.seeds.size+' / 17';
+ $('task').textContent=q?'下一件事　去'+rooms[q.room].name+'，'+q.title+'。':'救母已成。经峰顶裂隙回山脚，或走支路集齐莲子。';
+ $('ways').innerHTML=m.ports.map(p=>{
+   const e=edges[p.edge],dx=p.at[0]-s.x,dy=p.at[1]-s.y;
+   const side=(Math.abs(dx)<49?'':dx<0?'左':'右')+(Math.abs(dy)<70?'':dy<0?'上':'下')||'此处';
+   const desc=G.locked(p)?'需'+G.names[e.need]:G.sealed(p)?'破纹':e.name;
+   return '<span class="'+(s.goal===p?'next':'')+'">'+side+' · '+rooms[p.to].name+'　'+desc+'</span>';
+ }).join('');
+ $('visited').textContent='已访 '+s.seen.size+' / 22　·　古道与地表';
+ $('track').innerHTML=Object.entries(rooms).map(([id,r])=>s.room===id?'<strong>◆ '+r.name+'</strong>':s.seen.has(id)?'<b>✓ '+r.name+'</b>':'<span>· '+r.name+'</span>').join('');
+ $('resume').focus();
+}
+function diag(){debug=!debug;$('diag').textContent=(debug?'隐藏':'显示')+'碰撞线　F2';render()}
+$('diag').onclick=diag;$('map').onclick=()=>toggle();$('resume').onclick=()=>toggle(false);
+$('restart').onclick=()=>{if($('restart').textContent==='确认重来'){G.reset();toggle(false);render()}else $('restart').textContent='确认重来'};
+function press(code){
+ if(keys.has(code))return;
+ if(['KeyM','Escape'].includes(code)){toggle();return}
+ if(code==='F2'){diag();return}
+ if(paused)return;
+ keys.add(code);
+ if(['Space','ArrowUp','KeyW'].includes(code)){queued.jump=true;queued.down=keys.has('ArrowDown')||keys.has('KeyS')}
+ if(code==='KeyE')queued.use=true;
+ if(code==='KeyK')queued.axe=true;
+ if(code==='KeyQ')queued.recover=true;
+}
+const codes=['KeyA','KeyD','KeyW','KeyS','KeyE','KeyK','KeyQ','KeyM','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space','Escape','F2'];
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||!codes.includes(e.code))return;
+ if(paused&&e.code==='Space'&&e.target.tagName==='BUTTON')return;
+ e.preventDefault();if(!e.repeat)press(e.code);
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>{if(!paused&&!test)toggle(true);else clear()});
+for(let el of document.querySelectorAll('[data-key]')){
+ el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);press(el.dataset.key)};
+ el.onlostpointercapture=()=>keys.delete(el.dataset.key);
+}
+function tick(){
+ if(paused)return;
+ G.step({...queued,axis:Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA')),
+  down:queued.down||keys.has('ArrowDown')||keys.has('KeyS'),float:keys.has('Space')||keys.has('ArrowUp')||keys.has('KeyW')});
+ queued={};
+}
+function frame(now){
+ let seconds=last===null?0:(now-last)/1000;last=now;
+ if(!paused){
+   acc+=Math.min(.15,seconds);
+   while(acc+1e-9>=1/C.stepHz){tick();acc-=1/C.stepHz}
+   render();
+ }
+ requestAnimationFrame(frame);
+}
+// 无头验收使用同一个游戏实例与绘制代码，逐个输入帧推进，无跳关或进度赋值。
+const test=location.hash==='#replay';
+if(test)window.P12={sample:()=>({room:G.s.room,x:G.s.x,y:G.s.y,f:G.s.f,progress:G.s.progress,cd:G.s.cd,visits:G.s.visits,
+   seeds:G.s.seeds.size,mask:G.s.seals,seen:G.s.seen.size,falls:G.s.rescues,tick:G.s.tick,tip:G.tip()}),
+   replay(frames){for(const v of frames)G.step(v);render();return this.sample()},
+   keyboard(n){for(let i=0;i<n;i++)tick();render();return this.sample()},paint:render};
+render();if(!test)requestAnimationFrame(frame);
+})();
+
+</script>
+<!--
+MIT License
+
+Copyright (c) 2026 劈山山脚操作原型作者
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body></html>

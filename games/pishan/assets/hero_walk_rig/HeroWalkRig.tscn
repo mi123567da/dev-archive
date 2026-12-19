@@ -1,0 +1,2162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/hero_walk_rig/rig_motion.gd" id="1_x8hs5"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/skirt.png" id="2_yj5kd"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/left_shoe.png" id="3_ph24f"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/left_shin.png" id="4_l85p3"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/left_thigh.png" id="5_on38r"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/right_shoe.png" id="6_wwh50"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/right_shin.png" id="7_wbpem"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/right_thigh.png" id="8_y00yg"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/left_hand.png" id="9_pgo5e"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/left_forearm.png" id="10_rycd7"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/left_upper_arm.png" id="11_dvbj4"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/right_hand_palm.png" id="12_br6uw"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/right_forearm.png" id="13_6y23t"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/right_upper_arm.png" id="14_uw5vj"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/head.png" id="15_ishbh"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/torso.png" id="16_w33sm"]
+[ext_resource type="Texture2D" path="res://assets/hero_walk_rig/parts/hip.png" id="17_8ivys"]
+
+[sub_resource type="Animation" id="Animation_nb2ky"]
+resource_name = "walk"
+length = 0.9999999999999998
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Pelvis:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(480, 575), Vector2(480, 575), Vector2(480, 590), Vector2(480, 595), Vector2(470, 575), Vector2(460, 560), Vector2(480, 575), Vector2(480, 575), Vector2(480, 590), Vector2(480, 595), Vector2(470, 575), Vector2(460, 560)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Pelvis:rotation")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964, -1.5707964]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Pelvis/SkirtTop:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06), Vector2(70, 3.059797e-06)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Pelvis/SkirtTop:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Pelvis/SkirtBottom:position")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917), Vector2(-190, 2.9999917)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Skeleton2D/Pelvis/SkirtBottom:rotation")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547, 3.1300547]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Skeleton2D/Pelvis/LeftHip:position")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995), Vector2(-15, 4.9999995)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Skeleton2D/Pelvis/LeftHip:rotation")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.0877984762191772, 2.9038668870925903, 2.8076475858688354, 2.7339612245559692, 2.9889433, 3.294242024421692, 3.605240225791931, 3.7140525579452515, 3.7295953035354614, 3.694433808326721, 3.457563, 3.159772515296936]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee:position")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(260.37665, 4.7683716e-06), Vector2(267.5238, -1.1444092e-05), Vector2(259.32605, 7.6293945e-06), Vector2(239.63515, -1.5258789e-05), Vector2(263.0589, 1.1444092e-05), Vector2(263.0589, -3.8146973e-06), Vector2(257.14783, 1.5258789e-05), Vector2(267.67517, -2.2888184e-05), Vector2(270.41632, 0), Vector2(276.134, 3.8146973e-05), Vector2(273.5416, 1.5258789e-05), Vector2(275.04544, -4.7683716e-07)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee:rotation")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.18175077, -0.14278054, -0.23739237, -0.28470296, -0.7707548, -1.0064338, -0.85131705, -0.3369149, -0.18568146, -0.3126701, -0.31597018, -0.13760877]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle:position")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(257.0992, 3.8146973e-06), Vector2(247.71758, -7.6293945e-06), Vector2(249.64975, 0), Vector2(266.31747, 0), Vector2(257.00195, 0), Vector2(258.69867, 0), Vector2(259.23734, -7.6293945e-06), Vector2(257.0992, 3.8146973e-06), Vector2(255.39186, -1.5258789e-05), Vector2(252.23997, 0), Vector2(250, -1.0927847e-05), Vector2(251.79356, 5.722046e-06)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle:rotation")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.23805249, -0.22178102, -0.25403935, -0.30712444, -0.2668858, -0.39526126, -0.37583435, -0.41021717, -0.56746984, -0.6583953, -0.43984258, -0.36747026]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Skeleton2D/Pelvis/RightHip:position")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40), Vector2(-14.999998, -40)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Skeleton2D/Pelvis/RightHip:rotation")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.4368677, 3.581863284111023, 3.578219771385193, 3.5439138, 3.3581429719924927, 2.9267772436141968, 2.933127522468567, 2.7478945, 2.653756260871887, 2.5748634, 2.878598, 3.105245]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee:position")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(250.85654, 0), Vector2(248.71872, 0), Vector2(248.29419, 1.5258789e-05), Vector2(255.39186, -1.5258789e-05), Vector2(255.97852, 7.6293945e-06), Vector2(281.46936, 1.5258789e-05), Vector2(265.75363, -1.1444092e-05), Vector2(281.53864, -1.5258789e-05), Vector2(277.35355, 0), Vector2(260.7681, 7.6293945e-06), Vector2(269.25824, 0), Vector2(275.18176, -1.04904175e-05)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee:rotation")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.72457814, -0.22753882, -0.03430593, -0.16215014, -0.21655023, 0.2148155, -0.042152524, 0.013191819, -0.08350104, -0.12560517, -0.64849156, -0.8095826]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle:position")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(247.45505, 7.6293945e-06), Vector2(255.76552, 3.8146973e-06), Vector2(255.39186, -1.5258789e-05), Vector2(252.23997, 0), Vector2(255, -1.1146404e-05), Vector2(245, -1.070929e-05), Vector2(258.062, 0), Vector2(247.71758, -7.6293945e-06), Vector2(249.64975, 0), Vector2(266.31747, 0), Vector2(253.03162, 7.6293945e-06), Vector2(233.7734, 0)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle:rotation")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.19094634, -0.44382238, -0.5129783, -0.6583953, -0.41822433, -0.41822433, -0.27121663, -0.22178102, -0.25403935, -0.30712444, -0.32001743, -0.4146981]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel:position")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(89.89439, -7.6293945e-06), Vector2(97.08244, 3.8146973e-06), Vector2(88.45903, 0), Vector2(83.21658, 0), Vector2(80.777466, 1.9073486e-06), Vector2(79.056946, 0), Vector2(96.89685, 3.8146973e-06), Vector2(86.31338, 9.536743e-07), Vector2(91.24144, 9.536743e-07), Vector2(98.48858, -3.8146973e-06), Vector2(93.94147, -3.8146973e-06), Vector2(96.17692, -3.8146973e-06)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel:rotation")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0443938970565796, 2.0624266, 2.0367384, 1.9327064, 1.752211481332779, 1.9047413766384125, 2.0560005, -4.1725154, -4.0743337869644165, -4.240163207054138, 2.010639, -4.198469400405884]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftToe:position")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(10.078503, 155.73831), Vector2(11.588081, 159.65813), Vector2(9.269829, 157.47403), Vector2(23.73325, 157.12012), Vector2(51.994694, 156.91257), Vector2(25.298222, 154.95161), Vector2(12.012772, 160.99594), Vector2(-7.2410564, 156.11716), Vector2(-23.837854, 155.19264), Vector2(14.214855, 164.99374), Vector2(17.298012, 162.86737), Vector2(5.1987534, 161.16132)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftToe:rotation")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0443938970565796, 2.0624266, 2.0367384, 1.9327064, 1.752211481332779, 1.9047413766384125, 2.0560005, -4.1725154, -4.0743337869644165, -4.240163207054138, 2.010639, -4.198469400405884]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel:position")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(86.02325, 0), Vector2(87.32124, -5.722046e-06), Vector2(90.553856, -3.8146973e-06), Vector2(98.48858, -3.8146973e-06), Vector2(98.48858, -3.8146973e-06), Vector2(98.48858, -3.8146973e-06), Vector2(92.28217, 3.8146973e-06), Vector2(97.08244, 3.8146973e-06), Vector2(88.45903, 0), Vector2(83.21658, 0), Vector2(90.13879, 1.9073486e-06), Vector2(81.90849, 1.9073486e-06)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel:rotation")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.8753072, -4.125662565231323, -4.124066472053528, -4.240163207054138, 1.9890207, -4.266698956489563, 2.0926307439804077, 2.0624266, 2.0367384, 1.9327064, 1.7498518526554108, 1.8661729991436005]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightToe:position")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(38.71047, 150.54068), Vector2(-16.032743, 155.46043), Vector2(-15.68127, 159.24225), Vector2(14.214855, 164.99374), Vector2(23.35297, 169.05513), Vector2(20.002327, 164.28302), Vector2(2.5573654, 156.04314), Vector2(11.588081, 159.65813), Vector2(9.269829, 157.47403), Vector2(23.73325, 157.12012), Vector2(62.45924, 152.93085), Vector2(35.881508, 151.26639)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightToe:rotation")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.8753072, -4.125662565231323, -4.124066472053528, -4.240163207054138, 1.9890207, -4.266698956489563, 2.0926307439804077, 2.0624266, 2.0367384, 1.9327064, 1.7498518526554108, 1.8661729991436005]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Skeleton2D/Pelvis/Waist:position")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(105, -4.999995), Vector2(100, 4.371139e-06), Vector2(105, -9.999995), Vector2(100, -14.999995), Vector2(95, 4.152582e-06), Vector2(90, 5.000004), Vector2(105, -4.999995), Vector2(100, 4.371139e-06), Vector2(105, -9.999995), Vector2(100, -14.999995), Vector2(95, 4.152582e-06), Vector2(90, 5.000004)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Skeleton2D/Pelvis/Waist:rotation")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.18648684, -0.18648684, -0.23109066, -0.24958694, -0.23109066, -0.16820669, -0.18648684, -0.18648684, -0.23109066, -0.24958694, -0.23109066, -0.16820669]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Skeleton2D/Pelvis/Waist/Neck:position")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(269.67572, -3.8146973e-06), Vector2(269.67572, -3.8146973e-06), Vector2(261.96375, 1.1444092e-05), Vector2(263.15396, 1.5258789e-05), Vector2(261.96375, 1.1444092e-05), Vector2(268.7936, -7.6293945e-06), Vector2(269.67572, -3.8146973e-06), Vector2(269.67572, -3.8146973e-06), Vector2(261.96375, 1.1444092e-05), Vector2(263.15396, 1.5258789e-05), Vector2(261.96375, 1.1444092e-05), Vector2(268.7936, -7.6293945e-06)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Skeleton2D/Pelvis/Waist/Neck:rotation")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.6320002, 2.6320002, 2.6320004, 2.6320003271102905, 2.6320004, 2.6320002675056458, 2.6320002, 2.6320002, 2.6320004, 2.6320003271102905, 2.6320004, 2.6320002675056458]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder:position")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(77.89737, 3.8146973e-06), Vector2(77.89737, 3.8146973e-06), Vector2(77.897354, 0), Vector2(77.89736, 3.8146973e-06), Vector2(77.897354, 0), Vector2(77.89738, -3.8146973e-06), Vector2(77.89737, 3.8146973e-06), Vector2(77.89737, 3.8146973e-06), Vector2(77.897354, 0), Vector2(77.89736, 3.8146973e-06), Vector2(77.897354, 0), Vector2(77.89738, -3.8146973e-06)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder:rotation")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.50959253, 0.72775877, 0.8874669, 0.94592464, 0.8874669, 0.7277587, 0.50959253, 0.29142642, 0.13171732, 0.07326001, 0.13171732, 0.29142636]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow:position")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(145.00002, 3.8146973e-06), Vector2(145, -6.67572e-06), Vector2(145.00002, 0), Vector2(145.00002, -5.722046e-06), Vector2(145.00002, 0), Vector2(145.00002, -7.6293945e-06), Vector2(145.00002, 3.8146973e-06), Vector2(145, 3.8146973e-06), Vector2(145.00003, 7.6293945e-06), Vector2(145.00002, -7.6293945e-06), Vector2(145.00003, 7.6293945e-06), Vector2(144.99998, -3.8146973e-06)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow:rotation")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.2094394, 0.2792524, 0.3303597, 0.34906602, 0.3303597, 0.27925253, 0.2094394, 0.2094394, 0.20943952, 0.20943981, 0.20943952, 0.2094394]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist:position")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(154.99997, 2.6226044e-06), Vector2(155.00002, 7.6293945e-06), Vector2(155.00003, 7.6293945e-06), Vector2(155, 0), Vector2(155.00003, 7.6293945e-06), Vector2(155, -7.6293945e-06), Vector2(154.99997, 2.6226044e-06), Vector2(155.00003, 1.9073486e-06), Vector2(154.99998, -3.8146973e-06), Vector2(154.99997, -7.6293945e-06), Vector2(154.99998, -3.8146973e-06), Vector2(155.00002, 9.536743e-06)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist:rotation")
+tracks/35/interp = 0
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, -2.3841858e-07, 0.0, -1.1920929e-07, 0.0, -1.1920929e-07, 3.5762787e-07, -2.3841858e-07, 3.5762787e-07, -3.5762787e-07]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftFingers:position")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(68.00003, -2.026558e-06), Vector2(67.99999, -1.9073486e-06), Vector2(68, 5.722046e-06), Vector2(68.00003, 1.9073486e-06), Vector2(68, 5.722046e-06), Vector2(67.999985, 1.9073486e-06), Vector2(68.00003, -2.026558e-06), Vector2(67.99995, -2.861023e-06), Vector2(68.000015, 0), Vector2(68.00002, -1.9073486e-06), Vector2(68.000015, 0), Vector2(67.99996, -9.536743e-07)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftFingers:rotation")
+tracks/37/interp = 0
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder:position")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(85.2917, -5.032242), Vector2(85.2917, -5.032242), Vector2(85.29173, -5.0322685), Vector2(85.29173, -5.0322495), Vector2(85.29173, -5.0322685), Vector2(85.2917, -5.032257), Vector2(85.2917, -5.032242), Vector2(85.2917, -5.032242), Vector2(85.29173, -5.0322685), Vector2(85.29173, -5.0322495), Vector2(85.29173, -5.0322685), Vector2(85.2917, -5.032257)]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder:rotation")
+tracks/39/interp = 0
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.5095923, 0.29142606, 0.13171738, 0.07326001, 0.13171738, 0.29142612, 0.5095923, 0.7277585, 0.88746715, 0.9459249, 0.88746715, 0.72775847]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow:position")
+tracks/40/interp = 0
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(145.00003, 9.536743e-06), Vector2(145.00003, 3.8146973e-06), Vector2(144.99998, 0), Vector2(144.99997, 0), Vector2(144.99998, 0), Vector2(145, 3.8146973e-06), Vector2(145.00003, 9.536743e-06), Vector2(144.99998, -2.861023e-06), Vector2(145, 3.8146973e-06), Vector2(144.99998, -3.8146973e-06), Vector2(145, 3.8146973e-06), Vector2(145, -3.8146973e-06)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow:rotation")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.20943964, 0.20943964, 0.20943946, 0.20943946, 0.20943946, 0.20943964, 0.20943964, 0.27925265, 0.33035946, 0.34906554, 0.33035946, 0.27925265]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist:position")
+tracks/42/interp = 0
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(154.99997, 2.6226044e-06), Vector2(154.99997, 7.6293945e-06), Vector2(154.99998, -3.8146973e-06), Vector2(155, -3.8146973e-06), Vector2(154.99998, -3.8146973e-06), Vector2(154.99998, 3.8146973e-06), Vector2(154.99997, 2.6226044e-06), Vector2(155.00002, 7.6293945e-06), Vector2(155.00003, 7.6293945e-06), Vector2(154.99997, 7.6293945e-06), Vector2(155.00003, 7.6293945e-06), Vector2(155.00002, 3.8146973e-06)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist:rotation")
+tracks/43/interp = 0
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.1920929e-07, 3.5762787e-07, 8.34465e-07, 3.5762787e-07, -2.3841858e-07, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightFingers:position")
+tracks/44/interp = 0
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(68.00003, -2.026558e-06), Vector2(68.00001, 9.536743e-07), Vector2(68.000015, 0), Vector2(68, 0), Vector2(68.000015, 0), Vector2(68.00003, 9.536743e-07), Vector2(68.00003, -2.026558e-06), Vector2(67.99999, -1.9073486e-06), Vector2(68, 5.722046e-06), Vector2(68.00003, 1.9073486e-06), Vector2(68, 5.722046e-06), Vector2(67.999985, 1.9073486e-06)]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightFingers:rotation")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/Head:position")
+tracks/46/interp = 0
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-81.88686, -42.362026), Vector2(-85.09293, -38.525215), Vector2(-79.91655, -45.971127), Vector2(-75.611, -51.06835), Vector2(-83.29051, -42.28109), Vector2(-82.64753, -40.85812), Vector2(-81.88686, -42.362026), Vector2(-85.09293, -38.525215), Vector2(-79.91655, -45.971127), Vector2(-75.611, -51.06835), Vector2(-83.29051, -42.28109), Vector2(-82.64753, -40.85812)]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/Head:rotation")
+tracks/47/interp = 0
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-2.6641823053359985, -2.7164602, -2.619578719139099, -2.547562003135681, -2.6718566, -2.682462513446808, -2.6641823053359985, -2.7164602, -2.619578719139099, -2.547562003135681, -2.6718566, -2.682462513446808]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/HeadAttachment:position")
+tracks/48/interp = 0
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/HeadAttachment:rotation")
+tracks/49/interp = 0
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-4.234978632130895, -4.287256554761205, -4.190375045933996, -4.118358329930578, -4.242652968564306, -4.253258840241704, -4.234978632130895, -4.287256554761205, -4.190375045933996, -4.118358329930578, -4.242652968564306, -4.253258840241704]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/HeadAttachment:scale")
+tracks/50/interp = 0
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.7, 0.73756355), Vector2(0.7, 0.74726164), Vector2(0.7, 0.73756355), Vector2(0.7, 0.72993153), Vector2(0.7, 0.74726164), Vector2(0.7, 0.73756355), Vector2(0.7, 0.73756355), Vector2(0.7, 0.74726164), Vector2(0.7, 0.73756355), Vector2(0.7, 0.72993153), Vector2(0.7, 0.74726164), Vector2(0.7, 0.73756355)]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/HeadAttachment/HeadSprite:transform")
+tracks/51/interp = 0
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52), Transform2D(-0.96, -0.28, 0.28, -0.96, 68.64, 307.52)]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/HeadAttachment/HeadSprite:visible")
+tracks/52/interp = 0
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/HeadAttachment/HeadSprite:z_index")
+tracks/53/interp = 0
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment:position")
+tracks/54/interp = 0
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment:rotation")
+tracks/55/interp = 0
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.0612039128926138, -1.0612039128926138, -1.0612040321019034, -1.0612039128926138, -1.0612040321019034, -1.0612039724972586, -1.0612039128926138, -1.0612039128926138, -1.0612040321019034, -1.0612039128926138, -1.0612040321019034, -1.0612039724972586]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment:scale")
+tracks/56/interp = 0
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.26, 0.30315953), Vector2(0.26, 0.30315953), Vector2(0.26, 0.29449004), Vector2(0.26, 0.295828), Vector2(0.26, 0.29449004), Vector2(0.26, 0.30216792), Vector2(0.26, 0.30315953), Vector2(0.26, 0.30315953), Vector2(0.26, 0.29449004), Vector2(0.26, 0.295828), Vector2(0.26, 0.29449004), Vector2(0.26, 0.30216792)]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment/BodyWidthAdjustment/TorsoSprite:transform")
+tracks/57/interp = 0
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839), Transform2D(0.9892637, -0.14614123, 0.14614123, 0.9892637, -452.7905, -20.043839)]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment/BodyWidthAdjustment/TorsoSprite:visible")
+tracks/58/interp = 0
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment/BodyWidthAdjustment/TorsoSprite:z_index")
+tracks/59/interp = 0
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("Skeleton2D/Pelvis/Waist/HipAttachment:position")
+tracks/60/interp = 0
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("Skeleton2D/Pelvis/Waist/HipAttachment:rotation")
+tracks/61/interp = 0
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.709700151285853, 1.7572832544657846, 1.7069353302333017, 1.6714933355662485, 1.801887079081263, 1.794501586756434, 1.709700151285853, 1.7572832544657846, 1.7069353302333017, 1.6714933355662485, 1.801887079081263, 1.794501586756434]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("Skeleton2D/Pelvis/Waist/HipAttachment:scale")
+tracks/62/interp = 0
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.82, 0.70040417), Vector2(0.82, 0.6662966), Vector2(0.82, 0.7027771), Vector2(0.82, 0.67375076), Vector2(0.82, 0.6329818), Vector2(0.82, 0.6005916), Vector2(0.82, 0.70040417), Vector2(0.82, 0.6662966), Vector2(0.82, 0.7027771), Vector2(0.82, 0.67375076), Vector2(0.82, 0.6329818), Vector2(0.82, 0.6005916)]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("Skeleton2D/Pelvis/Waist/HipAttachment/BodyWidthAdjustment/HipSprite:transform")
+tracks/63/interp = 0
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626), Transform2D(0.9994449, 0.033314828, -0.033314828, 0.9994449, -109.839, -36.679626)]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("Skeleton2D/Pelvis/Waist/HipAttachment/BodyWidthAdjustment/HipSprite:visible")
+tracks/64/interp = 0
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("Skeleton2D/Pelvis/Waist/HipAttachment/BodyWidthAdjustment/HipSprite:z_index")
+tracks/65/interp = 0
+tracks/65/loop_wrap = true
+tracks/65/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45]
+}
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("Skeleton2D/Pelvis/SkirtTop/SkirtAttachment:position")
+tracks/66/interp = 0
+tracks/66/loop_wrap = true
+tracks/66/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("Skeleton2D/Pelvis/SkirtTop/SkirtAttachment:rotation")
+tracks/67/interp = 0
+tracks/67/loop_wrap = true
+tracks/67/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("Skeleton2D/Pelvis/SkirtTop/SkirtAttachment:scale")
+tracks/68/interp = 0
+tracks/68/loop_wrap = true
+tracks/68/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566), Vector2(0.68, 1.1064566)]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("Skeleton2D/Pelvis/SkirtTop/SkirtAttachment/SkirtSprite:transform")
+tracks/69/interp = 0
+tracks/69/loop_wrap = true
+tracks/69/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27), Transform2D(1, 0, 0, 1, -151, -27)]
+}
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("Skeleton2D/Pelvis/SkirtTop/SkirtAttachment/SkirtSprite:visible")
+tracks/70/interp = 0
+tracks/70/loop_wrap = true
+tracks/70/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("Skeleton2D/Pelvis/SkirtTop/SkirtAttachment/SkirtSprite:z_index")
+tracks/71/interp = 0
+tracks/71/loop_wrap = true
+tracks/71/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+}
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftUpperArmAttachment:position")
+tracks/72/interp = 0
+tracks/72/loop_wrap = true
+tracks/72/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftUpperArmAttachment:rotation")
+tracks/73/interp = 0
+tracks/73/loop_wrap = true
+tracks/73/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftUpperArmAttachment:scale")
+tracks/74/interp = 0
+tracks/74/loop_wrap = true
+tracks/74/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.65, 0.7395554), Vector2(0.65, 0.7395553), Vector2(0.65, 0.7395554), Vector2(0.65, 0.7395554), Vector2(0.65, 0.7395554), Vector2(0.65, 0.7395554), Vector2(0.65, 0.7395554), Vector2(0.65, 0.7395553), Vector2(0.65, 0.7395555), Vector2(0.65, 0.7395554), Vector2(0.65, 0.7395555), Vector2(0.65, 0.7395553)]
+}
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftUpperArmAttachment/LeftUpperArmSprite:transform")
+tracks/75/interp = 0
+tracks/75/loop_wrap = true
+tracks/75/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843), Transform2D(0.99967474, -0.025501907, 0.025501907, 0.99967474, -74.50637, -58.118843)]
+}
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftUpperArmAttachment/LeftUpperArmSprite:visible")
+tracks/76/interp = 0
+tracks/76/loop_wrap = true
+tracks/76/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftUpperArmAttachment/LeftUpperArmSprite:z_index")
+tracks/77/interp = 0
+tracks/77/loop_wrap = true
+tracks/77/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80]
+}
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftForearmAttachment:position")
+tracks/78/interp = 0
+tracks/78/loop_wrap = true
+tracks/78/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftForearmAttachment:rotation")
+tracks/79/interp = 0
+tracks/79/loop_wrap = true
+tracks/79/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftForearmAttachment:scale")
+tracks/80/interp = 0
+tracks/80/loop_wrap = true
+tracks/80/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.65, 0.70349956), Vector2(0.65, 0.7034998), Vector2(0.65, 0.70349985), Vector2(0.65, 0.7034996), Vector2(0.65, 0.70349985), Vector2(0.65, 0.70349973), Vector2(0.65, 0.70349956), Vector2(0.65, 0.70349985), Vector2(0.65, 0.7034996), Vector2(0.65, 0.7034996), Vector2(0.65, 0.7034996), Vector2(0.65, 0.7034998)]
+}
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftForearmAttachment/LeftForearmSprite:transform")
+tracks/81/interp = 0
+tracks/81/loop_wrap = true
+tracks/81/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699), Transform2D(0.9985157, -0.054464493, 0.054464493, 0.9985157, -54.15586, -38.10699)]
+}
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftForearmAttachment/LeftForearmSprite:visible")
+tracks/82/interp = 0
+tracks/82/loop_wrap = true
+tracks/82/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftForearmAttachment/LeftForearmSprite:z_index")
+tracks/83/interp = 0
+tracks/83/loop_wrap = true
+tracks/83/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81]
+}
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftHandAttachment:position")
+tracks/84/interp = 0
+tracks/84/loop_wrap = true
+tracks/84/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftHandAttachment:rotation")
+tracks/85/interp = 0
+tracks/85/loop_wrap = true
+tracks/85/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftHandAttachment:scale")
+tracks/86/interp = 0
+tracks/86/loop_wrap = true
+tracks/86/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.58, 0.46895456), Vector2(0.58, 0.46895432), Vector2(0.58, 0.46895432), Vector2(0.58, 0.46895456), Vector2(0.58, 0.46895432), Vector2(0.58, 0.46895427), Vector2(0.58, 0.46895456), Vector2(0.58, 0.468954), Vector2(0.58, 0.46895447), Vector2(0.58, 0.46895453), Vector2(0.58, 0.46895447), Vector2(0.58, 0.46895415)]
+}
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftHandAttachment/LeftHandSprite:transform")
+tracks/87/interp = 0
+tracks/87/loop_wrap = true
+tracks/87/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081), Transform2D(0.9999762, 0.006896388, -0.006896388, 0.9999762, -50.736725, -38.35081)]
+}
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftHandAttachment/LeftHandSprite:visible")
+tracks/88/interp = 0
+tracks/88/loop_wrap = true
+tracks/88/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftHandAttachment/LeftHandSprite:z_index")
+tracks/89/interp = 0
+tracks/89/loop_wrap = true
+tracks/89/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [82, 82, 82, 82, 82, 82, 82, 82, 82, 82, 82, 82]
+}
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel/LeftShoeAttachment:position")
+tracks/90/interp = 0
+tracks/90/loop_wrap = true
+tracks/90/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/91/type = "value"
+tracks/91/imported = false
+tracks/91/enabled = true
+tracks/91/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel/LeftShoeAttachment:rotation")
+tracks/91/interp = 0
+tracks/91/loop_wrap = true
+tracks/91/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/92/type = "value"
+tracks/92/imported = false
+tracks/92/enabled = true
+tracks/92/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel/LeftShoeAttachment:scale")
+tracks/92/interp = 0
+tracks/92/loop_wrap = true
+tracks/92/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76754385), Vector2(0.76, 0.794332), Vector2(0.76, 0.77308774), Vector2(0.76, 0.73685515), Vector2(0.76, 0.69969547), Vector2(0.76, 0.7193517), Vector2(0.76, 0.79825765), Vector2(0.76, 0.79825765), Vector2(0.76, 0.84738845), Vector2(0.76, 0.8125881), Vector2(0.76, 0.7894737), Vector2(0.76, 0.8116998)]
+}
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel/LeftShoeAttachment/LeftShoeSprite:transform")
+tracks/93/interp = 0
+tracks/93/loop_wrap = true
+tracks/93/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236), Transform2D(0, -1, 1, 0, -127, 236)]
+}
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel/LeftShoeAttachment/LeftShoeSprite:visible")
+tracks/94/interp = 0
+tracks/94/loop_wrap = true
+tracks/94/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel/LeftShoeAttachment/LeftShoeSprite:z_index")
+tracks/95/interp = 0
+tracks/95/loop_wrap = true
+tracks/95/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+}
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightUpperArmAttachment:position")
+tracks/96/interp = 0
+tracks/96/loop_wrap = true
+tracks/96/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightUpperArmAttachment:rotation")
+tracks/97/interp = 0
+tracks/97/loop_wrap = true
+tracks/97/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightUpperArmAttachment:scale")
+tracks/98/interp = 0
+tracks/98/loop_wrap = true
+tracks/98/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.65, 0.7795588), Vector2(0.65, 0.7795588), Vector2(0.65, 0.77955854), Vector2(0.65, 0.7795585), Vector2(0.65, 0.77955854), Vector2(0.65, 0.77955866), Vector2(0.65, 0.7795588), Vector2(0.65, 0.77955866), Vector2(0.65, 0.77955854), Vector2(0.65, 0.77955866), Vector2(0.65, 0.77955854), Vector2(0.65, 0.7795587)]
+}
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightUpperArmAttachment/RightUpperArmSprite:transform")
+tracks/99/interp = 0
+tracks/99/loop_wrap = true
+tracks/99/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614), Transform2D(0.9999856, -0.0053762663, 0.0053762663, 0.9999856, -81.33754, -62.563614)]
+}
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightUpperArmAttachment/RightUpperArmSprite:visible")
+tracks/100/interp = 0
+tracks/100/loop_wrap = true
+tracks/100/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [false, true, true, true, true, true, false, true, true, true, true, true]
+}
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightUpperArmAttachment/RightUpperArmSprite:z_index")
+tracks/101/interp = 0
+tracks/101/loop_wrap = true
+tracks/101/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+}
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightForearmAttachment:position")
+tracks/102/interp = 0
+tracks/102/loop_wrap = true
+tracks/102/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightForearmAttachment:rotation")
+tracks/103/interp = 0
+tracks/103/loop_wrap = true
+tracks/103/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightForearmAttachment:scale")
+tracks/104/interp = 0
+tracks/104/loop_wrap = true
+tracks/104/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.65, 0.7010488), Vector2(0.65, 0.7010488), Vector2(0.65, 0.70104885), Vector2(0.65, 0.701049), Vector2(0.65, 0.70104885), Vector2(0.65, 0.70104885), Vector2(0.65, 0.7010488), Vector2(0.65, 0.70104903), Vector2(0.65, 0.7010491), Vector2(0.65, 0.7010488), Vector2(0.65, 0.7010491), Vector2(0.65, 0.70104903)]
+}
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightForearmAttachment/RightForearmSprite:transform")
+tracks/105/interp = 0
+tracks/105/loop_wrap = true
+tracks/105/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216), Transform2D(0.9950372, 0.09950372, -0.09950372, 0.9950372, -46.667248, -45.871216)]
+}
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightForearmAttachment/RightForearmSprite:visible")
+tracks/106/interp = 0
+tracks/106/loop_wrap = true
+tracks/106/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [false, true, true, true, true, true, false, true, true, true, true, true]
+}
+tracks/107/type = "value"
+tracks/107/imported = false
+tracks/107/enabled = true
+tracks/107/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightForearmAttachment/RightForearmSprite:z_index")
+tracks/107/interp = 0
+tracks/107/loop_wrap = true
+tracks/107/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11]
+}
+tracks/108/type = "value"
+tracks/108/imported = false
+tracks/108/enabled = true
+tracks/108/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightHandAttachment:position")
+tracks/108/interp = 0
+tracks/108/loop_wrap = true
+tracks/108/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/109/type = "value"
+tracks/109/imported = false
+tracks/109/enabled = true
+tracks/109/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightHandAttachment:rotation")
+tracks/109/interp = 0
+tracks/109/loop_wrap = true
+tracks/109/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/110/type = "value"
+tracks/110/imported = false
+tracks/110/enabled = true
+tracks/110/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightHandAttachment:scale")
+tracks/110/interp = 0
+tracks/110/loop_wrap = true
+tracks/110/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.085, 0.060167592), Vector2(0.085, 0.060167573), Vector2(0.085, 0.06016758), Vector2(0.085, 0.060167566), Vector2(0.085, 0.06016758), Vector2(0.085, 0.060167592), Vector2(0.085, 0.060167592), Vector2(0.085, 0.06016756), Vector2(0.085, 0.06016756), Vector2(0.085, 0.060167592), Vector2(0.085, 0.06016756), Vector2(0.085, 0.060167555)]
+}
+tracks/111/type = "value"
+tracks/111/imported = false
+tracks/111/enabled = true
+tracks/111/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightHandAttachment/RightHandSprite:transform")
+tracks/111/interp = 0
+tracks/111/loop_wrap = true
+tracks/111/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316), Transform2D(0.99984336, -0.017696343, 0.017696343, 0.99984336, -386.24924, -67.175316)]
+}
+tracks/112/type = "value"
+tracks/112/imported = false
+tracks/112/enabled = true
+tracks/112/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightHandAttachment/RightHandSprite:visible")
+tracks/112/interp = 0
+tracks/112/loop_wrap = true
+tracks/112/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [false, true, true, true, true, true, false, true, true, true, true, true]
+}
+tracks/113/type = "value"
+tracks/113/imported = false
+tracks/113/enabled = true
+tracks/113/path = NodePath("Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightHandAttachment/RightHandSprite:z_index")
+tracks/113/interp = 0
+tracks/113/loop_wrap = true
+tracks/113/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+}
+tracks/114/type = "value"
+tracks/114/imported = false
+tracks/114/enabled = true
+tracks/114/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel/RightShoeAttachment:position")
+tracks/114/interp = 0
+tracks/114/loop_wrap = true
+tracks/114/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/115/type = "value"
+tracks/115/imported = false
+tracks/115/enabled = true
+tracks/115/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel/RightShoeAttachment:rotation")
+tracks/115/interp = 0
+tracks/115/loop_wrap = true
+tracks/115/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/116/type = "value"
+tracks/116/imported = false
+tracks/116/enabled = true
+tracks/116/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel/RightShoeAttachment:scale")
+tracks/116/interp = 0
+tracks/116/loop_wrap = true
+tracks/116/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.6547739), Vector2(0.76, 0.77461225), Vector2(0.76, 0.79429966), Vector2(0.76, 0.7687555), Vector2(0.76, 0.76763487), Vector2(0.76, 0.75547165), Vector2(0.76, 0.746888), Vector2(0.76, 0.7514842), Vector2(0.76, 0.73138595), Vector2(0.76, 0.6971078), Vector2(0.76, 0.6448779), Vector2(0.76, 0.65607417)]
+}
+tracks/117/type = "value"
+tracks/117/imported = false
+tracks/117/enabled = true
+tracks/117/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel/RightShoeAttachment/RightShoeSprite:transform")
+tracks/117/interp = 0
+tracks/117/loop_wrap = true
+tracks/117/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250), Transform2D(0, -1, 1, 0, -133, 250)]
+}
+tracks/118/type = "value"
+tracks/118/imported = false
+tracks/118/enabled = true
+tracks/118/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel/RightShoeAttachment/RightShoeSprite:visible")
+tracks/118/interp = 0
+tracks/118/loop_wrap = true
+tracks/118/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/119/type = "value"
+tracks/119/imported = false
+tracks/119/enabled = true
+tracks/119/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel/RightShoeAttachment/RightShoeSprite:z_index")
+tracks/119/interp = 0
+tracks/119/loop_wrap = true
+tracks/119/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]
+}
+tracks/120/type = "value"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftThighAttachment:position")
+tracks/120/interp = 0
+tracks/120/loop_wrap = true
+tracks/120/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/121/type = "value"
+tracks/121/imported = false
+tracks/121/enabled = true
+tracks/121/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftThighAttachment:rotation")
+tracks/121/interp = 0
+tracks/121/loop_wrap = true
+tracks/121/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/122/type = "value"
+tracks/122/imported = false
+tracks/122/enabled = true
+tracks/122/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftThighAttachment:scale")
+tracks/122/interp = 0
+tracks/122/loop_wrap = true
+tracks/122/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.12, 1.3855703), Vector2(1.12, 1.4236034), Vector2(1.12, 1.3799796), Vector2(1.12, 1.2751963), Vector2(1.12, 1.3998438), Vector2(1.12, 1.3998438), Vector2(1.12, 1.3683884), Vector2(1.12, 1.4244088), Vector2(1.12, 1.4389957), Vector2(1.12, 1.4694217), Vector2(1.12, 1.4556264), Vector2(1.12, 1.463629)]
+}
+tracks/123/type = "value"
+tracks/123/imported = false
+tracks/123/enabled = true
+tracks/123/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftThighAttachment/LeftThighSprite:transform")
+tracks/123/interp = 0
+tracks/123/loop_wrap = true
+tracks/123/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228), Transform2D(0.9844605, 0.17560646, -0.17560646, 0.9844605, -66.283455, -55.50228)]
+}
+tracks/124/type = "value"
+tracks/124/imported = false
+tracks/124/enabled = true
+tracks/124/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftThighAttachment/LeftThighSprite:visible")
+tracks/124/interp = 0
+tracks/124/loop_wrap = true
+tracks/124/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/125/type = "value"
+tracks/125/imported = false
+tracks/125/enabled = true
+tracks/125/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftThighAttachment/LeftThighSprite:z_index")
+tracks/125/interp = 0
+tracks/125/loop_wrap = true
+tracks/125/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+}
+tracks/126/type = "value"
+tracks/126/imported = false
+tracks/126/enabled = true
+tracks/126/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftShinAttachment:position")
+tracks/126/interp = 0
+tracks/126/loop_wrap = true
+tracks/126/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/127/type = "value"
+tracks/127/imported = false
+tracks/127/enabled = true
+tracks/127/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftShinAttachment:rotation")
+tracks/127/interp = 0
+tracks/127/loop_wrap = true
+tracks/127/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/128/type = "value"
+tracks/128/imported = false
+tracks/128/enabled = true
+tracks/128/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftShinAttachment:scale")
+tracks/128/interp = 0
+tracks/128/loop_wrap = true
+tracks/128/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 1.4682757), Vector2(0.8, 1.4146978), Vector2(0.8, 1.4257323), Vector2(0.8, 1.5209204), Vector2(0.8, 1.4677202), Vector2(0.8, 1.47741), Vector2(0.8, 1.4804863), Vector2(0.8, 1.4682757), Vector2(0.8, 1.4585251), Vector2(0.8, 1.4405247), Vector2(0.8, 1.4277325), Vector2(0.8, 1.4379754)]
+}
+tracks/129/type = "value"
+tracks/129/imported = false
+tracks/129/enabled = true
+tracks/129/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftShinAttachment/LeftShinSprite:transform")
+tracks/129/interp = 0
+tracks/129/loop_wrap = true
+tracks/129/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411), Transform2D(0.9994128, 0.03426558, -0.03426558, 0.9994128, -72.28324, -80.52411)]
+}
+tracks/130/type = "value"
+tracks/130/imported = false
+tracks/130/enabled = true
+tracks/130/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftShinAttachment/LeftShinSprite:visible")
+tracks/130/interp = 0
+tracks/130/loop_wrap = true
+tracks/130/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/131/type = "value"
+tracks/131/imported = false
+tracks/131/enabled = true
+tracks/131/path = NodePath("Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftShinAttachment/LeftShinSprite:z_index")
+tracks/131/interp = 0
+tracks/131/loop_wrap = true
+tracks/131/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31]
+}
+tracks/132/type = "value"
+tracks/132/imported = false
+tracks/132/enabled = true
+tracks/132/path = NodePath("Skeleton2D/Pelvis/RightHip/RightThighAttachment:position")
+tracks/132/interp = 0
+tracks/132/loop_wrap = true
+tracks/132/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/133/type = "value"
+tracks/133/imported = false
+tracks/133/enabled = true
+tracks/133/path = NodePath("Skeleton2D/Pelvis/RightHip/RightThighAttachment:rotation")
+tracks/133/interp = 0
+tracks/133/loop_wrap = true
+tracks/133/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/134/type = "value"
+tracks/134/imported = false
+tracks/134/enabled = true
+tracks/134/path = NodePath("Skeleton2D/Pelvis/RightHip/RightThighAttachment:scale")
+tracks/134/interp = 0
+tracks/134/loop_wrap = true
+tracks/134/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.12, 1.3665838), Vector2(1.12, 1.3549377), Vector2(1.12, 1.3526249), Vector2(1.12, 1.3912908), Vector2(1.12, 1.3944867), Vector2(1.12, 1.5333524), Vector2(1.12, 1.4477383), Vector2(1.12, 1.5337298), Vector2(1.12, 1.5109309), Vector2(1.12, 1.4205787), Vector2(1.12, 1.4668301), Vector2(1.12, 1.4990996)]
+}
+tracks/135/type = "value"
+tracks/135/imported = false
+tracks/135/enabled = true
+tracks/135/path = NodePath("Skeleton2D/Pelvis/RightHip/RightThighAttachment/RightThighSprite:transform")
+tracks/135/interp = 0
+tracks/135/loop_wrap = true
+tracks/135/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947), Transform2D(0.9805807, -0.19611613, 0.19611613, 0.9805807, -100.41146, -22.74947)]
+}
+tracks/136/type = "value"
+tracks/136/imported = false
+tracks/136/enabled = true
+tracks/136/path = NodePath("Skeleton2D/Pelvis/RightHip/RightThighAttachment/RightThighSprite:visible")
+tracks/136/interp = 0
+tracks/136/loop_wrap = true
+tracks/136/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/137/type = "value"
+tracks/137/imported = false
+tracks/137/enabled = true
+tracks/137/path = NodePath("Skeleton2D/Pelvis/RightHip/RightThighAttachment/RightThighSprite:z_index")
+tracks/137/interp = 0
+tracks/137/loop_wrap = true
+tracks/137/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]
+}
+tracks/138/type = "value"
+tracks/138/imported = false
+tracks/138/enabled = true
+tracks/138/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightShinAttachment:position")
+tracks/138/interp = 0
+tracks/138/loop_wrap = true
+tracks/138/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/139/type = "value"
+tracks/139/imported = false
+tracks/139/enabled = true
+tracks/139/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightShinAttachment:rotation")
+tracks/139/interp = 0
+tracks/139/loop_wrap = true
+tracks/139/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/140/type = "value"
+tracks/140/imported = false
+tracks/140/enabled = true
+tracks/140/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightShinAttachment:scale")
+tracks/140/interp = 0
+tracks/140/loop_wrap = true
+tracks/140/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 1.3730351), Vector2(0.8, 1.4191468), Vector2(0.8, 1.4170735), Vector2(0.8, 1.3995848), Vector2(0.8, 1.4148992), Vector2(0.8, 1.3594129), Vector2(0.8, 1.4318892), Vector2(0.8, 1.3744918), Vector2(0.8, 1.3852127), Vector2(0.8, 1.4776956), Vector2(0.8, 1.4039774), Vector2(0.8, 1.2971207)]
+}
+tracks/141/type = "value"
+tracks/141/imported = false
+tracks/141/enabled = true
+tracks/141/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightShinAttachment/RightShinSprite:transform")
+tracks/141/interp = 0
+tracks/141/loop_wrap = true
+tracks/141/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399), Transform2D(0.99875236, 0.049937617, -0.049937617, 0.99875236, -60.674202, -88.1399)]
+}
+tracks/142/type = "value"
+tracks/142/imported = false
+tracks/142/enabled = true
+tracks/142/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightShinAttachment/RightShinSprite:visible")
+tracks/142/interp = 0
+tracks/142/loop_wrap = true
+tracks/142/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/143/type = "value"
+tracks/143/imported = false
+tracks/143/enabled = true
+tracks/143/path = NodePath("Skeleton2D/Pelvis/RightHip/RightKnee/RightShinAttachment/RightShinSprite:z_index")
+tracks/143/interp = 0
+tracks/143/loop_wrap = true
+tracks/143/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.25, 0.33, 0.41, 0.5, 0.58, 0.66, 0.75, 0.83, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cajn2"]
+_data = {
+&"walk": SubResource("Animation_nb2ky")
+}
+
+[node name="RigPreview" type="Node2D" unique_id=1729832525]
+script = ExtResource("1_x8hs5")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=682105159]
+
+[node name="Pelvis" type="Bone2D" parent="Skeleton2D" unique_id=1064094258]
+position = Vector2(480, 575)
+rotation = -1.5707964
+rest = Transform2D(-4.371139e-08, -1, 1, -4.371139e-08, 480, 575)
+auto_calculate_length_and_angle = false
+length = 70.0
+bone_angle = 0.0
+metadata/joint_name = "pelvis"
+
+[node name="SkirtTop" type="Bone2D" parent="Skeleton2D/Pelvis" unique_id=232037923]
+position = Vector2(70, 3.059797e-06)
+rotation = 3.1300547
+rest = Transform2D(-0.9999334, 0.011537685, -0.011537685, -0.9999334, 70, 3.059797e-06)
+auto_calculate_length_and_angle = false
+length = 260.0173
+bone_angle = 0.0
+metadata/joint_name = "skirt_top"
+
+[node name="SkirtAttachment" type="Node2D" parent="Skeleton2D/Pelvis/SkirtTop" unique_id=51398582]
+rotation = -1.5707964
+scale = Vector2(0.68, 1.1064566)
+
+[node name="SkirtSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/SkirtTop/SkirtAttachment" unique_id=1138914200]
+z_index = 60
+position = Vector2(-151, -27)
+texture = ExtResource("2_yj5kd")
+centered = false
+
+[node name="SkirtBottom" type="Bone2D" parent="Skeleton2D/Pelvis" unique_id=479142445]
+position = Vector2(-190, 2.9999917)
+rotation = 3.1300547
+rest = Transform2D(-0.9999334, 0.011537685, -0.011537685, -0.9999334, -190, 2.9999917)
+auto_calculate_length_and_angle = false
+length = 260.0173
+bone_angle = 0.0
+metadata/joint_name = "skirt_bottom"
+
+[node name="LeftHip" type="Bone2D" parent="Skeleton2D/Pelvis" unique_id=468662264]
+position = Vector2(-15, 4.9999995)
+rotation = 3.0877986
+rest = Transform2D(-0.99855345, 0.053768117, -0.053768117, -0.99855345, -15, 4.9999995)
+auto_calculate_length_and_angle = false
+length = 260.37665
+bone_angle = 0.0
+metadata/joint_name = "left_hip"
+
+[node name="LeftKnee" type="Bone2D" parent="Skeleton2D/Pelvis/LeftHip" unique_id=393118315]
+position = Vector2(260.37665, 4.7683716e-06)
+rotation = -0.18175077
+rest = Transform2D(0.98352873, -0.18075179, 0.18075179, 0.98352873, 260.37665, 4.7683716e-06)
+auto_calculate_length_and_angle = false
+length = 257.0992
+bone_angle = 0.0
+metadata/joint_name = "left_knee"
+
+[node name="LeftAnkle" type="Bone2D" parent="Skeleton2D/Pelvis/LeftHip/LeftKnee" unique_id=1912489758]
+position = Vector2(257.0992, 3.8146973e-06)
+rotation = -0.23805249
+rest = Transform2D(0.9717991, -0.23581049, 0.23581049, 0.9717991, 257.0992, 3.8146973e-06)
+auto_calculate_length_and_angle = false
+length = 89.89438
+bone_angle = 0.0
+metadata/joint_name = "left_ankle"
+
+[node name="LeftHeel" type="Bone2D" parent="Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle" unique_id=406132446]
+position = Vector2(89.89439, -7.6293945e-06)
+rotation = 2.044394
+rest = Transform2D(-0.45609093, 0.88993317, -0.88993317, -0.45609093, 89.89439, -7.6293945e-06)
+auto_calculate_length_and_angle = false
+length = 175.0
+bone_angle = 0.0
+metadata/joint_name = "left_heel"
+
+[node name="LeftShoeAttachment" type="Node2D" parent="Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel" unique_id=474440683]
+rotation = -1.5707964
+scale = Vector2(0.76, 0.76754385)
+
+[node name="LeftShoeSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle/LeftHeel/LeftShoeAttachment" unique_id=946015097]
+z_index = 32
+position = Vector2(-127, 236)
+rotation = -1.5707964
+texture = ExtResource("3_ph24f")
+centered = false
+
+[node name="LeftToe" type="Bone2D" parent="Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftAnkle" unique_id=310029632]
+position = Vector2(10.078503, 155.73831)
+rotation = 2.044394
+rest = Transform2D(-0.45609093, 0.88993317, -0.88993317, -0.45609093, 10.078503, 155.73831)
+auto_calculate_length_and_angle = false
+length = 175.0
+bone_angle = 0.0
+metadata/joint_name = "left_toe"
+
+[node name="LeftShinAttachment" type="Node2D" parent="Skeleton2D/Pelvis/LeftHip/LeftKnee" unique_id=1759709667]
+rotation = -1.5707964
+scale = Vector2(0.8, 1.4682757)
+
+[node name="LeftShinSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/LeftHip/LeftKnee/LeftShinAttachment" unique_id=1086678160]
+z_index = 31
+position = Vector2(-72.28324, -80.52411)
+rotation = 0.03427229
+texture = ExtResource("4_l85p3")
+centered = false
+
+[node name="LeftThighAttachment" type="Node2D" parent="Skeleton2D/Pelvis/LeftHip" unique_id=550152432]
+rotation = -1.5707964
+scale = Vector2(1.12, 1.3855703)
+
+[node name="LeftThighSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/LeftHip/LeftThighAttachment" unique_id=2038718087]
+z_index = 30
+position = Vector2(-66.283455, -55.50228)
+rotation = 0.17652176
+texture = ExtResource("5_on38r")
+centered = false
+
+[node name="RightHip" type="Bone2D" parent="Skeleton2D/Pelvis" unique_id=1938559719]
+position = Vector2(-14.999998, -40)
+rotation = 3.4368677
+rest = Transform2D(-0.95672214, -0.29100302, 0.29100302, -0.95672214, -14.999998, -40)
+auto_calculate_length_and_angle = false
+length = 250.85654
+bone_angle = 0.0
+metadata/joint_name = "right_hip"
+
+[node name="RightKnee" type="Bone2D" parent="Skeleton2D/Pelvis/RightHip" unique_id=66570108]
+position = Vector2(250.85654, 0)
+rotation = -0.72457814
+rest = Transform2D(0.7487791, -0.6628196, 0.6628196, 0.7487791, 250.85654, 0)
+auto_calculate_length_and_angle = false
+length = 247.45505
+bone_angle = 0.0
+metadata/joint_name = "right_knee"
+
+[node name="RightAnkle" type="Bone2D" parent="Skeleton2D/Pelvis/RightHip/RightKnee" unique_id=275310531]
+position = Vector2(247.45505, 7.6293945e-06)
+rotation = -0.19094634
+rest = Transform2D(0.98182505, -0.18978812, 0.18978812, 0.98182505, 247.45505, 7.6293945e-06)
+auto_calculate_length_and_angle = false
+length = 86.023254
+bone_angle = 0.0
+metadata/joint_name = "right_ankle"
+
+[node name="RightHeel" type="Bone2D" parent="Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle" unique_id=60509414]
+position = Vector2(86.02325, 0)
+rotation = 1.8753072
+rest = Transform2D(-0.2998266, 0.95399374, -0.95399374, -0.2998266, 86.02325, 0)
+auto_calculate_length_and_angle = false
+length = 157.8005
+bone_angle = 0.0
+metadata/joint_name = "right_heel"
+
+[node name="RightShoeAttachment" type="Node2D" parent="Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel" unique_id=2097941776]
+rotation = -1.5707964
+scale = Vector2(0.76, 0.6547739)
+
+[node name="RightShoeSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle/RightHeel/RightShoeAttachment" unique_id=2057895603]
+z_index = 22
+position = Vector2(-133, 250)
+rotation = -1.5707964
+texture = ExtResource("6_wwh50")
+centered = false
+
+[node name="RightToe" type="Bone2D" parent="Skeleton2D/Pelvis/RightHip/RightKnee/RightAnkle" unique_id=933673422]
+position = Vector2(38.71047, 150.54068)
+rotation = 1.8753072
+rest = Transform2D(-0.2998266, 0.95399374, -0.95399374, -0.2998266, 38.71047, 150.54068)
+auto_calculate_length_and_angle = false
+length = 157.8005
+bone_angle = 0.0
+metadata/joint_name = "right_toe"
+
+[node name="RightShinAttachment" type="Node2D" parent="Skeleton2D/Pelvis/RightHip/RightKnee" unique_id=669320723]
+rotation = -1.5707964
+scale = Vector2(0.8, 1.3730351)
+
+[node name="RightShinSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/RightHip/RightKnee/RightShinAttachment" unique_id=2122360982]
+z_index = 21
+position = Vector2(-60.674202, -88.1399)
+rotation = 0.049958397
+texture = ExtResource("7_wbpem")
+centered = false
+
+[node name="RightThighAttachment" type="Node2D" parent="Skeleton2D/Pelvis/RightHip" unique_id=1286674047]
+rotation = -1.5707964
+scale = Vector2(1.12, 1.3665838)
+
+[node name="RightThighSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/RightHip/RightThighAttachment" unique_id=808701895]
+z_index = 20
+position = Vector2(-100.41146, -22.74947)
+rotation = -0.19739556
+texture = ExtResource("8_y00yg")
+centered = false
+
+[node name="Waist" type="Bone2D" parent="Skeleton2D/Pelvis" unique_id=1576721054]
+position = Vector2(105, -4.999995)
+rotation = -0.18648684
+rest = Transform2D(0.98266166, -0.1854078, 0.1854078, 0.98266166, 105, -4.999995)
+auto_calculate_length_and_angle = false
+length = 269.67572
+bone_angle = 0.0
+metadata/joint_name = "waist"
+
+[node name="Neck" type="Bone2D" parent="Skeleton2D/Pelvis/Waist" unique_id=268964677]
+position = Vector2(269.67572, -3.8146973e-06)
+rotation = 2.6320002
+rest = Transform2D(-0.8729434, 0.48782152, -0.48782152, -0.8729434, 269.67572, -3.8146973e-06)
+auto_calculate_length_and_angle = false
+length = 77.89736
+bone_angle = 0.0
+metadata/joint_name = "neck"
+
+[node name="LeftShoulder" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck" unique_id=1406713462]
+position = Vector2(77.89737, 3.8146973e-06)
+rotation = 0.50959253
+rest = Transform2D(0.87294334, 0.48782158, -0.48782158, 0.87294334, 77.89737, 3.8146973e-06)
+auto_calculate_length_and_angle = false
+length = 145.00002
+bone_angle = 0.0
+metadata/joint_name = "left_shoulder"
+
+[node name="LeftElbow" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder" unique_id=462160150]
+position = Vector2(145.00002, 3.8146973e-06)
+rotation = 0.2094394
+rest = Transform2D(0.9781476, 0.20791158, -0.20791158, 0.9781476, 145.00002, 3.8146973e-06)
+auto_calculate_length_and_angle = false
+length = 154.99997
+bone_angle = 0.0
+metadata/joint_name = "left_elbow"
+
+[node name="LeftWrist" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow" unique_id=392448685]
+position = Vector2(154.99997, 2.6226044e-06)
+rest = Transform2D(1, 0, 0, 1, 154.99997, 2.6226044e-06)
+auto_calculate_length_and_angle = false
+length = 68.00003
+bone_angle = 0.0
+metadata/joint_name = "left_wrist"
+
+[node name="LeftFingers" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist" unique_id=1266511169]
+position = Vector2(68.00003, -2.026558e-06)
+rest = Transform2D(1, 0, 0, 1, 68.00003, -2.026558e-06)
+auto_calculate_length_and_angle = false
+length = 68.00003
+bone_angle = 0.0
+metadata/joint_name = "left_fingers"
+
+[node name="LeftHandAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist" unique_id=795547532]
+rotation = -1.5707964
+scale = Vector2(0.58, 0.46895456)
+
+[node name="LeftHandSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftWrist/LeftHandAttachment" unique_id=87351003]
+z_index = 82
+position = Vector2(-50.736725, -38.35081)
+rotation = 0.0068964423
+texture = ExtResource("9_pgo5e")
+centered = false
+
+[node name="LeftForearmAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow" unique_id=163053708]
+rotation = -1.5707964
+scale = Vector2(0.65, 0.70349956)
+
+[node name="LeftForearmSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftElbow/LeftForearmAttachment" unique_id=652665463]
+z_index = 81
+position = Vector2(-54.15586, -38.10699)
+rotation = -0.054491457
+texture = ExtResource("10_rycd7")
+centered = false
+
+[node name="LeftUpperArmAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder" unique_id=1891543346]
+rotation = -1.5707964
+scale = Vector2(0.65, 0.7395554)
+
+[node name="LeftUpperArmSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/LeftShoulder/LeftUpperArmAttachment" unique_id=1082259588]
+z_index = 80
+position = Vector2(-74.50637, -58.118843)
+rotation = -0.025504673
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("11_dvbj4")
+centered = false
+
+[node name="RightShoulder" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck" unique_id=639306045]
+position = Vector2(85.2917, -5.032242)
+rotation = 0.5095923
+rest = Transform2D(0.87294346, 0.48782137, -0.48782137, 0.87294346, 85.2917, -5.032242)
+auto_calculate_length_and_angle = false
+length = 145.00003
+bone_angle = 0.0
+metadata/joint_name = "right_shoulder"
+
+[node name="RightElbow" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder" unique_id=2026088647]
+position = Vector2(145.00003, 9.536743e-06)
+rotation = 0.20943964
+rest = Transform2D(0.97814757, 0.20791182, -0.20791182, 0.97814757, 145.00003, 9.536743e-06)
+auto_calculate_length_and_angle = false
+length = 154.99997
+bone_angle = 0.0
+metadata/joint_name = "right_elbow"
+
+[node name="RightWrist" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow" unique_id=1302915204]
+position = Vector2(154.99997, 2.6226044e-06)
+rest = Transform2D(1, 0, 0, 1, 154.99997, 2.6226044e-06)
+auto_calculate_length_and_angle = false
+length = 68.00003
+bone_angle = 0.0
+metadata/joint_name = "right_wrist"
+
+[node name="RightFingers" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist" unique_id=1886904132]
+position = Vector2(68.00003, -2.026558e-06)
+rest = Transform2D(1, 0, 0, 1, 68.00003, -2.026558e-06)
+auto_calculate_length_and_angle = false
+length = 68.00003
+bone_angle = 0.0
+metadata/joint_name = "right_fingers"
+
+[node name="RightHandAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist" unique_id=1483056942]
+rotation = -1.5707964
+scale = Vector2(0.085, 0.060167592)
+
+[node name="RightHandSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightWrist/RightHandAttachment" unique_id=1289515463]
+visible = false
+z_index = 12
+position = Vector2(-386.24924, -67.175316)
+rotation = -0.017697267
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("12_br6uw")
+centered = false
+
+[node name="RightForearmAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow" unique_id=549065490]
+rotation = -1.5707964
+scale = Vector2(0.65, 0.7010488)
+
+[node name="RightForearmSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightElbow/RightForearmAttachment" unique_id=809342448]
+visible = false
+z_index = 11
+position = Vector2(-46.667248, -45.871216)
+rotation = 0.09966865
+texture = ExtResource("13_6y23t")
+centered = false
+
+[node name="RightUpperArmAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder" unique_id=1459416749]
+rotation = -1.5707964
+scale = Vector2(0.65, 0.7795588)
+
+[node name="RightUpperArmSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/RightShoulder/RightUpperArmAttachment" unique_id=686267793]
+visible = false
+z_index = 10
+position = Vector2(-81.33754, -62.563614)
+rotation = -0.005376292
+texture = ExtResource("14_uw5vj")
+centered = false
+
+[node name="Head" type="Bone2D" parent="Skeleton2D/Pelvis/Waist/Neck" unique_id=233405262]
+position = Vector2(-81.88686, -42.362026)
+rotation = -2.6641822
+rest = Transform2D(-0.88818777, -0.45948073, 0.45948073, -0.88818777, -81.88686, -42.362026)
+auto_calculate_length_and_angle = false
+length = 92.19544
+bone_angle = 0.0
+metadata/joint_name = "head"
+
+[node name="HeadAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck" unique_id=74745181]
+rotation = -4.2349787
+scale = Vector2(0.7, 0.73756355)
+
+[node name="HeadSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/HeadAttachment" unique_id=1083383492]
+z_index = 70
+position = Vector2(68.64, 307.52)
+rotation = -2.8577986
+texture = ExtResource("15_ishbh")
+centered = false
+
+[node name="TorsoAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck" unique_id=1037686825]
+rotation = -1.061204
+scale = Vector2(0.26, 0.30315953)
+
+[node name="BodyWidthAdjustment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment" unique_id=1758207934]
+
+[node name="TorsoSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/Neck/TorsoAttachment/BodyWidthAdjustment" unique_id=1003066765]
+z_index = 40
+position = Vector2(-452.7905, -20.043839)
+rotation = -0.1466665
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("16_w33sm")
+centered = false
+
+[node name="HipAttachment" type="Node2D" parent="Skeleton2D/Pelvis/Waist" unique_id=700537441]
+rotation = 1.7097001
+scale = Vector2(0.82, 0.70040417)
+
+[node name="BodyWidthAdjustment" type="Node2D" parent="Skeleton2D/Pelvis/Waist/HipAttachment" unique_id=2077810796]
+
+[node name="HipSprite" type="Sprite2D" parent="Skeleton2D/Pelvis/Waist/HipAttachment/BodyWidthAdjustment" unique_id=1360845696]
+z_index = 45
+position = Vector2(-109.839, -36.679626)
+rotation = 0.033320993
+texture = ExtResource("17_8ivys")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1276360166]
+libraries/ = SubResource("AnimationLibrary_cajn2")

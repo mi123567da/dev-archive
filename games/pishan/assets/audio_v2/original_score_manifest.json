@@ -1,0 +1,18 @@
+{
+  "劈山-配乐试听.ogg": {
+    "bytes": 1156274,
+    "sha256": "62d49e092c67eff5e1efee2015c3df90c413699ca39e950ba53fe81c3f6d1a4b"
+  },
+  "foothill_theme.ogg": {
+    "bytes": 768128,
+    "sha256": "3a3d79fd1c4d8666f0e185904eebedefb0aa27b062bb1e63157771d83dcea5b7"
+  },
+  "east_peak_theme.ogg": {
+    "bytes": 797306,
+    "sha256": "892fa10a37f3164bbd0879f3a6c9a2e4ca5a56eb3bd3cc9c7d9f43d05e6a79f9"
+  },
+  "bow_acquired.ogg": {
+    "bytes": 178070,
+    "sha256": "99c3bbd9344f65927d241fcf01e937bdde47fab1e9b7e5c3d501fde4dfa66785"
+  }
+}

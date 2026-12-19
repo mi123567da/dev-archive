@@ -1,0 +1,1491 @@
+{
+  "format_version": 1,
+  "source_policy": "Extracted directly from supplied MP4 frames; no generated or repainted character pixels.",
+  "canvas_size_px": [
+    512,
+    512
+  ],
+  "runtime_origin_px": [
+    256,
+    480
+  ],
+  "core_stabilization_anchor_px": [
+    256.0,
+    260.0
+  ],
+  "anchor_strategy": "Per-frame trimmed foreground core center aligned to a fixed canvas point; original world translation is removed. Runtime origin is bottom-center.",
+  "facing": "left",
+  "runtime_height_world_units_recommended": 72,
+  "alpha": "straight RGBA; transparent background; no source floor shadow retained when separated by segmentation",
+  "clips": {
+    "idle": {
+      "source_path": "inputs/motion/站.mp4",
+      "source_sha256": "559dc977244d5d068d00ae4ce74894c38ca9430d954f012c7d839e4af85760f9",
+      "source_video": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "frame_count": 112,
+        "duration_s": 3.733333
+      },
+      "frames": [
+        {
+          "file": "idle/frame_00.png",
+          "source_frame": 0,
+          "source_time_s": 0.0,
+          "output_bbox_xyxy": [
+            178,
+            59,
+            333,
+            470
+          ],
+          "alpha_coverage": 0.135113,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 720
+        },
+        {
+          "file": "idle/frame_01.png",
+          "source_frame": 4,
+          "source_time_s": 0.133333,
+          "output_bbox_xyxy": [
+            178,
+            59,
+            334,
+            470
+          ],
+          "alpha_coverage": 0.13549,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 763
+        },
+        {
+          "file": "idle/frame_02.png",
+          "source_frame": 8,
+          "source_time_s": 0.266667,
+          "output_bbox_xyxy": [
+            178,
+            58,
+            333,
+            469
+          ],
+          "alpha_coverage": 0.137768,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 743
+        },
+        {
+          "file": "idle/frame_03.png",
+          "source_frame": 12,
+          "source_time_s": 0.4,
+          "output_bbox_xyxy": [
+            178,
+            58,
+            333,
+            470
+          ],
+          "alpha_coverage": 0.139435,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 774
+        },
+        {
+          "file": "idle/frame_04.png",
+          "source_frame": 16,
+          "source_time_s": 0.533333,
+          "output_bbox_xyxy": [
+            180,
+            59,
+            333,
+            469
+          ],
+          "alpha_coverage": 0.13406,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 704
+        },
+        {
+          "file": "idle/frame_05.png",
+          "source_frame": 20,
+          "source_time_s": 0.666667,
+          "output_bbox_xyxy": [
+            181,
+            59,
+            331,
+            469
+          ],
+          "alpha_coverage": 0.133038,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 728
+        },
+        {
+          "file": "idle/frame_06.png",
+          "source_frame": 24,
+          "source_time_s": 0.8,
+          "output_bbox_xyxy": [
+            183,
+            59,
+            332,
+            469
+          ],
+          "alpha_coverage": 0.133633,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 734
+        },
+        {
+          "file": "idle/frame_07.png",
+          "source_frame": 28,
+          "source_time_s": 0.933333,
+          "output_bbox_xyxy": [
+            182,
+            58,
+            330,
+            469
+          ],
+          "alpha_coverage": 0.137928,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 705
+        },
+        {
+          "file": "idle/frame_08.png",
+          "source_frame": 32,
+          "source_time_s": 1.066667,
+          "output_bbox_xyxy": [
+            184,
+            59,
+            330,
+            470
+          ],
+          "alpha_coverage": 0.137115,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 698
+        },
+        {
+          "file": "idle/frame_09.png",
+          "source_frame": 36,
+          "source_time_s": 1.2,
+          "output_bbox_xyxy": [
+            186,
+            59,
+            329,
+            469
+          ],
+          "alpha_coverage": 0.134766,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 682
+        },
+        {
+          "file": "idle/frame_10.png",
+          "source_frame": 40,
+          "source_time_s": 1.333333,
+          "output_bbox_xyxy": [
+            186,
+            59,
+            328,
+            469
+          ],
+          "alpha_coverage": 0.134056,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 627
+        },
+        {
+          "file": "idle/frame_11.png",
+          "source_frame": 44,
+          "source_time_s": 1.466667,
+          "output_bbox_xyxy": [
+            187,
+            59,
+            329,
+            469
+          ],
+          "alpha_coverage": 0.134254,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 574
+        },
+        {
+          "file": "idle/frame_12.png",
+          "source_frame": 48,
+          "source_time_s": 1.6,
+          "output_bbox_xyxy": [
+            187,
+            59,
+            328,
+            469
+          ],
+          "alpha_coverage": 0.133335,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 592
+        },
+        {
+          "file": "idle/frame_13.png",
+          "source_frame": 52,
+          "source_time_s": 1.733333,
+          "output_bbox_xyxy": [
+            187,
+            59,
+            327,
+            469
+          ],
+          "alpha_coverage": 0.132568,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 637
+        },
+        {
+          "file": "idle/frame_14.png",
+          "source_frame": 56,
+          "source_time_s": 1.866667,
+          "output_bbox_xyxy": [
+            187,
+            59,
+            327,
+            469
+          ],
+          "alpha_coverage": 0.133476,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 657
+        },
+        {
+          "file": "idle/frame_15.png",
+          "source_frame": 60,
+          "source_time_s": 2.0,
+          "output_bbox_xyxy": [
+            187,
+            59,
+            328,
+            469
+          ],
+          "alpha_coverage": 0.13372,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 611
+        }
+      ],
+      "loop": true,
+      "source_animation_duration_s": 2.133333,
+      "recommended_playback_fps_source_timing": 7.5,
+      "source_frame_indices": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60
+      ],
+      "source_timepoints_s": [
+        0.0,
+        0.133333,
+        0.266667,
+        0.4,
+        0.533333,
+        0.666667,
+        0.8,
+        0.933333,
+        1.066667,
+        1.2,
+        1.333333,
+        1.466667,
+        1.6,
+        1.733333,
+        1.866667,
+        2.0
+      ],
+      "normalization": {
+        "target_median_subject_height_px": 410.0,
+        "source_median_subject_height_px": 1674.0,
+        "uniform_scale_per_clip": 0.24492234
+      },
+      "qc": {
+        "sampled_background_rgb": [
+          122,
+          129,
+          106
+        ],
+        "method": "opencv-grabcut-color-seeded-v1",
+        "facts": [
+          "main connected foreground retained with nearby strands/ribbons",
+          "border olive background seeded from frame perimeter Lab median",
+          "disconnected ground shadow and corner text/watermark excluded when separate",
+          "one-pixel signed-distance alpha feather; source pixels not redrawn"
+        ],
+        "edge_refinement": {
+          "method": "local-color-matte-fit-v1",
+          "corrected_pixel_count": 10949,
+          "max_pixels_per_frame": 774,
+          "facts": [
+            "limited to visible edge pixels within 2.6 px of silhouette",
+            "only accepted when source color fits an olive-background mixture with residual <18 RGB levels",
+            "alpha silhouette is never eroded and interior pixels are unchanged"
+          ]
+        }
+      },
+      "phases": null
+    },
+    "walk": {
+      "source_path": "inputs/motion/走 (3).mp4",
+      "source_sha256": "e863b41df768f456b78a0a9f626bfb390c6acd77c7bff6cffefd56cd3f8d9688",
+      "source_video": {
+        "width": 1080,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": 32,
+        "duration_s": 1.066667
+      },
+      "frames": [
+        {
+          "file": "walk/frame_00.png",
+          "source_frame": 0,
+          "source_time_s": 0.0,
+          "output_bbox_xyxy": [
+            182,
+            57,
+            344,
+            471
+          ],
+          "alpha_coverage": 0.14254,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 628
+        },
+        {
+          "file": "walk/frame_01.png",
+          "source_frame": 2,
+          "source_time_s": 0.066667,
+          "output_bbox_xyxy": [
+            133,
+            60,
+            356,
+            469
+          ],
+          "alpha_coverage": 0.147812,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 839
+        },
+        {
+          "file": "walk/frame_02.png",
+          "source_frame": 4,
+          "source_time_s": 0.133333,
+          "output_bbox_xyxy": [
+            130,
+            61,
+            362,
+            468
+          ],
+          "alpha_coverage": 0.15564,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 801
+        },
+        {
+          "file": "walk/frame_03.png",
+          "source_frame": 6,
+          "source_time_s": 0.2,
+          "output_bbox_xyxy": [
+            141,
+            61,
+            368,
+            468
+          ],
+          "alpha_coverage": 0.147442,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 946
+        },
+        {
+          "file": "walk/frame_04.png",
+          "source_frame": 8,
+          "source_time_s": 0.266667,
+          "output_bbox_xyxy": [
+            173,
+            60,
+            358,
+            468
+          ],
+          "alpha_coverage": 0.140751,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 741
+        },
+        {
+          "file": "walk/frame_05.png",
+          "source_frame": 10,
+          "source_time_s": 0.333333,
+          "output_bbox_xyxy": [
+            181,
+            60,
+            357,
+            468
+          ],
+          "alpha_coverage": 0.133972,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 656
+        },
+        {
+          "file": "walk/frame_06.png",
+          "source_frame": 12,
+          "source_time_s": 0.4,
+          "output_bbox_xyxy": [
+            195,
+            57,
+            357,
+            471
+          ],
+          "alpha_coverage": 0.124413,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 772
+        },
+        {
+          "file": "walk/frame_07.png",
+          "source_frame": 14,
+          "source_time_s": 0.466667,
+          "output_bbox_xyxy": [
+            189,
+            56,
+            354,
+            471
+          ],
+          "alpha_coverage": 0.13308,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 629
+        },
+        {
+          "file": "walk/frame_08.png",
+          "source_frame": 16,
+          "source_time_s": 0.533333,
+          "output_bbox_xyxy": [
+            186,
+            56,
+            340,
+            471
+          ],
+          "alpha_coverage": 0.137058,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 783
+        },
+        {
+          "file": "walk/frame_09.png",
+          "source_frame": 18,
+          "source_time_s": 0.6,
+          "output_bbox_xyxy": [
+            137,
+            58,
+            342,
+            471
+          ],
+          "alpha_coverage": 0.152847,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 824
+        },
+        {
+          "file": "walk/frame_10.png",
+          "source_frame": 20,
+          "source_time_s": 0.666667,
+          "output_bbox_xyxy": [
+            133,
+            59,
+            348,
+            469
+          ],
+          "alpha_coverage": 0.153946,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 759
+        },
+        {
+          "file": "walk/frame_11.png",
+          "source_frame": 22,
+          "source_time_s": 0.733333,
+          "output_bbox_xyxy": [
+            149,
+            61,
+            364,
+            468
+          ],
+          "alpha_coverage": 0.142895,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 892
+        },
+        {
+          "file": "walk/frame_12.png",
+          "source_frame": 24,
+          "source_time_s": 0.8,
+          "output_bbox_xyxy": [
+            168,
+            60,
+            364,
+            468
+          ],
+          "alpha_coverage": 0.1423,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 793
+        },
+        {
+          "file": "walk/frame_13.png",
+          "source_frame": 26,
+          "source_time_s": 0.866667,
+          "output_bbox_xyxy": [
+            182,
+            59,
+            357,
+            469
+          ],
+          "alpha_coverage": 0.13855,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 953
+        },
+        {
+          "file": "walk/frame_14.png",
+          "source_frame": 28,
+          "source_time_s": 0.933333,
+          "output_bbox_xyxy": [
+            195,
+            57,
+            356,
+            471
+          ],
+          "alpha_coverage": 0.126129,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 721
+        },
+        {
+          "file": "walk/frame_15.png",
+          "source_frame": 30,
+          "source_time_s": 1.0,
+          "output_bbox_xyxy": [
+            195,
+            57,
+            356,
+            472
+          ],
+          "alpha_coverage": 0.124146,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 598
+        }
+      ],
+      "loop": true,
+      "source_animation_duration_s": 1.066667,
+      "recommended_playback_fps_source_timing": 15.0,
+      "source_frame_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "source_timepoints_s": [
+        0.0,
+        0.066667,
+        0.133333,
+        0.2,
+        0.266667,
+        0.333333,
+        0.4,
+        0.466667,
+        0.533333,
+        0.6,
+        0.666667,
+        0.733333,
+        0.8,
+        0.866667,
+        0.933333,
+        1.0
+      ],
+      "normalization": {
+        "target_median_subject_height_px": 410.0,
+        "source_median_subject_height_px": 986.0,
+        "uniform_scale_per_clip": 0.4158215
+      },
+      "qc": {
+        "sampled_background_rgb": [
+          116,
+          119,
+          99
+        ],
+        "method": "opencv-grabcut-color-seeded-v1",
+        "facts": [
+          "main connected foreground retained with nearby strands/ribbons",
+          "border olive background seeded from frame perimeter Lab median",
+          "disconnected ground shadow and corner text/watermark excluded when separate",
+          "one-pixel signed-distance alpha feather; source pixels not redrawn"
+        ],
+        "edge_refinement": {
+          "method": "local-color-matte-fit-v1",
+          "corrected_pixel_count": 12335,
+          "max_pixels_per_frame": 953,
+          "facts": [
+            "limited to visible edge pixels within 2.6 px of silhouette",
+            "only accepted when source color fits an olive-background mixture with residual <18 RGB levels",
+            "alpha silhouette is never eroded and interior pixels are unchanged"
+          ]
+        }
+      },
+      "phases": null
+    },
+    "run": {
+      "source_path": "inputs/motion/跑.mp4",
+      "source_sha256": "ac3598fcfb85e05094088ef55ff3caa72f8d80c668606ef231e83274fc57cfd3",
+      "source_video": {
+        "width": 1080,
+        "height": 1440,
+        "fps": 30.0,
+        "frame_count": 29,
+        "duration_s": 0.966667
+      },
+      "frames": [
+        {
+          "file": "run/frame_00.png",
+          "source_frame": 0,
+          "source_time_s": 0.0,
+          "output_bbox_xyxy": [
+            154,
+            89,
+            391,
+            438
+          ],
+          "alpha_coverage": 0.143898,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 864
+        },
+        {
+          "file": "run/frame_01.png",
+          "source_frame": 2,
+          "source_time_s": 0.066667,
+          "output_bbox_xyxy": [
+            152,
+            88,
+            381,
+            440
+          ],
+          "alpha_coverage": 0.149014,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 925
+        },
+        {
+          "file": "run/frame_02.png",
+          "source_frame": 4,
+          "source_time_s": 0.133333,
+          "output_bbox_xyxy": [
+            106,
+            60,
+            410,
+            469
+          ],
+          "alpha_coverage": 0.18243,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1060
+        },
+        {
+          "file": "run/frame_03.png",
+          "source_frame": 5,
+          "source_time_s": 0.166667,
+          "output_bbox_xyxy": [
+            106,
+            59,
+            412,
+            469
+          ],
+          "alpha_coverage": 0.171722,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1062
+        },
+        {
+          "file": "run/frame_04.png",
+          "source_frame": 7,
+          "source_time_s": 0.233333,
+          "output_bbox_xyxy": [
+            148,
+            83,
+            423,
+            444
+          ],
+          "alpha_coverage": 0.16227,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1143
+        },
+        {
+          "file": "run/frame_05.png",
+          "source_frame": 9,
+          "source_time_s": 0.3,
+          "output_bbox_xyxy": [
+            152,
+            77,
+            385,
+            450
+          ],
+          "alpha_coverage": 0.153351,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 915
+        },
+        {
+          "file": "run/frame_06.png",
+          "source_frame": 11,
+          "source_time_s": 0.366667,
+          "output_bbox_xyxy": [
+            144,
+            57,
+            382,
+            472
+          ],
+          "alpha_coverage": 0.15641,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 920
+        },
+        {
+          "file": "run/frame_07.png",
+          "source_frame": 13,
+          "source_time_s": 0.433333,
+          "output_bbox_xyxy": [
+            145,
+            57,
+            382,
+            471
+          ],
+          "alpha_coverage": 0.161636,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1008
+        },
+        {
+          "file": "run/frame_08.png",
+          "source_frame": 14,
+          "source_time_s": 0.466667,
+          "output_bbox_xyxy": [
+            143,
+            56,
+            385,
+            472
+          ],
+          "alpha_coverage": 0.168404,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1155
+        },
+        {
+          "file": "run/frame_09.png",
+          "source_frame": 16,
+          "source_time_s": 0.533333,
+          "output_bbox_xyxy": [
+            139,
+            56,
+            391,
+            473
+          ],
+          "alpha_coverage": 0.179165,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 966
+        },
+        {
+          "file": "run/frame_10.png",
+          "source_frame": 18,
+          "source_time_s": 0.6,
+          "output_bbox_xyxy": [
+            113,
+            60,
+            416,
+            468
+          ],
+          "alpha_coverage": 0.168411,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1027
+        },
+        {
+          "file": "run/frame_11.png",
+          "source_frame": 20,
+          "source_time_s": 0.666667,
+          "output_bbox_xyxy": [
+            110,
+            59,
+            417,
+            470
+          ],
+          "alpha_coverage": 0.17078,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 924
+        },
+        {
+          "file": "run/frame_12.png",
+          "source_frame": 22,
+          "source_time_s": 0.733333,
+          "output_bbox_xyxy": [
+            157,
+            85,
+            425,
+            441
+          ],
+          "alpha_coverage": 0.148491,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1107
+        },
+        {
+          "file": "run/frame_13.png",
+          "source_frame": 24,
+          "source_time_s": 0.8,
+          "output_bbox_xyxy": [
+            146,
+            57,
+            384,
+            471
+          ],
+          "alpha_coverage": 0.15028,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 998
+        },
+        {
+          "file": "run/frame_14.png",
+          "source_frame": 25,
+          "source_time_s": 0.833333,
+          "output_bbox_xyxy": [
+            144,
+            58,
+            382,
+            470
+          ],
+          "alpha_coverage": 0.152012,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1068
+        },
+        {
+          "file": "run/frame_15.png",
+          "source_frame": 27,
+          "source_time_s": 0.9,
+          "output_bbox_xyxy": [
+            144,
+            59,
+            380,
+            469
+          ],
+          "alpha_coverage": 0.153191,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1357
+        }
+      ],
+      "loop": true,
+      "source_animation_duration_s": 0.966667,
+      "recommended_playback_fps_source_timing": 16.5517,
+      "source_frame_indices": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        13,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        25,
+        27
+      ],
+      "source_timepoints_s": [
+        0.0,
+        0.066667,
+        0.133333,
+        0.166667,
+        0.233333,
+        0.3,
+        0.366667,
+        0.433333,
+        0.466667,
+        0.533333,
+        0.6,
+        0.666667,
+        0.733333,
+        0.8,
+        0.833333,
+        0.9
+      ],
+      "normalization": {
+        "target_median_subject_height_px": 410.0,
+        "source_median_subject_height_px": 1237.5,
+        "uniform_scale_per_clip": 0.33131313
+      },
+      "qc": {
+        "sampled_background_rgb": [
+          120,
+          120,
+          98
+        ],
+        "method": "opencv-grabcut-color-seeded-v1",
+        "facts": [
+          "main connected foreground retained with nearby strands/ribbons",
+          "border olive background seeded from frame perimeter Lab median",
+          "disconnected ground shadow and corner text/watermark excluded when separate",
+          "one-pixel signed-distance alpha feather; source pixels not redrawn"
+        ],
+        "edge_refinement": {
+          "method": "local-color-matte-fit-v1",
+          "corrected_pixel_count": 16499,
+          "max_pixels_per_frame": 1357,
+          "facts": [
+            "limited to visible edge pixels within 2.6 px of silhouette",
+            "only accepted when source color fits an olive-background mixture with residual <18 RGB levels",
+            "alpha silhouette is never eroded and interior pixels are unchanged"
+          ]
+        }
+      },
+      "phases": null
+    },
+    "jump": {
+      "source_path": "inputs/motion/跳.mp4",
+      "source_sha256": "78833351151740a2da1bbb1bc646fe37e4af401560b557367a424142415c3597",
+      "source_video": {
+        "width": 1080,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": 115,
+        "duration_s": 3.833333
+      },
+      "frames": [
+        {
+          "file": "jump/frame_00.png",
+          "source_frame": 36,
+          "source_time_s": 1.2,
+          "output_bbox_xyxy": [
+            124,
+            70,
+            362,
+            458
+          ],
+          "alpha_coverage": 0.159431,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 590
+        },
+        {
+          "file": "jump/frame_01.png",
+          "source_frame": 51,
+          "source_time_s": 1.7,
+          "output_bbox_xyxy": [
+            117,
+            96,
+            411,
+            431
+          ],
+          "alpha_coverage": 0.152725,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 639
+        },
+        {
+          "file": "jump/frame_02.png",
+          "source_frame": 53,
+          "source_time_s": 1.766667,
+          "output_bbox_xyxy": [
+            125,
+            79,
+            424,
+            448
+          ],
+          "alpha_coverage": 0.176949,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 580
+        },
+        {
+          "file": "jump/frame_03.png",
+          "source_frame": 60,
+          "source_time_s": 2.0,
+          "output_bbox_xyxy": [
+            87,
+            48,
+            447,
+            481
+          ],
+          "alpha_coverage": 0.223808,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 678
+        },
+        {
+          "file": "jump/frame_04.png",
+          "source_frame": 64,
+          "source_time_s": 2.133333,
+          "output_bbox_xyxy": [
+            104,
+            58,
+            468,
+            470
+          ],
+          "alpha_coverage": 0.21471,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 762
+        },
+        {
+          "file": "jump/frame_05.png",
+          "source_frame": 68,
+          "source_time_s": 2.266667,
+          "output_bbox_xyxy": [
+            109,
+            69,
+            475,
+            459
+          ],
+          "alpha_coverage": 0.223129,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 859
+        },
+        {
+          "file": "jump/frame_06.png",
+          "source_frame": 72,
+          "source_time_s": 2.4,
+          "output_bbox_xyxy": [
+            99,
+            67,
+            471,
+            461
+          ],
+          "alpha_coverage": 0.224838,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1029
+        },
+        {
+          "file": "jump/frame_07.png",
+          "source_frame": 76,
+          "source_time_s": 2.533333,
+          "output_bbox_xyxy": [
+            64,
+            60,
+            459,
+            469
+          ],
+          "alpha_coverage": 0.226273,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 845
+        },
+        {
+          "file": "jump/frame_08.png",
+          "source_frame": 80,
+          "source_time_s": 2.666667,
+          "output_bbox_xyxy": [
+            57,
+            59,
+            451,
+            470
+          ],
+          "alpha_coverage": 0.227226,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 891
+        },
+        {
+          "file": "jump/frame_09.png",
+          "source_frame": 84,
+          "source_time_s": 2.8,
+          "output_bbox_xyxy": [
+            61,
+            54,
+            447,
+            474
+          ],
+          "alpha_coverage": 0.21814,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 997
+        },
+        {
+          "file": "jump/frame_10.png",
+          "source_frame": 88,
+          "source_time_s": 2.933333,
+          "output_bbox_xyxy": [
+            68,
+            47,
+            428,
+            482
+          ],
+          "alpha_coverage": 0.221535,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 987
+        },
+        {
+          "file": "jump/frame_11.png",
+          "source_frame": 92,
+          "source_time_s": 3.066667,
+          "output_bbox_xyxy": [
+            96,
+            49,
+            411,
+            479
+          ],
+          "alpha_coverage": 0.208023,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 1119
+        },
+        {
+          "file": "jump/frame_12.png",
+          "source_frame": 96,
+          "source_time_s": 3.2,
+          "output_bbox_xyxy": [
+            101,
+            56,
+            391,
+            472
+          ],
+          "alpha_coverage": 0.201138,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 959
+        },
+        {
+          "file": "jump/frame_13.png",
+          "source_frame": 100,
+          "source_time_s": 3.333333,
+          "output_bbox_xyxy": [
+            110,
+            61,
+            382,
+            467
+          ],
+          "alpha_coverage": 0.195518,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 912
+        },
+        {
+          "file": "jump/frame_14.png",
+          "source_frame": 104,
+          "source_time_s": 3.466667,
+          "output_bbox_xyxy": [
+            127,
+            60,
+            382,
+            469
+          ],
+          "alpha_coverage": 0.183327,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 875
+        },
+        {
+          "file": "jump/frame_15.png",
+          "source_frame": 108,
+          "source_time_s": 3.6,
+          "output_bbox_xyxy": [
+            136,
+            55,
+            389,
+            473
+          ],
+          "alpha_coverage": 0.172905,
+          "alpha_min_max": [
+            0,
+            255
+          ],
+          "edge_refinement_pixels": 645
+        }
+      ],
+      "loop": false,
+      "source_animation_duration_s": 2.4,
+      "recommended_playback_fps_source_timing": 6.6667,
+      "source_frame_indices": [
+        36,
+        51,
+        53,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108
+      ],
+      "source_timepoints_s": [
+        1.2,
+        1.7,
+        1.766667,
+        2.0,
+        2.133333,
+        2.266667,
+        2.4,
+        2.533333,
+        2.666667,
+        2.8,
+        2.933333,
+        3.066667,
+        3.2,
+        3.333333,
+        3.466667,
+        3.6
+      ],
+      "normalization": {
+        "target_median_subject_height_px": 410.0,
+        "source_median_subject_height_px": 918.0,
+        "uniform_scale_per_clip": 0.44662309
+      },
+      "qc": {
+        "sampled_background_rgb": [
+          110,
+          120,
+          94
+        ],
+        "method": "opencv-grabcut-color-seeded-v1",
+        "facts": [
+          "main connected foreground retained with nearby strands/ribbons",
+          "border olive background seeded from frame perimeter Lab median",
+          "disconnected ground shadow and corner text/watermark excluded when separate",
+          "one-pixel signed-distance alpha feather; source pixels not redrawn"
+        ],
+        "edge_refinement": {
+          "method": "local-color-matte-fit-v1",
+          "corrected_pixel_count": 13367,
+          "max_pixels_per_frame": 1119,
+          "facts": [
+            "limited to visible edge pixels within 2.6 px of silhouette",
+            "only accepted when source color fits an olive-background mixture with residual <18 RGB levels",
+            "alpha silhouette is never eroded and interior pixels are unchanged"
+          ]
+        }
+      },
+      "phases": {
+        "crouch": [
+          0,
+          1
+        ],
+        "launch_transition": [
+          2,
+          2
+        ],
+        "rise": [
+          3,
+          5
+        ],
+        "airborne": [
+          6,
+          10
+        ],
+        "fall": [
+          11,
+          12
+        ],
+        "land": [
+          13,
+          15
+        ]
+      },
+      "phase_source_time_ranges_s": {
+        "crouch": [
+          1.2,
+          1.7
+        ],
+        "launch_transition": [
+          1.766667,
+          1.766667
+        ],
+        "rise": [
+          2.0,
+          2.266667
+        ],
+        "airborne": [
+          2.4,
+          2.933333
+        ],
+        "fall": [
+          3.066667,
+          3.2
+        ],
+        "land": [
+          3.333333,
+          3.6
+        ]
+      }
+    }
+  },
+  "edge_refinement_applied": true,
+  "edge_refinement_method": "local-color-matte-fit-v1; applies once to already-extracted RGBA PNGs"
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 312 152" fill="#ffebc8">
+        <defs>
+          <filter id="dry" x="-8%" y="-10%" width="116%" height="125%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".28 .75" numOctaves="3" seed="42" result="rough"/>
+            <feDisplacementMap in="SourceGraphic" in2="rough" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g filter="url(#dry)" transform="translate(2 5) rotate(-6 142 75)">
+          <path d="M36 14Q48 16 71 10L82 8Q88 8 94 15L84 25Q82 33 77 34L71 31 49 35Q41 61 8 72L22 61Q39 46 40 23ZM51 22 50 29 73 24 75 17Z" fill-rule="evenodd"/>
+          <path d="M47 41Q55 42 74 36L85 41 79 53 80 56Q77 59 59 60L53 66Q49 64 49 55ZM58 47 59 54 70 51 72 44Z" fill-rule="evenodd"/>
+          <path d="M107 0Q127 3 124 14L119 17Q112 14 107 0ZM87 22Q108 23 137 16L151 18 145 23Q99 30 94 28ZM97 29Q111 31 110 41L104 42ZM124 25 135 28 129 35 116 43Q123 31 124 25Z"/>
+          <path d="M80 45Q104 43 148 36L158 39 156 42Q101 48 89 52ZM91 58Q115 55 137 50L148 54 144 57Q109 60 99 65Z"/>
+          <path d="M109 42Q118 39 123 44L118 75 115 78 112 70 113 56Z"/>
+          <path d="M17 81Q63 80 119 71L133 69Q144 71 147 80L139 87Q132 113 119 132L107 141 101 140 80 116 101 123Q112 124 125 81 73 86 35 94L19 89 12 82Z"/>
+          <path d="M67 83Q84 85 88 92L76 107Q44 136 0 140L29 130 18 132Q65 111 67 83Z"/>
+          <path d="M34 95Q61 88 80 87M93 122 107 129Q125 113 130 94M25 136 48 127M41 47 32 56" fill="none" stroke="#ffebc8" stroke-width="1.7"/>
+          <path d="M214 9Q233 11 241 22L237 44Q234 65 228 111L216 111 219 52 218 21Z"/>
+          <path d="M170 52Q184 54 189 65L182 104 226 99 274 97 276 106Q227 106 185 119L173 126Q162 121 162 109 170 103 172 70Z"/>
+          <path d="M273 42Q287 44 295 57L292 68 289 102Q288 121 279 128L274 119Q270 109 274 76L274 55Z"/>
+          <path d="M215 34 213 87 211 101M167 73 162 100M296 69 295 90M238 109 268 108M200 119 223 113" fill="none" stroke="#ffebc8" stroke-width="1.6"/>
+        </g>
+      </svg>

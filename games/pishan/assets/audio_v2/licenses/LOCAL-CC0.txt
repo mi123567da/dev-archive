@@ -1,0 +1,5 @@
+Local synthesized audio: huashan_music, youming_music, huashan_wind, youming_ambience, victory, and the synthesized component of teleport.
+Created locally for Pishan on 2026-10-29 using NumPy/SciPy, no model/API, no uploaded data or downloaded samples for these components. Original scores and deterministic generation are included in work/build_audio.py.
+To the extent possible under law, the contributor has waived all copyright and related rights to these locally generated audio files under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+Code is covered by the project MIT license, not this audio waiver.

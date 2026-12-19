@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "method": "Manually observed 2D joint centers from the user's retained Seedance video; occluded joints are estimates. Angles are retargeted to fixed native bone lengths; source translation and video timing never move the physics body.",
+  "walk_reference": {"path": "inputs/motion/走_12帧", "runtime_source": "poses.json", "frames": 12},
+  "video": {"path": "inputs/motion/跳.mp4", "width": 1080, "height": 1080, "fps": 30, "duration": 3.833333},
+  "poses": {
+    "rise": {
+      "time_seconds": 2.0,
+      "waist": [575, 520], "neck": [460, 295],
+      "left_hip": [590, 580], "left_knee": [395, 672], "left_ankle": [445, 826],
+      "right_hip": [620, 580], "right_knee": [800, 735], "right_ankle": [970, 833],
+      "left_shoulder": [595, 330], "left_elbow": [730, 370], "left_wrist": [833, 400],
+      "right_shoulder": [390, 340], "right_elbow": [300, 457], "right_wrist": [235, 330],
+      "left_foot_angle_degrees": 171, "right_foot_angle_degrees": 105
+    },
+    "fall": {
+      "time_seconds": 2.5,
+      "waist": [565, 515], "neck": [450, 300],
+      "left_hip": [570, 580], "left_knee": [310, 735], "left_ankle": [190, 875],
+      "right_hip": [610, 580], "right_knee": [770, 720], "right_ankle": [935, 735],
+      "left_shoulder": [510, 340], "left_elbow": [650, 410], "left_wrist": [775, 450],
+      "right_shoulder": [360, 330], "right_elbow": [265, 470], "right_wrist": [190, 350],
+      "left_foot_angle_degrees": 218, "right_foot_angle_degrees": 110
+    },
+    "land": {
+      "time_seconds": 3.5,
+      "waist": [570, 635], "neck": [470, 390],
+      "left_hip": [575, 695], "left_knee": [430, 825], "left_ankle": [510, 997],
+      "right_hip": [600, 695], "right_knee": [500, 840], "right_ankle": [545, 995],
+      "left_shoulder": [585, 445], "left_elbow": [650, 570], "left_wrist": [650, 655],
+      "right_shoulder": [430, 420], "right_elbow": [400, 560], "right_wrist": [375, 650],
+      "left_foot_angle_degrees": 180, "right_foot_angle_degrees": 180
+    }
+  }
+}

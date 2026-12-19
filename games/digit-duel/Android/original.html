@@ -1,0 +1,516 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0d1220">
+<title>数字对决</title>
+<style>
+:root{--bg:#0d1220;--bg2:#141b2e;--card:#182136;--card2:#1f2a44;--line:#2a3654;--text:#eef2fb;--muted:#8d99b5;--accent:#6b8cff;--accent2:#9b7bff;--hit:#3ddc97;--warn:#ffb547;--danger:#ff6b81;--key:#222d49;--keyhi:#2c3a5e;--shadow:0 10px 30px rgba(0,0,0,.35);--acA:rgba(107,140,255,.16);--acB:rgba(107,140,255,.6);--acR:rgba(107,140,255,.22);--ac2A:rgba(155,123,255,.24);--ac2B:rgba(155,123,255,.45);--hitA:rgba(61,220,151,.2);--hitG:rgba(61,220,151,.6);--dgA:rgba(255,107,129,.16);--dgB:rgba(255,107,129,.45);--glow1:rgba(107,140,255,.18);--glow2:rgba(155,123,255,.14);color-scheme:dark}
+[data-theme=light]{--bg:#eef1f8;--bg2:#e4e9f4;--card:#ffffff;--card2:#f4f6fc;--line:#dbe1ee;--text:#18203a;--muted:#6b7590;--accent:#4065f0;--accent2:#7a52f0;--hit:#14a86b;--warn:#c27a00;--danger:#d93a55;--key:#f1f4fb;--keyhi:#e3e8f6;--shadow:0 8px 24px rgba(30,45,90,.12);--acA:rgba(64,101,240,.12);--acB:rgba(64,101,240,.6);--acR:rgba(64,101,240,.2);--ac2A:rgba(122,82,240,.16);--ac2B:rgba(122,82,240,.4);--hitA:rgba(20,168,107,.18);--hitG:rgba(20,168,107,.5);--dgA:rgba(217,58,85,.12);--dgB:rgba(217,58,85,.4);--glow1:rgba(64,101,240,.12);--glow2:rgba(122,82,240,.1);color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:radial-gradient(1200px 600px at 10% -10%,var(--glow1),transparent 60%),radial-gradient(900px 500px at 110% 110%,var(--glow2),transparent 60%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- 整体框架：一屏放下 ---------- */
+.app{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:8px}
+.top{display:flex;align-items:center;flex-wrap:wrap;min-height:40px}
+.brand{font-weight:800;font-size:17px;letter-spacing:.02em;margin-right:auto;display:flex;align-items:center;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-style:normal;font-size:14px;color:#fff}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--text);font-size:14px;margin-left:3px}
+.icon-btn{height:36px;min-width:36px;padding:0 11px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:13px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.icon-btn:active{background:var(--card2)}
+.icon-btn:disabled{opacity:.4}
+
+.stage{display:grid;gap:8px;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,opacity .25s;overflow:hidden}
+.card.active{border-color:var(--acB);box-shadow:0 0 0 3px var(--acR),var(--shadow)}
+.card.dim{opacity:.72}
+.card-head{display:flex;align-items:center;margin-bottom:8px}
+.card-head h2{margin:0;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.tag{margin-left:auto;font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
+.card.active .tag{background:var(--acA);color:var(--accent)}
+
+/* 四个数字格 */
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{height:clamp(44px,13.5vw,66px);border-radius:14px;background:var(--card2);border:1.5px solid var(--line);display:grid;place-items:center;font-size:clamp(26px,8vw,40px);font-weight:800;transition:transform .12s,border-color .2s,background .2s}
+.slot.filled{border-color:var(--acB);background:var(--acA)}
+.slot.cursor{border-color:var(--accent);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{border-color:var(--line)}}
+.slots.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.slots.cpu .slot{background:linear-gradient(160deg,var(--ac2A),var(--card2));border-color:var(--ac2B)}
+.slots.cpu.thinking .slot{animation:pulse 1s ease-in-out infinite}
+.slots.cpu.thinking .slot:nth-child(2){animation-delay:.12s}.slots.cpu.thinking .slot:nth-child(3){animation-delay:.24s}.slots.cpu.thinking .slot:nth-child(4){animation-delay:.36s}
+@keyframes pulse{50%{opacity:.35;transform:scale(.94)}}
+.slots.pop .slot{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.7);opacity:.2}100%{transform:none;opacity:1}}
+
+.line{margin-top:6px;font-size:13px;color:var(--muted);min-height:19px;display:flex;align-items:center;flex-wrap:wrap}
+.line strong{color:var(--text)}
+.dots{display:inline-flex;vertical-align:middle}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--hit);box-shadow:0 0 8px var(--hitG)}
+.mini{margin-top:6px;display:flex;flex-wrap:wrap;overflow:hidden;max-height:58px}
+.mini div{background:var(--card2);border-radius:9px;padding:3px 8px;font-size:12.5px;display:flex;align-items:center;}
+.mini em{font-style:normal;color:var(--muted);font-size:11px}
+
+/* 反馈按钮 */
+.fb-title{margin:9px 0 6px;font-size:13px;color:var(--muted)}
+.feedback{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.feedback button{white-space:nowrap;height:46px;border-radius:13px;background:var(--key);border:1.5px solid var(--line);font-size:21px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.feedback button small{font-size:10px;font-weight:500;color:var(--muted);margin-top:3px}
+.feedback button:not(:disabled):active{transform:scale(.95)}
+.feedback button:not(:disabled){border-color:var(--acB)}
+.feedback button[data-feedback="4"]:not(:disabled){background:var(--hitA);border-color:var(--hit)}
+.feedback button:disabled{opacity:.35}
+.notice{color:var(--danger)}
+
+/* 数字键盘 */
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(42px,1fr)) minmax(46px,1.1fr);gap:8px;padding:10px;overflow:visible}
+.pad button{border-radius:14px;background:var(--key);border:1px solid var(--line);font-size:24px;font-weight:700;min-height:40px;transition:background .1s,transform .08s}
+.pad button:not(:disabled):active{background:var(--keyhi);transform:scale(.96)}
+.pad button.fn{font-size:15px;color:var(--muted)}
+.pad button:disabled{opacity:.35}
+.pad #submitGuess{grid-column:1/-1;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;font-size:17px;letter-spacing:.1em}
+.pad #submitGuess:disabled{background:var(--key);color:var(--muted);opacity:.6}
+
+/* 横屏：三栏并排 */
+@media (orientation:landscape){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(230px,.95fr);grid-template-rows:1fr}
+  .card{padding:12px 14px}
+  .slot{max-height:64px}
+  .pad{padding:10px}
+}
+@media (orientation:landscape) and (max-height:460px){
+  .app{gap:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .top{min-height:34px}.icon-btn{height:32px}.chip{padding:3px 9px}
+  .slot{font-size:30px;max-height:54px;border-radius:12px}
+  .feedback button{height:42px;font-size:19px}.feedback button small{display:none}
+  .fb-title{margin:8px 0 5px}
+  .mini{max-height:26px}
+  .pad{gap:6px;grid-template-rows:repeat(4,minmax(34px,1fr)) minmax(38px,1.1fr)}.pad button{min-height:34px;font-size:20px}
+  .hide-short{display:none!important}
+}
+@media (orientation:portrait) and (max-height:700px){.mini{display:none}.feedback button{height:44px}.feedback button small{display:none}}
+@media (min-width:1100px) and (orientation:landscape){.app{max-width:1200px;margin:auto}}
+
+/* ---------- 弹层 ---------- */
+.overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:rgba(5,9,20,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dialog{width:100%;max-width:420px;max-height:calc(100svh - 36px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:rise .25s ease-out;user-select:text;-webkit-user-select:text}
+@keyframes rise{from{transform:translateY(16px) scale(.98);opacity:0}}
+.dialog h2{margin:0 0 4px;font-size:22px}
+.dialog .sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.btn{height:48px;border-radius:14px;padding:0 18px;font-weight:700;background:var(--card2);border:1px solid var(--line);width:100%}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0}
+.btn.danger{background:var(--dgA);color:var(--danger);border-color:var(--dgB)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:flex-start;background:var(--card2);border-radius:14px;padding:11px 12px;font-size:13.5px}
+.steps li b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--acR);color:var(--accent);font-size:13px}
+.example{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:11px 12px;font-size:13px;color:var(--muted)}
+.example .row{display:flex;align-items:center;margin:4px 0}
+.example .d{width:26px;height:30px;border-radius:7px;background:var(--card2);display:grid;place-items:center;font-weight:800;color:var(--text)}
+.example .d.ok{background:var(--hitA);color:var(--hit)}
+.check{display:flex;align-items:center;margin:14px 2px 0;font-size:13px;color:var(--muted)}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+@media (orientation:landscape) and (max-height:460px){
+  .dialog.wide{max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:18px}
+  .dialog.wide .full{grid-column:1/-1}
+}
+
+/* 终局 */
+.result-hero{text-align:center;margin-bottom:8px}
+.result-hero .emoji{font-size:44px;line-height:1.1}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.answers div{background:var(--card2);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.answers strong{display:block;font-size:28px;letter-spacing:.15em;color:var(--text);margin-top:2px}
+.reveal-row{display:flex;margin-top:8px}
+.reveal-row input{flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);padding:0 14px;font-size:22px;letter-spacing:.3em;text-align:center}
+.reveal-row input:focus{outline:none;border-color:var(--accent)}
+.reveal-row .btn{width:auto}
+#verification{font-size:13.5px;margin:10px 0 0}
+#verification.ok{color:var(--hit)}#verification.bad{color:var(--danger)}
+
+/* 记录抽屉 */
+.drawer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;background:rgba(5,9,20,.55);display:flex;justify-content:flex-end;animation:fade .2s}
+.drawer-body{width:min(560px,100%);height:100%;background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) 14px;animation:slide .25s ease-out;user-select:text;-webkit-user-select:text}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.drawer-top{display:flex;align-items:center;margin-bottom:10px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-right:auto}
+.seg button{padding:6px 14px;border-radius:9px;font-size:13.5px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--text);font-weight:700}
+.drawer-scroll{overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.box h3{margin:0 0 8px;font-size:14px}
+.box p{margin:6px 0;font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--muted);font-weight:600;font-size:12px}
+td button{padding:4px 10px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:12px}
+.tablewrap{overflow-x:auto}
+.exp{display:flex;flex-wrap:wrap}
+.exp button{padding:7px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.metric{background:var(--card2);border-radius:12px;padding:9px 11px;font-size:12px;color:var(--muted)}
+.metric strong{display:block;font-size:18px;color:var(--text)}
+.history-item{border-top:1px solid var(--line);padding:10px 0}
+.history-item:first-child{border-top:0}
+.history-item p{color:var(--text)!important;font-size:13px!important}
+.history-item small{color:var(--muted);font-size:11px;word-break:break-all}
+.history-item .exp{margin-top:6px}
+
+.menu{position:fixed;z-index:16;top:calc(max(10px,env(safe-area-inset-top)) + 46px);right:max(12px,env(safe-area-inset-right));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);min-width:170px;animation:fade .15s}
+.menu button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:10px;font-size:14px}
+.menu button:active{background:var(--card2)}
+.toast{position:fixed;z-index:30;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 50px);transform:translateX(-50%);max-width:min(92vw,520px);background:var(--card);border:1px solid var(--dgB);color:var(--text);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:var(--shadow)}
+.toast:empty{display:none}
+.edit-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+.edit-pick button{height:52px;border-radius:13px;background:var(--key);border:1.5px solid var(--line);font-size:22px;font-weight:800}
+.edit-pick button.cur{border-color:var(--accent);color:var(--accent)}
+
+/* WebView 83 没有 flex gap，用外边距代替 */
+.top>*+*{margin-left:8px}.brand i{margin-right:8px}.card-head>*+*{margin-left:8px}
+.line>*{margin-right:8px}#playerResult>*{margin-right:0}#playerResult strong{margin:0 2px}.dots span+span{margin-left:4px}.mini>div{margin:0 6px 6px 0}.mini div>*+*{margin-left:6px}
+.steps li b{margin-right:12px}.example .row>*+*{margin-left:6px}.check input{margin-right:8px}
+.reveal-row .btn{margin-left:8px}.drawer-top>*+*{margin-left:8px}.exp button{margin:0 8px 8px 0}
+.icon-btn{margin-left:0}
+.slot{max-height:none}
+@media (orientation:landscape){.slot{height:clamp(44px,9vh,64px)}}
+@media (orientation:landscape) and (max-height:460px){.slot{height:clamp(40px,12vh,52px)}}
+.app{grid-template-columns:minmax(0,1fr)}.top{min-width:0}.top>*{margin-bottom:6px}
+@media (max-width:520px){.brand span{display:none}.chip{padding:4px 9px;font-size:12px}.chip b{font-size:13px}.icon-btn{padding:0 9px}}
+@media (max-width:400px){.brand{display:none}.top>.chip:first-of-type{margin-left:0}.icon-btn{padding:0 8px}}
+.secret-opt{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.secret-opt label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.secret-opt .hint{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.secret-err{margin:8px 0 0;font-size:12.5px;color:var(--danger)}
+.secret-err:empty{display:none}
+.link-btn{color:var(--accent);font-size:13px;font-weight:600;padding:2px 0;text-align:left}
+.link-btn:active{opacity:.7}
+#secretLine{margin-top:4px;min-height:20px}
+.feedback button.auto:disabled{opacity:1;background:var(--hitA);border-color:var(--hit)}
+</style></head><body>
+<h1 class="sr-only">四位数字人机对抗</h1>
+<p id="bootNotice" class="toast">游戏脚本尚未启动。若提示一直存在，请在 Safari 或 Chrome 的地址栏中打开游戏网页地址。</p>
+<p id="globalNotice" class="toast" role="alert"></p>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><i>#</i><span class="hide-short">数字对决</span></div>
+    <span class="chip num">第<b id="round">1</b>回合</span>
+    <span class="chip num hide-short">候选<b id="count">10000</b></span>
+    <button id="undo" class="icon-btn" type="button" title="撤销上一轮">↶ 撤销</button>
+    <button id="openRecords" class="icon-btn" type="button">记录</button>
+    <button id="openMenu" class="icon-btn" type="button" aria-label="更多">⋯</button>
+  </header>
+
+  <main class="stage" id="gamePage">
+    <!-- 你猜电脑 -->
+    <section class="card" id="cardPlayer">
+      <div class="card-head"><h2>你猜电脑的数字</h2><span class="tag" id="tagPlayer">轮到你</span></div>
+      <div class="slots num" id="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <input class="sr-only" id="guess" aria-label="你的猜测" type="text" inputmode="none" maxlength="4" readonly tabindex="-1" autocomplete="off">
+      <div class="line" id="playerResult">用下方键盘输入四位数字</div>
+      <div class="mini num" id="miniPlayer"></div>
+    </section>
+
+    <!-- 电脑猜你 + 反馈 -->
+    <section class="card" id="cardCpu">
+      <div class="card-head"><h2>电脑猜你的数字</h2><span class="tag" id="tagCpu">等待中</span></div>
+      <div class="slots cpu num" id="cpuSlots"><div class="slot">-</div><div class="slot">-</div><div class="slot">-</div><div class="slot">-</div></div>
+      <div id="computerGuess" class="sr-only" aria-live="polite">----</div>
+      <div class="line"><span id="status" aria-live="polite"></span><span class="hide-short" style="margin-left:auto" id="elapsedWrap">推理 <strong id="elapsed" class="num">—</strong></span></div>
+      <div id="feedbackPanel">
+        <p class="fb-title" id="feedbackLabel">对照你心里的数字：有几位数字和位置都对？</p>
+        <div class="feedback num" id="feedback">
+          <button type="button" data-feedback="0" disabled>0<small>全错</small></button><button type="button" data-feedback="1" disabled>1<small>位</small></button><button type="button" data-feedback="2" disabled>2<small>位</small></button><button type="button" data-feedback="3" disabled>3<small>位</small></button><button type="button" data-feedback="4" disabled>4<small>猜中</small></button>
+        </div>
+      </div>
+      <div class="line" id="secretLine"><button id="openSecret" class="link-btn" type="button">✎ 填入我心里的数字（可选）</button><span id="autoBadge" hidden>已按你填的数字自动对答案 <button id="leaveAuto" class="link-btn" type="button">改回手动</button></span></div>
+      <div class="mini num" id="miniCpu"></div>
+    </section>
+
+    <!-- 数字键盘 -->
+    <section class="card pad" id="pad" aria-label="数字键盘">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" data-k="clear" class="fn">清空</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="fn">⌫</button>
+      <button id="submitGuess" type="button" disabled>提交猜测</button>
+    </section>
+  </main>
+</div>
+
+<!-- 更多菜单 -->
+<div id="menu" class="menu" hidden>
+  <button id="restart" type="button">🔄 重新开始</button>
+  <button id="tabHistory" type="button" aria-pressed="false">📊 历史战绩</button>
+  <button id="showRules" type="button">📖 玩法说明</button>
+  <button id="theme" type="button">切换主题</button>
+</div>
+
+<!-- 开局弹窗 -->
+<div id="startup" class="overlay" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="startupTitle">
+    <div class="full"><h2 id="startupTitle">数字对决</h2><p class="sub">你和电脑各藏一个四位数，轮流猜，谁先猜中谁赢。</p></div>
+    <ol class="steps">
+      <li><b>1</b><span>心里想好一个 <strong>0000–9999</strong> 的数，可以 0 开头、可以重复。最好写在纸上，别中途改。</span></li>
+      <li><b>2</b><span>你先猜电脑的数，系统会告诉你有几位<strong>数字和位置都对</strong>。</span></li>
+      <li><b>3</b><span>电脑接着猜你的数，你点 0–4 告诉它对了几位。</span></li>
+    </ol>
+    <div>
+      <div class="example"><div>举个例子：秘密是 2024，猜 2414</div>
+        <div class="row"><span class="d ok">2</span><span class="d">4</span><span class="d">1</span><span class="d ok">4</span><span style="margin-left:8px">→ 反馈 <strong style="color:var(--hit)">2</strong> 位</span></div>
+        <div>只说对了几位，不说是哪几位。</div></div>
+      <div class="secret-opt" id="startupSecretBox">
+        <label for="startupSecret">（可选）把你心里想的数字写进来</label>
+        <div class="reveal-row"><input id="startupSecret" class="num" type="text" inputmode="numeric" maxlength="4" placeholder="不填也行" autocomplete="off" enterkeyhint="done"></div>
+        <p class="hint">填了之后，电脑每猜一次会自动帮你对答案，不用自己点 0–4；不填就照旧自己点。数字只存在这台手机里。</p>
+        <p class="secret-err" id="startupSecretErr"></p>
+      </div>
+      <label class="check"><input type="checkbox" id="skipIntro">下次开局不再显示</label>
+      <button id="startPlaying" class="btn primary" type="button" style="margin-top:14px">想好了，开始</button>
+    </div>
+  </div>
+</div>
+
+<!-- 终局 -->
+<div id="ending" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <div class="result-hero"><div class="emoji" id="endEmoji">🎉</div><h2 id="winner"></h2></div>
+    <div class="answers num" id="answers"></div>
+    <div id="verifyForm"><p class="sub" style="margin:0">输入你开局想的数字，复核你给过的每一次反馈。复核通过才计入战绩。</p>
+      <div class="reveal-row"><input id="reveal" class="num" type="text" aria-label="你的真实秘密数字" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autocomplete="off" enterkeyhint="done"><button class="btn primary" id="submitReveal" type="button">复核</button></div></div>
+    <p id="verification"></p>
+    <div class="btns"><button class="btn" id="endClose" type="button">看看棋盘</button><button class="btn primary" id="endAgain" type="button">再来一局</button></div>
+  </div>
+</div>
+
+<!-- 通用确认 / 修改反馈 -->
+<div id="ask" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2 id="askTitle"></h2><p class="sub" id="askText"></p>
+    <div class="edit-pick num" id="askPick" hidden></div>
+    <div class="btns"><button class="btn" id="askNo" type="button">取消</button><button class="btn primary" id="askYes" type="button">确定</button></div>
+  </div>
+</div>
+
+<!-- 填入我心里的数字 -->
+<div id="secretDlg" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>填入我心里的数字</h2>
+    <p class="sub">填了之后，电脑每猜一次会自动帮你对答案，不用自己点 0–4。数字只存在这台手机里，对局没结束时不会导出。</p>
+    <div class="reveal-row"><input id="secretInput" class="num" type="text" aria-label="你心里的四位数字" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" enterkeyhint="done"></div>
+    <p class="secret-err" id="secretErr"></p>
+    <div class="btns"><button class="btn" id="secretNo" type="button">先不填</button><button class="btn primary" id="secretOk" type="button">确定</button></div>
+  </div>
+</div>
+
+<!-- 记录抽屉 -->
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-body">
+    <div class="drawer-top">
+      <div class="seg"><button id="tabGame" type="button" aria-pressed="true">本局记录</button><button id="tabHistory2" type="button" aria-pressed="false">历史战绩</button></div>
+      <button class="icon-btn" id="closeDrawer" type="button">关闭</button>
+    </div>
+    <div class="drawer-scroll">
+      <div id="recordsPage">
+        <div class="box"><h3>双方猜测</h3><p id="recordsHint">修改某回合的反馈会退回到那一回合，后面的记录作废（审计日志里仍保留）。</p>
+          <div class="tablewrap"><table class="num"><thead><tr><th>回合</th><th>你猜</th><th>对</th><th>电脑猜</th><th>对</th><th>候选</th><th>耗时</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+        <div class="box"><h3>导出本局日志</h3><p>对局未结束时不会导出电脑的答案。推荐 JSON，CSV 用表格打开可能吞掉开头的 0。</p><div id="exports" class="exp"></div></div>
+      </div>
+      <div id="historyPage" hidden>
+        <div class="box"><h3>统计</h3><div class="metrics num" id="stats"></div><p>胜率只算复核通过的完成局。</p></div>
+        <div class="box"><h3>历史对局</h3><div id="history"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="core">
+/* CORE_BEGIN */
+const Core=(()=>{
+ const ALL=Array.from({length:10000},(_,i)=>i);const digits=ALL.map(n=>[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10]);
+ const fmt=n=>('000'+n).slice(-4);const valid=s=>typeof s==='string'&&/^[0-9]{4}$/.test(s);const hit=(a,b)=>{const x=digits[a],y=digits[b];return +(x[0]===y[0]) + +(x[1]===y[1]) + +(x[2]===y[2]) + +(x[3]===y[3]);};
+ const filter=(c,g,f)=>c.filter(n=>hit(n,g)===f);const candidates=h=>h.reduce((c,r)=>filter(c,r.guess,r.feedback),ALL.slice());
+ const sample=(a,k)=>a.length<=k?a.slice():Array.from({length:k},(_,i)=>a[Math.floor(i*a.length/k)]);
+ function* evaluateGuesses(h){const c=candidates(h),used=new Set(h.map(r=>r.guess));if(!c.length)throw Error('矛盾反馈');if(c.length===1)return {guess:c[0],count:1,algorithm:'唯一候选',probes:1};if(!h.length)return {guess:123,count:c.length,algorithm:'首轮对称性（精确）',probes:1};const isCandidate=new Set(c);const exact=c.length<=350;const pool=exact?ALL:[...new Set([...sample(c,320),...sample(ALL,192)])];let best=-1,score=-Infinity,worst=Infinity,probes=0;for(const g of pool){if(used.has(g))continue;if(probes&&probes%24===0)yield;
+ probes++;const buckets=[0,0,0,0,0];for(const n of c)buckets[hit(n,g)]++;let entropy=0;for(const b of buckets)if(b){const p=b/c.length;entropy-=p*Math.log2(p)}const w=Math.max(...buckets);if(entropy>score+1e-12||(Math.abs(entropy-score)<=1e-12&&(w<worst||(w===worst&&isCandidate.has(g)&&!isCandidate.has(best))))){best=g;score=entropy;worst=w;}}if(best<0)best=c.find(x=>!used.has(x));return {guess:best,count:c.length,algorithm:exact?'全空间信息熵 + 最小最大桶':'采样探针信息熵 + 最小最大桶',probes,entropy:score,worst};}
+ function choose(h){
+   const evaluation=evaluateGuesses(h);
+   let step=evaluation.next();
+   while(!step.done)step=evaluation.next();
+   return step.value;
+ }
+ return {ALL,fmt,valid,hit,filter,candidates,choose,evaluateGuesses};})();
+/* CORE_END */
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='digit-duel.v1',INTRO_KEY='digit-duel.skipIntro',now=()=>new Date().toISOString();window.addEventListener('error',e=>{const n=$('globalNotice');if(n)n.textContent='脚本出错：'+(e.message||'未知错误');});let store,storageOK=true,worker=null,workerURL=null,workerTimer=null,job=0,busy=false,tab='game',endDismissed=null,lastCpuShown=null;
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(v.version===1&&Array.isArray(v.games))return v;throw Error('未知存档版本');}}catch(e){storageOK=false;$('globalNotice').textContent='无法读取本地存档；为避免覆盖旧数据，本次仅使用内存，导出后请检查浏览器存储。';}return {version:1,theme:'auto',current:null,games:[]};}
+store=load();let g=store.games.find(x=>x.id===store.current);function save(){if(!storageOK)return;try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){storageOK=false;$('globalNotice').textContent='存储写入失败，本次后续进度仅在内存中；请及时导出日志。';}}
+function uid(){const c=window.crypto;return c&&typeof c.randomUUID==='function'?c.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`;}
+function secret(){if(window.crypto&&window.crypto.getRandomValues){let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=4294960000);return x%10000;}return Math.floor(Math.random()*10000);}
+function log(type,data={}){g.events.push({seq:g.events.length+1,time:now(),round:g.rounds.length||1,type,...data});}
+function history(rounds=g.rounds){return rounds.filter(r=>r.computer&&r.computer.feedback!==undefined).map(r=>({guess:r.computer.guess,feedback:r.computer.feedback}));}
+function currentCount(){return Core.candidates(history()).length;}
+function stopWorker(){clearTimeout(workerTimer);workerTimer=null;if(worker){worker.terminate();worker=null;}if(workerURL){URL.revokeObjectURL(workerURL);workerURL=null;}}
+function cancel(){job++;busy=false;stopWorker();}
+function start(){cancel();if(g&&g.phase!=='end'){g.phase='end';g.outcome='abandoned';g.endedAt=now();log('abandon',{actor:'player',computerAnswer:Core.fmt(g.computerSecret),playerAnswer:null});}g={id:uid(),startedAt:now(),endedAt:null,mode:'manual',computerSecret:secret(),playerSecret:null,phase:'player',outcome:null,verified:null,rounds:[],events:[],notice:''};store.games.push(g);store.current=g.id;log('start',{actor:'system',candidateCount:10000});save();$('guess').value='';render();}
+function finish(outcome){g.phase='end';g.outcome=outcome;g.endedAt=now();g.notice='';log('finish',{actor:'system',outcome,computerAnswer:Core.fmt(g.computerSecret),playerAnswer:null});if(g.mode==='auto'&&g.playerSecret!==null&&g.verified===null)runVerify(Core.fmt(g.playerSecret),true);save();render();}
+function submitPlayer(s){if(g.phase!=='player'||!Core.valid(s))return;g.notice='';let n=Number(s),f=Core.hit(n,g.computerSecret);const r={number:g.rounds.length+1,player:{guess:n,feedback:f,time:now()}};g.rounds.push(r);log('guess',{actor:'player',guess:s,feedback:f,candidatesBefore:currentCount(),candidatesAfter:currentCount()});if(f===4){finish('player');return;}g.phase='thinking';save();render();think();}
+function think(){
+  if(g.phase!=='thinking')return;
+  cancel();
+  const id=job,gameId=g.id,h=history();
+  const isCurrent=()=>id===job&&g.id===gameId&&g.phase==='thinking';
+  busy=true;
+  log('think_start',{actor:'computer',candidatesBefore:Core.candidates(h).length});
+  save();render();
+  const began=performance.now();
+  function complete(result){
+    if(!isCurrent())return;
+    const wait=Math.max(0,550-(performance.now()-began)); /* 留一点“思考”动画时间 */
+    setTimeout(()=>{
+      if(!isCurrent())return;
+      cancel();
+      const round=g.rounds[g.rounds.length-1];
+      round.computer={...result,time:now()};
+      g.phase='feedback';g.notice='';
+      log('guess',{actor:'computer',guess:Core.fmt(result.guess),feedback:null,candidatesBefore:result.count,candidatesAfter:null,algorithm:result.algorithm,ms:result.ms,probes:result.probes,entropy:valueOr(result.entropy,null),worstBucket:valueOr(result.worst,null)});
+      save();render();autoFeedback();
+    },wait);
+  }
+  function computeLocally(){
+    if(!isCurrent())return;
+    stopWorker();
+    const evaluation=Core.evaluateGuesses(h);let ms=0;
+    function advance(){if(!isCurrent())return;let step;try{const b=performance.now();step=evaluation.next();ms+=performance.now()-b;}catch(error){fail(String(error));return;}if(step.done)complete({...step.value,ms});else setTimeout(advance,0);}
+    setTimeout(advance,0);
+  }
+  const source=$('core').textContent+'\nself.onmessage=e=>{try{const t=performance.now();const result=Core.choose(e.data.history);self.postMessage({result:{...result,ms:performance.now()-t}})}catch(err){self.postMessage({error:String(err)})}};';
+  try{
+    workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+    worker=new Worker(workerURL);
+    worker.onmessage=e=>{if(!isCurrent())return;if(e.data.error)computeLocally();else complete(e.data.result);};
+    worker.onerror=e=>{e.preventDefault();computeLocally();};
+    workerTimer=setTimeout(computeLocally,4000);
+    worker.postMessage({history:h});
+  }catch(error){computeLocally();}
+}
+function fail(message){cancel();g.notice=message+'。请重试或撤销本轮。';log('worker_error',{actor:'system',message});save();render();}
+function feedback(f){if(g.phase!=='feedback'||!Number.isInteger(f)||f<0||f>4)return;const r=g.rounds[g.rounds.length-1],before=Core.candidates(history()),after=Core.filter(before,r.computer.guess,f);if(!after.length){g.notice='这个反馈和之前的矛盾了（没有数字能同时满足）。请重选，或去「记录」里改之前的反馈。';log('contradiction',{actor:'player',guess:Core.fmt(r.computer.guess),feedback:f,candidatesBefore:before.length,candidatesAfter:0});save();render();return;}Object.assign(r.computer,{feedback:f,feedbackTime:now(),before:before.length,after:after.length});g.notice='';log('feedback',{actor:'player',guess:Core.fmt(r.computer.guess),feedback:f,candidatesBefore:before.length,candidatesAfter:after.length,algorithm:r.computer.algorithm,ms:r.computer.ms});if(f===4){finish('computer');return;}g.phase='player';save();render();}
+function reopen(){g.outcome=null;g.endedAt=null;g.verified=null;if(g.mode!=='auto')g.playerSecret=null;g.notice='';}
+function undo(){if(!g.rounds.length||g.phase==='end')return;cancel();const removed=g.rounds.pop();log('undo',{actor:'player',round:removed.number,removed,candidatesAfter:currentCount()});reopen();g.phase='player';save();render();}
+function edit(i,f){if(g.phase==='end'||!Number.isInteger(f)||f<0||f>4)return false;const r=g.rounds[i];if(!r||!r.computer||r.computer.feedback===undefined)return false;const before=Core.candidates(history(g.rounds.slice(0,i))),after=Core.filter(before,r.computer.guess,f);if(!after.length){g.notice='改成这个后仍然和更早的反馈矛盾，请改更早的回合。';log('edit_rejected',{actor:'player',round:i+1,guess:Core.fmt(r.computer.guess),feedback:f,candidatesBefore:before.length,candidatesAfter:0});save();render();return false;}cancel();const previous=r.computer.feedback,removed=g.rounds.splice(i+1);Object.assign(r.computer,{feedback:f,feedbackTime:now(),before:before.length,after:after.length});log('edit_feedback',{actor:'player',round:i+1,guess:Core.fmt(r.computer.guess),previous,feedback:f,candidatesBefore:before.length,candidatesAfter:after.length,removed});reopen();if(f===4)finish('computer');else{g.phase='player';save();render();}return true;}
+function runVerify(s,auto){g.playerSecret=Number(s);const mismatches=g.rounds.filter(r=>r.computer&&r.computer.feedback!==undefined&&Core.hit(r.computer.guess,g.playerSecret)!==r.computer.feedback).map(r=>({round:r.number,guess:Core.fmt(r.computer.guess),reported:r.computer.feedback,actual:Core.hit(r.computer.guess,g.playerSecret)}));g.verified=mismatches.length===0;g.mismatches=mismatches;g.verifiedAt=now();log('verify',{actor:'player',playerAnswer:s,computerAnswer:Core.fmt(g.computerSecret),verified:g.verified,mismatches,outcome:g.outcome,auto:!!auto});}
+function verify(s){if(g.phase!=='end'||g.outcome==='abandoned'||g.verified!==null||!Core.valid(s))return;runVerify(s,false);save();render();}
+/* ---------- 可选：把自己心里的数字填进来（填了之后电脑猜完自动对答案） ---------- */
+function secretConflicts(s){const n=Number(s);return g.rounds.filter(r=>r.computer&&r.computer.feedback!==undefined&&Core.hit(r.computer.guess,n)!==r.computer.feedback).map(r=>({round:r.number,guess:Core.fmt(r.computer.guess),reported:r.computer.feedback,actual:Core.hit(r.computer.guess,n)}));}
+function setSecret(s){if(!g||g.phase==='end')return '这一局已经结束了，下一局再填吧。';if(!Core.valid(s))return '请输入四位数字，例如 0042。';const bad=secretConflicts(s);if(bad.length)return '和之前给的反馈对不上：'+bad.map(x=>`第${x.round}回合你说 ${x.reported}，按这个数字是 ${x.actual}`).join('；')+'。先去「记录」里改，或者换个数字。';g.mode='auto';g.playerSecret=Number(s);g.notice='';log('set_secret',{actor:'player',playerAnswer:s});save();render();if(g.phase==='feedback')autoFeedback();return '';}
+function leaveAuto(){if(!g||g.mode!=='auto')return;g.mode='manual';g.playerSecret=null;g.notice='';log('clear_secret',{actor:'player'});save();render();}
+function autoFeedback(){if(!g||g.mode!=='auto'||g.phase!=='feedback')return;const r=g.rounds[g.rounds.length-1];if(!r||!r.computer||g.playerSecret===null)return;const gid=g.id,rn=g.rounds.length;setTimeout(()=>{if(g&&g.id===gid&&g.rounds.length===rn&&g.phase==='feedback'&&g.mode==='auto')feedback(Core.hit(r.computer.guess,g.playerSecret));},650);}
+function safeGame(x){const ended=x.phase==='end';const clean={id:x.id,mode:x.mode,startedAt:x.startedAt,endedAt:x.endedAt,phase:x.phase,outcome:x.outcome,verified:x.verified,verifiedAt:valueOr(x.verifiedAt,null),rounds:x.rounds.map(r=>({...r,player:{...r.player,guess:Core.fmt(r.player.guess)},...(r.computer?{computer:{...r.computer,guess:Core.fmt(r.computer.guess)}}:{})})),events:x.events.map(e=>{if(ended)return e;const {computerAnswer,playerAnswer,...rest}=e;return rest;})};if(ended){clean.computerAnswer=Core.fmt(x.computerSecret);clean.playerAnswer=x.playerSecret===null?null:Core.fmt(x.playerSecret);clean.mismatches=valueOr(x.mismatches,[]);}return clean;}
+function download(x,format){const data=safeGame(x);let content,mime;if(format==='json'){content=JSON.stringify(data,null,2);mime='application/json';}else if(format==='csv'){const cols=['gameId','startedAt','endedAt','outcome','verified','computerAnswer','playerAnswer','seq','time','round','actor','type','guess','feedback','candidatesBefore','candidatesAfter','algorithm','ms','details'];const quote=v=>'"'+String(valueOr(v,'')).replace(/"/g,'""')+'"';content='\ufeff'+cols.join(',')+'\r\n'+data.events.map(e=>cols.map(k=>quote(k==='gameId'?data.id:k==='details'?JSON.stringify(e):['startedAt','endedAt','outcome','verified','computerAnswer','playerAnswer'].includes(k)?data[k]:e[k])).join(',')).join('\r\n');mime='text/csv';}else{content='四位数字人机对抗日志\n'+JSON.stringify({...data,events:undefined},null,2)+'\n\n'+data.events.map(e=>JSON.stringify(e)).join('\n');mime='text/plain';}if(window.AndroidExport&&typeof window.AndroidExport.save==='function'){window.AndroidExport.save(`digit-duel-${x.id}.${format}`,mime,content);return;}const url=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`digit-duel-${x.id}.${format}`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportButtons(node,x){node.textContent='';for(const f of ['json','csv','txt']){const b=document.createElement('button');b.type='button';b.textContent=f.toUpperCase();b.onclick=()=>download(x,f);node.append(b);}}
+function valueOr(value,fallback){return value==null?fallback:value;}
+const set=(id,text)=>$(id).textContent=text;const formatMS=n=>n===undefined||n===null?'—':`${n.toFixed(1)} ms`;const outcomes={player:'你赢了！',computer:'电脑猜中了',abandoned:'已放弃'};
+
+/* ---------- 小部件 ---------- */
+function dots(n){const s=document.createElement('span');s.className='dots';for(let i=0;i<4;i++){const d=document.createElement('span');if(i<n)d.className='on';s.append(d);}return s;}
+function fillSlots(node,text,cursor){const cells=node.children;for(let i=0;i<4;i++){const ch=text[i];cells[i].textContent=ch===undefined?'':ch;cells[i].classList.toggle('filled',ch!==undefined&&ch!=='-'&&ch!=='·');cells[i].classList.toggle('cursor',!!cursor&&i===text.length);}}
+function mini(node,items){node.textContent='';for(const [label,value,n] of items){const d=document.createElement('div');const em=document.createElement('em');em.textContent=label;d.append(em,value,dots(n));node.append(d);}}
+function refreshSlots(){fillSlots($('slots'),$('guess').value,g&&g.phase==='player');const ok=g&&g.phase==='player'&&Core.valid($('guess').value);$('submitGuess').disabled=!ok;}
+
+function render(){if(!g)return;const r=g.rounds[g.rounds.length-1],c=r&&r.computer,ph=g.phase;
+ set('round',ph==='player'?g.rounds.length+1:Math.max(1,g.rounds.length));set('count',currentCount());set('elapsed',ph==='thinking'?'…':formatMS(c&&c.ms));
+ const status=$('status');status.textContent=g.notice||({player:'该你猜了',thinking:busy?'电脑思考中…':'推理没完成',feedback:g.mode==='auto'?'自动对答案…':'看看它猜对几位？',end:valueOr(outcomes[g.outcome],'已结束')})[ph];status.className=g.notice?'notice':'';
+ if(ph==='thinking'&&!busy){const b=document.createElement('button');b.type='button';b.className='icon-btn';b.textContent='重试推理';b.onclick=think;status.append(' ',b);}
+ /* 你猜 */
+ const pr=$('playerResult');pr.textContent='';if(r){pr.append('上一次 ');const s=document.createElement('strong');s.className='num';s.textContent=Core.fmt(r.player.guess);pr.append(s,' → 对 '+r.player.feedback+' 位 ',dots(r.player.feedback));}else pr.textContent='用键盘输入四位数字后提交';
+ mini($('miniPlayer'),g.rounds.slice(0,-1).slice(-4).reverse().map(x=>['#'+x.number,Core.fmt(x.player.guess),x.player.feedback]));
+ $('guess').disabled=ph!=='player';for(const b of $('pad').querySelectorAll('button[data-k]'))b.disabled=ph!=='player';refreshSlots();
+ /* 电脑猜 */
+ const cs=$('cpuSlots');cs.classList.toggle('thinking',ph==='thinking');
+ const shown=ph==='thinking'?'····':c?Core.fmt(c.guess):'----';fillSlots(cs,shown,false);set('computerGuess',shown);
+ const key=c?g.id+':'+r.number+':'+c.guess:null;if(key&&key!==lastCpuShown&&ph==='feedback'){cs.classList.remove('pop');void cs.offsetWidth;cs.classList.add('pop');}lastCpuShown=key;
+ const autoN=(g.mode==='auto'&&c&&c.feedback!==undefined)?c.feedback:null;
+ for(const b of $('feedback').querySelectorAll('button')){b.disabled=ph!=='feedback'||g.mode==='auto';b.classList.toggle('auto',autoN!==null&&Number(b.dataset.feedback)===autoN);}
+ set('feedbackLabel',g.mode==='auto'?(ph==='feedback'?'正在按你填的数字自动核对…':'你填了数字，电脑猜完会自动对答案'):(ph==='feedback'?'对照你心里的数字：有几位数字和位置都对？':'电脑猜完后在这里告诉它对了几位'));
+ mini($('miniCpu'),g.rounds.filter(x=>x.computer&&x.computer.feedback!==undefined).slice(-4).reverse().map(x=>['#'+x.number,Core.fmt(x.computer.guess),x.computer.feedback]));
+ /* 高亮当前该操作的卡片 */
+ $('cardPlayer').classList.toggle('active',ph==='player');$('cardPlayer').classList.toggle('dim',ph==='feedback');
+ $('cardCpu').classList.toggle('active',ph==='feedback'||ph==='thinking');$('pad').classList.toggle('dim',ph!=='player');
+ set('tagPlayer',ph==='player'?'轮到你':ph==='end'?'结束':'等电脑');set('tagCpu',ph==='thinking'?'思考中':ph==='feedback'?(g.mode==='auto'?'自动核对':'请反馈'):ph==='end'?'结束':'等你猜');
+ $('undo').disabled=!g.rounds.length||ph==='end';
+ $('openSecret').hidden=g.mode==='auto'||ph==='end';$('autoBadge').hidden=g.mode!=='auto';
+ set('recordsHint',g.mode==='auto'?'本局反馈由你填的数字自动计算，不需要修改。':'修改某回合的反馈会退回到那一回合，后面的记录作废（审计日志里仍保留）。');
+ /* 终局 */
+ const showEnd=ph==='end'&&endDismissed!==g.id&&g.outcome!=='abandoned';$('ending').hidden=!showEnd;
+ if(ph==='end'){set('winner',valueOr(outcomes[g.outcome],'已结束'));set('endEmoji',g.outcome==='player'?'🎉':g.outcome==='computer'?'🤖':'🏳️');
+  const a=$('answers');a.textContent='';for(const [l,v] of [['电脑的数字',Core.fmt(g.computerSecret)],['你的数字',g.playerSecret===null?'????':Core.fmt(g.playerSecret)]]){const d=document.createElement('div');d.append(l);const s=document.createElement('strong');s.textContent=v;d.append(s);a.append(d);}
+  $('verifyForm').hidden=g.verified!==null||g.outcome==='abandoned';
+  const v=$('verification');v.className=g.verified===true?'ok':g.verified===false?'bad':'';v.textContent=g.verified===true?'✓ 反馈全部正确，已计入战绩。':g.verified===false?'复核没通过，不计入胜率。出错的回合：'+g.mismatches.map(x=>`第${x.round}回合（你说 ${x.reported}，实际 ${x.actual}）`).join('、'):g.outcome==='abandoned'?'本局已放弃。':'';}
+ /* 记录表 */
+ const rows=$('rows');rows.textContent='';for(const x of g.rounds){const tr=document.createElement('tr'),cc=x.computer;for(const v of [x.number,Core.fmt(x.player.guess),x.player.feedback,cc?Core.fmt(cc.guess):'—',valueOr(cc&&cc.feedback,'—'),valueOr(cc&&cc.after,'—'),formatMS(cc&&cc.ms)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}const td=document.createElement('td');if(cc&&cc.feedback!==undefined&&ph!=='end'&&g.mode!=='auto'){const b=document.createElement('button');b.type='button';b.textContent='修改';b.onclick=()=>askEdit(x.number-1,cc);td.append(b);}tr.append(td);rows.append(tr);}
+ exportButtons($('exports'),g);if(tab==='history')renderHistory();}
+function renderHistory(){const completed=store.games.filter(x=>x.verified===true&&(x.outcome==='player'||x.outcome==='computer'));const player=completed.map(x=>x.rounds.length),comp=completed.map(x=>x.rounds.filter(r=>r.computer).length),times=[].concat(...completed.map(x=>x.rounds.filter(r=>r.computer).map(r=>r.computer.ms)));const avg=a=>a.length?(a.reduce((s,v)=>s+v,0)/a.length).toFixed(2):'—',min=a=>a.length?Math.min(...a):'—',rate=o=>completed.length?(100*completed.filter(x=>x.outcome===o).length/completed.length).toFixed(1)+'%':'—';const stats=$('stats');stats.textContent='';for(const [label,value] of [['总开局',store.games.length],['有效完成',completed.length],['你的胜率',rate('player')],['电脑胜率',rate('computer')],['你 平均/最少',`${avg(player)} / ${min(player)}`],['电脑 平均/最少',`${avg(comp)} / ${min(comp)}`],['平均推理',times.length?avg(times)+' ms':'—']]){const div=document.createElement('div');div.className='metric';div.append(label);const strong=document.createElement('strong');strong.textContent=value;div.append(strong);stats.append(div);}const node=$('history');node.textContent='';for(const x of store.games.slice().reverse()){const div=document.createElement('article');div.className='history-item';const p=document.createElement('p');p.textContent=`${new Date(x.startedAt).toLocaleString()} · ${valueOr(outcomes[x.outcome],'进行中')} · ${x.verified===true?'已复核':x.verified===false?'复核失败':'未复核'} · ${x.rounds.length} 回合`;const info=document.createElement('small');info.textContent=x.id;const buttons=document.createElement('div');buttons.className='exp';exportButtons(buttons,x);div.append(p,info,buttons);node.append(div);}}
+function showTab(t){tab=t;$('recordsPage').hidden=t!=='game';$('historyPage').hidden=t!=='history';$('tabGame').setAttribute('aria-pressed',String(t==='game'));$('tabHistory2').setAttribute('aria-pressed',String(t==='history'));if(t==='history')renderHistory();}
+function openDrawer(t){closeMenu();showTab(t);$('drawer').hidden=false;}
+function theme(){document.documentElement.dataset.theme=store.theme==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):store.theme;set('theme',document.documentElement.dataset.theme==='dark'?'☀️ 浅色模式':'🌙 深色模式');}
+
+/* ---------- 自绘弹窗（WebView 里系统 confirm/prompt 不可用） ---------- */
+let askResolve=null;
+function ask(title,text,yes,danger){return new Promise(res=>{askResolve=res;set('askTitle',title);set('askText',text);$('askPick').hidden=true;$('askYes').hidden=false;$('askYes').textContent=yes||'确定';$('askYes').className='btn '+(danger?'danger':'primary');$('ask').hidden=false;$('askYes').focus();});}
+function closeAsk(v){$('ask').hidden=true;if(askResolve){const r=askResolve;askResolve=null;r(v);}}
+function askEdit(i,cc){set('askTitle',`修改第 ${i+1} 回合的反馈`);set('askText',`电脑当时猜 ${Core.fmt(cc.guess)}，你说对了 ${cc.feedback} 位。改了之后，这一回合之后的记录会作废。`);const p=$('askPick');p.textContent='';for(let f=0;f<=4;f++){const b=document.createElement('button');b.type='button';b.textContent=f;if(f===cc.feedback)b.className='cur';b.onclick=()=>{closeAsk(null);if(f!==cc.feedback){edit(i,f);$('drawer').hidden=true;}};p.append(b);}p.hidden=false;$('askYes').hidden=true;askResolve=null;$('ask').hidden=false;}
+$('askNo').onclick=()=>closeAsk(false);$('askYes').onclick=()=>closeAsk(true);$('ask').onclick=e=>{if(e.target===$('ask'))closeAsk(false);};
+
+/* ---------- 事件 ---------- */
+function bindDigits(inputId,buttonId,submit){const input=$(inputId);function submitDigits(){if(input.disabled||$(buttonId).disabled)return;if(!Core.valid(input.value)){if(inputId==='guess'){const s=$('slots');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');return;}input.setCustomValidity('请输入四位数字，例如 0042。');if(typeof input.reportValidity==='function')input.reportValidity();input.focus();return;}const value=input.value;input.value='';submit(value);}
+ input.addEventListener('input',()=>{input.setCustomValidity('');input.value=input.value.replace(/\D/g,'').slice(0,4);});input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();submitDigits();}});$(buttonId).addEventListener('click',submitDigits);return submitDigits;}
+function keyIn(k){if(!g||g.phase!=='player')return;const inp=$('guess');if(k==='back')inp.value=inp.value.slice(0,-1);else if(k==='clear')inp.value='';else if(/^\d$/.test(k)&&inp.value.length<4)inp.value+=k;refreshSlots();if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}}
+function closeMenu(){$('menu').hidden=true;}
+const modalOpen=()=>!$('startup').hidden||!$('ask').hidden||!$('ending').hidden||!$('drawer').hidden||!$('secretDlg').hidden;
+$('pad').addEventListener('click',e=>{const k=e.target.closest('button[data-k]');if(k&&!k.disabled)keyIn(k.dataset.k);});
+$('theme').onclick=()=>{closeMenu();store.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();theme();};
+$('openRecords').onclick=()=>openDrawer('game');$('tabGame').onclick=()=>showTab('game');$('tabHistory2').onclick=()=>showTab('history');$('tabHistory').onclick=()=>openDrawer('history');
+$('closeDrawer').onclick=()=>{$('drawer').hidden=true;tab='game';};$('drawer').onclick=e=>{if(e.target===$('drawer')){$('drawer').hidden=true;tab='game';}};
+$('openMenu').onclick=e=>{e.stopPropagation();$('menu').hidden=!$('menu').hidden;};document.addEventListener('click',e=>{if(!$('menu').hidden&&!$('menu').contains(e.target))closeMenu();});
+$('restart').onclick=async()=>{closeMenu();if(g.phase==='end'||!g.rounds.length||await ask('重新开始？','当前这局会记为放弃，然后开一局新的。','重新开始',true)){start();showIntro(false);}};
+$('showRules').onclick=()=>{closeMenu();showIntro(true);};
+$('undo').onclick=undo;
+const submitGuessFn=bindDigits('guess','submitGuess',submitPlayer);
+$('openSecret').onclick=()=>{$('secretInput').value='';set('secretErr','');$('secretDlg').hidden=false;$('secretInput').focus();};
+$('secretNo').onclick=()=>{$('secretDlg').hidden=true;};
+$('secretOk').onclick=()=>{const v=$('secretInput').value.trim();const err=setSecret(v);if(err){set('secretErr',err);return;}$('secretDlg').hidden=true;};
+$('secretInput').addEventListener('input',()=>{$('secretInput').value=$('secretInput').value.replace(/\D/g,'').slice(0,4);set('secretErr','');});
+$('secretInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('secretOk').click();}});
+$('leaveAuto').onclick=async()=>{if(await ask('改回手动？','之后电脑猜完要你自己点 0–4，你填的数字会从这一局里清掉。','改回手动',true))leaveAuto();};
+$('feedback').onclick=e=>{const b=e.target.closest('button[data-feedback]');if(b&&!b.disabled)feedback(Number(b.dataset.feedback));};
+bindDigits('reveal','submitReveal',verify);
+$('endClose').onclick=()=>{endDismissed=g.id;render();};$('endAgain').onclick=()=>{start();showIntro(false);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ask').hidden)closeAsk(false);else if(!$('secretDlg').hidden)$('secretDlg').hidden=true;else if(!$('drawer').hidden)$('drawer').hidden=true;else closeMenu();return;}if(modalOpen()||e.target.tagName==='INPUT'&&e.target.id!=='guess')return;if(!g)return;if(g.phase==='player'){if(/^\d$/.test(e.key)){e.preventDefault();keyIn(e.key);}else if(e.key==='Backspace'){e.preventDefault();keyIn('back');}else if(e.key==='Enter'){e.preventDefault();submitGuessFn();}}else if(g.phase==='feedback'&&g.mode!=='auto'&&/^[0-4]$/.test(e.key)){e.preventDefault();feedback(Number(e.key));}});
+window.addEventListener('storage',e=>{if(e.key===KEY){storageOK=false;cancel();$('globalNotice').textContent='检测到另一个标签页修改存档。本页已暂停持久化，请刷新后继续；当前页可导出日志。';render();}});
+
+/* ---------- 启动 ---------- */
+theme();if(!g)start();else{if(g.phase!=='end'){log('restore',{actor:'system',phase:g.phase,candidateCount:currentCount()});save();}else endDismissed=g.id;render();if(g.phase==='thinking')think();}
+$('bootNotice').hidden=true;
+function skipIntro(){try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}}
+function showIntro(force){if(!force&&skipIntro())return;$('skipIntro').checked=skipIntro();$('startupSecret').value='';set('startupSecretErr','');$('startupSecretBox').hidden=!!g&&g.phase==='end';$('startup').hidden=false;$('startPlaying').focus();}
+function closeStartup(){const v=$('startupSecret').value.trim();try{localStorage.setItem(INTRO_KEY,$('skipIntro').checked?'1':'0')}catch(e){}$('startup').hidden=true;if(v&&g){const err=setSecret(v);if(err){g.notice=err;save();render();}}}
+$('startupSecret').addEventListener('input',()=>{$('startupSecret').value=$('startupSecret').value.replace(/\D/g,'').slice(0,4);set('startupSecretErr','');});
+$('startupSecret').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();closeStartup();}});
+$('startPlaying').onclick=closeStartup;
+$('startup').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeStartup();}};
+showIntro(false);
+</script></body></html>

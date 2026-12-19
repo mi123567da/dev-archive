@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>劈山 · 弓索捷径</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f5cd87;--fog:#a8c3c4;--ink:#102329;--mint:#88d8ca}
+body{background:#07161b;color:#eef4e7;margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{position:relative;width:min(100vw,177.77778dvh);height:auto;aspect-ratio:16/9;container-type:inline-size;background:#10232a;overflow:hidden;user-select:none;touch-action:none}
+header,footer{height:4.6875cqw;display:flex;align-items:center;gap:1cqw;padding-inline:2.1cqw;position:relative;z-index:1;font-size:1.27cqw}
+header{background:#10242b;border-bottom:1px solid #386068}
+footer{background:#0e2229;border-top:1px solid #375b62;justify-content:space-between}
+.brand{font-family:"STKaiti","KaiTi",serif;color:var(--gold);font-weight:bold;letter-spacing:.28cqw;font-size:2.05cqw}
+svg{width:2.15cqw;height:2.15cqw;stroke:var(--gold);fill:none;stroke-width:1.7}
+#room{font-size:1.54cqw;font-weight:bold;letter-spacing:.1cqw;padding-left:1.2cqw;border-left:1px solid #365458}
+#route{margin-right:auto;color:#f6d59d;margin-left:1.25cqw;font-size:1.29cqw}
+#route small{color:#9bb7bc;padding-right:.75cqw}
+#items{display:flex;gap:.55cqw;color:#628186}
+#items i{font-style:normal;padding:.1cqw;font-size:1.21cqw}
+#items .active{color:var(--gold)}
+#count{color:var(--mint);font-size:1.26cqw}
+#hint{color:#fbda9e;font-size:1.33cqw}
+#keys{color:var(--fog);font-size:1.15cqw;display:flex;gap:1.02cqw;align-items:center}
+kbd{padding:.075cqw .4cqw;border:1px solid #4d696d;border-radius:.3cqw;color:#e4efeb;font-family:inherit;margin-right:.25cqw;font-size:1.13cqw}
+button{font:inherit;color:#e6f2ee;background:#1b383e;border:1px solid #537174;cursor:pointer;border-radius:.4cqw;padding:.42cqw .86cqw}
+button:hover,button:focus-visible{color:var(--gold);border-color:var(--gold);outline:none}
+#screen{display:block;width:100%;height:46.875cqw}
+#page{position:absolute;inset:0;background:#08171ce8;display:grid;place-items:center;z-index:3}
+#page[hidden]{display:none}
+article{width:74cqw;background:#112830;border:1px solid #608486;padding:2.2cqw 2.7cqw;border-radius:.95cqw;font-size:1.34cqw;box-shadow:0 2cqw 6cqw #03101380}
+h1{margin:0;color:var(--gold);font-size:2.02cqw;letter-spacing:.24cqw}
+h2{font-size:1.32cqw;color:var(--mint);font-weight:500;margin:1cqw 0 .5cqw}
+p{margin:.55cqw 0;line-height:1.7}
+section{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw}
+#ways,#track{display:grid;grid-template-columns:repeat(3,1fr);gap:.4cqw .7cqw}
+#ways span{background:#17353d;padding:.53cqw .78cqw;border-left:.18cqw solid #628386}
+#ways .next{border-left-color:var(--gold);color:var(--gold)}
+#track{grid-template-columns:repeat(6,1fr);font-size:1.16cqw;margin:.56cqw 0 1.5cqw;color:#869fa1}
+#track b{font-weight:400;color:#dfefe9}#track strong{color:var(--gold)}
+hr{height:1px;border:none;background:#355157;margin:1.3cqw 0}
+#touch{display:none;position:absolute;bottom:5.7cqw;justify-content:space-between;width:100%;padding:0 1cqw}
+#touch button{width:5.8cqw;height:5.6cqw;background:#0a2835b8;border-radius:1cqw;font-size:1.85cqw;touch-action:none}
+#touch button:active{background:#73582d}
+@media(pointer:coarse){#touch{display:flex}#keys{display:none}#hint{font-size:1.6cqw}}
+</style>
+</head>
+<body>
+<main aria-label="劈山弓索捷径，路线灰盒">
+<header>
+<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m4 21 7-12 8 13m-5-5 5-9 9 13M7 23h18"/></svg>
+<span class="brand">劈山</span><span id="room"></span><span id="route"></span>
+<div id="items"><i>弓</i><i>斧</i><i>魂</i></div><span id="count"></span><button id="map" aria-label="行程与暂停">行程　M</button>
+</header>
+<canvas id="screen" width="1280" height="600" aria-label="横版行动场景，左右移动，空格键跳跃，E互动，K挥斧"></canvas>
+<footer><span id="hint" aria-live="polite"></span><div id="keys"><span><kbd>A D</kbd>移动</span><span><kbd>空格</kbd>跳跃</span><span><kbd>↓ 空格</kbd>下穿</span><span><kbd>E</kbd>互动</span><span><kbd>K</kbd>挥斧</span><span><kbd>Q</kbd>回稳地</span></div></footer>
+<div id="touch"><div><button data-key="ArrowLeft">左</button> <button data-key="ArrowRight">右</button> <button data-key="ArrowDown">下</button></div><div><button data-key="KeyK">劈</button> <button data-key="KeyE">用</button> <button data-key="Space">跳</button></div></div>
+<div id="page" hidden>
+<article role="dialog" aria-labelledby="title" aria-modal="true">
+<section><h1 id="title">山中行程</h1><span id="location"></span><button id="resume">继续　Esc</button></section>
+<hr>
+<p id="task"></p>
+<h2>此处通路</h2><div id="ways"></div>
+<h2 id="visited"></h2><div id="track"></div>
+<p>左右移动，空格起跳，接近最高点再跳能到更高的台面。下方亮起时，按住 ↓ 再按空格。</p>
+<p>在灯座前按 E，通过红色朱纹前先面向它按 K。乘索时按空格松手，按 Q 回到最近站稳处。</p>
+<hr>
+<section><div>乙案 · 无贴图试走　/　进度只留在本页，关闭即清空</div><button id="diag">显示碰撞线　F2</button><button id="restart">重新出发</button></section>
+</article></div>
+</main>
+<script>
+const DB=/*DATA*/;
+/*ENGINE*/
+/*VIEW*/
+</script>
+<!--
+/*LICENSE*/
+-->
+</body></html>
