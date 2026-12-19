@@ -62,6 +62,18 @@ const roleMeta = {
   deepseek: { avatar: "D", className: "deepseek" }
 } as const;
 
+const taskStatusLabels: Record<TaskStatus, string> = {
+  queued: "排队中",
+  running: "运行中",
+  completed: "已完成",
+  needs_confirmation: "待确认",
+  failed: "执行失败"
+};
+
+function taskStatusLabel(status?: TaskStatus) {
+  return status !== undefined && Object.hasOwn(taskStatusLabels, status) ? taskStatusLabels[status] : status;
+}
+
 function formatTime() {
   return new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit" }).format(new Date());
 }
@@ -219,7 +231,7 @@ export default function App() {
               {tasks.length === 0 ? <p className="empty-list">还没有任务记录</p> : tasks.map((task) => (
                 <button type="button" className={activeTask?.id === task.id ? "task-row active" : "task-row"} key={task.id} onClick={() => setActiveTask(task)}>
                   <span>{task.status === "completed" ? <CheckCircle2 size={14} /> : <Clock3 size={14} />}</span>
-                  <span><strong>{task.request?.prompt ?? "未命名任务"}</strong><small>{task.status}</small></span>
+                  <span><strong>{task.request?.prompt ?? "未命名任务"}</strong><small>{taskStatusLabel(task.status)}</small></span>
                 </button>
               ))}
             </div>
@@ -249,7 +261,7 @@ export default function App() {
                 <article className="message system working">
                   <div className="message-avatar">…</div>
                   <div className="message-body">
-                    <header><strong>正在处理</strong><time>{activeTask?.status}</time></header>
+                    <header><strong>正在处理</strong><time>{taskStatusLabel(activeTask?.status)}</time></header>
                     <div className="bubble">
                       {(activeTask?.timeline?.at(-1)?.label) ?? "路由器正在分配任务"}
                       <span className="typing-dots"><i /><i /><i /></span>
@@ -276,6 +288,7 @@ export default function App() {
               <div className="input-row">
                 <label className="sr-only" htmlFor="task-prompt">任务内容</label>
                 <textarea id="task-prompt" aria-label="任务内容" value={prompt} onChange={(event) => setPrompt(event.target.value)} onKeyDown={(event) => {
+                  if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
                   if (event.key === "Enter" && !event.shiftKey) {
                     event.preventDefault();
                     void submitTask();

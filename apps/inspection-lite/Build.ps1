@@ -1,4 +1,4 @@
-param([string]$DotnetPath = 'dotnet')
+﻿param([string]$DotnetPath = 'dotnet')
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $previousEncoding = [Console]::OutputEncoding

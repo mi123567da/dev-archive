@@ -24,6 +24,34 @@ def printt(strr, *args):
         print(strr % args)
 
 
+def _load_checkpoint(pth_path):
+    if os.name == "nt" and not os.fspath(pth_path).isascii():
+        with open(pth_path, "rb") as source:
+            return torch.load(source, map_location=torch.device("cpu"))
+    return torch.load(pth_path, map_location=torch.device("cpu"))
+
+
+def _load_index(index_path):
+    if not index_path or not os.path.isfile(index_path):
+        raise ValueError("请先选择有效的 .index 文件，或将索引比例设为 0。")
+    use_stream = os.name == "nt" and not os.fspath(index_path).isascii()
+    if use_stream and not hasattr(faiss, "PyCallbackIOReader"):
+        raise RuntimeError(
+            r"当前 FAISS 不支持通过文件流读取索引。请复制到纯英文路径"
+            r"（如 D:\RVC\added_demo.index），再选择该文件。"
+        )
+    try:
+        if use_stream:
+            # Let Python open the Unicode path instead of FAISS's narrow Windows API.
+            with open(index_path, "rb") as source:
+                index = faiss.read_index(faiss.PyCallbackIOReader(source.read))
+        else:
+            index = faiss.read_index(index_path)
+        return index, index.reconstruct_n(0, index.ntotal)
+    except (OSError, RuntimeError, ValueError, TypeError) as exc:
+        raise RuntimeError("索引读取失败，请检查文件权限并选择与模型配套的 added_*.index。") from exc
+
+
 def get_synthesizer(pth_path, device=torch.device("cpu")):
     from infer.module.models import (
         SynthesizerTrnMs256NSFsid,
@@ -32,7 +60,7 @@ def get_synthesizer(pth_path, device=torch.device("cpu")):
         SynthesizerTrnMs768NSFsid_nono,
     )
 
-    cpt = torch.load(pth_path, map_location=torch.device("cpu"))
+    cpt = _load_checkpoint(pth_path)
     cpt["config"][-3] = cpt["weight"]["emb_g.weight"].shape[0]
     if_f0 = cpt.get("f0", 1)
     version = cpt.get("version", "v1")
@@ -104,8 +132,7 @@ class RVC:
             self.f0_mel_max = 1127 * np.log(1 + self.f0_max / 700)
             self.is_half = config.is_half
             if index_rate != 0:
-                self.index = faiss.read_index(index_path)
-                self.big_npy = self.index.reconstruct_n(0, self.index.ntotal)
+                self.index, self.big_npy = _load_index(index_path)
                 printt(i18n("已启用索引检索"))
             self.pth_path = pth_path
             self.index_path = index_path
@@ -151,8 +178,9 @@ class RVC:
                 self.model_rmvpe = last_rvc.model_rmvpe
             if last_rvc is not None and hasattr(last_rvc, "model_fcpe"):
                 self.model_fcpe = last_rvc.model_fcpe
-        except:
+        except Exception:
             printt(traceback.format_exc())
+            raise
 
     def change_key(self, new_key):
         self.f0_up_key = new_key
@@ -164,14 +192,8 @@ class RVC:
         if new_index_rate != 0 and (
             not hasattr(self, "index") or self.index_rate == 0
         ):
-            if self.index_path and os.path.exists(self.index_path):
-                self.index = faiss.read_index(self.index_path)
-                self.big_npy = self.index.reconstruct_n(0, self.index.ntotal)
-                printt(i18n("已启用索引检索"))
-            else:
-                printt("索引文件不存在或未配置，保持 index_rate=0")
-                self.index_rate = 0
-                return
+            self.index, self.big_npy = _load_index(self.index_path)
+            printt(i18n("已启用索引检索"))
         self.index_rate = new_index_rate
 
     def get_f0_post(self, f0):

@@ -1,18 +1,71 @@
 # 开发项目归档
 
-共收录 69 个项目目录、9,889 个文件，包含当前版本、历史快照及基于上游项目的改动。文件数不含本索引。同一个作品可能在多个目录中出现。
+这里收录了 **69 个项目目录**，共 **9,889 个文件**。文件数只统计下表列出的项目，不含首页和 `docs/` 下的使用说明与辅助工具。同一作品可能有多个版本。
 
-先从分类表进入对应目录。查找早期版本时，请查看 history 下的各个子目录。本仓库的提交只记录分批归档的顺序，原始提交历史没有迁入。
+[先试一个网页](#先试一个网页) · [中文路径与编码](#中文路径与编码) · [运行前的检查](#运行前的检查) · [恢复上游基线](#恢复上游基线) · [许可与署名](#许可与署名)
 
-历史补丁和快照供备查。配套素材和精确上下文可能不全，部分补丁依赖原有的行尾格式和目录层级。各目录可能缺少配置、依赖、模型或构建产物，无法保证独立编译或运行。
+## 分类导航
 
-劈山的 8 张 Mossy Cavern 直接裁切图未随库提供。请从本机保留的原项目中按素材清单补齐资源并重新导入。历史游戏版本主要保存源码快照，缺失的素材需从对应原工程补配。
+按用途打开中文指南，查看每个项目的入口和所需环境。想直接找源码，点最右侧的目录数跳到本页项目表。也可以按 `Ctrl+F` 搜索中文名或目录名。
+
+| 要做什么 | 中文指南 | 本页项目表 |
+| --- | --- | ---: |
+| 试玩网页、查看 Godot 工程或联机源码 | [游戏与互动作品](./docs/games.md) | [11 个目录](#游戏与互动作品) |
+| 找桌面端、网页端、移动端或服务端 | [应用](./docs/apps.md) | [14 个目录](#应用) |
+| 确认插件对应的软件和安装条件 | [插件与扩展](./docs/extensions.md) | [7 个目录](#插件与扩展) |
+| 查找脚本、输入文件和运行条件 | [实用工具](./docs/tools.md) | [10 个目录](#实用工具) |
+| 阅读课程源码、打开练习工程 | [实验与练习](./docs/labs.md) | [9 个目录](#实验与练习) |
+| 把改动还原到指定的上游版本 | [上游项目改动](./docs/changes.md) | [7 个目录](#上游项目改动) |
+| 查找旧版、对照快照或阅读补丁 | [历史版本与阶段快照](./docs/history.md) | [11 个目录](#历史版本与阶段快照) |
+
+## 先试一个网页
+
+1. 在 GitHub 仓库首页选择 **Code → Download ZIP**，解压后打开同时含有 `README.md`、`games` 和 `labs` 的目录。下文称它为归档根目录。
+2. 用浏览器打开本地的 [`labs/web/index.html`](./labs/web/index.html)。点一次「加 1」，数字会从 0 变成 1。
+3. 想试小游戏，可以打开 [`games/pixel-algorithms/像素算法小游戏.html`](./games/pixel-algorithms/%E5%83%8F%E7%B4%A0%E7%AE%97%E6%B3%95%E5%B0%8F%E6%B8%B8%E6%88%8F.html)。用方向键或 WASD 让绿色方块碰到蓝色方块，按 E 选择算法。
+
+这两个网页都可以直接在本地打开，无需安装依赖。GitHub 上的文件链接用于查看源码。其他项目请按分类指南准备环境。
+
+## 中文路径与编码
+
+在归档根目录打开 PowerShell。以 [`labs/csharp/C sharp/作业/Program.cs`](./labs/csharp/C%20sharp/%E4%BD%9C%E4%B8%9A/Program.cs) 为例，用引号包住含空格的完整路径。`-LiteralPath` 会把路径中的方括号等字符按原样处理。
+
+~~~powershell
+$file = '.\labs\csharp\C sharp\作业\Program.cs'
+Test-Path -LiteralPath $file -PathType Leaf
+Get-Content -LiteralPath $file -Encoding UTF8 -TotalCount 12
+~~~
+
+第一条检查应返回 `True`，接着能看到 `namespace Experiment5` 和中文注释。若返回 `False`，先确认当前目录和文件名。网页链接里的 `%20` 表示空格，命令行里请直接写空格和中文原名。
+
+本页和分类指南使用 UTF-8。遇到乱码时，先别保存。用编辑器的「通过编码重新打开」依次试 UTF-8 和 GBK，确认中文显示正确后再另存副本。运行历史版的 UTF-8 脚本时，建议使用 PowerShell 7（`pwsh`），避免 Windows PowerShell 5.1 按本机默认编码读取无 BOM 的文件。
+
+[`labs/c-and-cpp/`](./labs/c-and-cpp/) 中有 26 份 GBK 源码。用 Python 运行[转换工具](./docs/prepare_labs.py)，先预览列表。需要 UTF-8 副本时再执行第二条命令，输出目录必须尚不存在。
+
+~~~powershell
+python -X utf8 docs/prepare_labs.py
+python -X utf8 docs/prepare_labs.py --output '..\实验源码 UTF-8'
+~~~
+
+转换工具只把这 26 份源码按原层级写入新目录下的 `c-and-cpp/`，保留原文件。其他工程文件仍在归档里。单独使用 `-X utf8` 只会启用 Python 的 UTF-8 模式。编译前请查看[实验与练习指南](./docs/labs.md#路径与中文显示)。
+
+## 运行前的检查
+
+- **先留一份原件。** 在工作副本里补配置、装依赖或编译。归档可能缺少模型、素材和构建产物，部分目录只保存了改动。运行会修改系统设置的脚本前，先看对应指南和恢复步骤。
+- **《劈山》缺 8 张 Mossy Cavern 直接裁切图。** 对照[素材清单](./games/pishan/assets/map/mossy-cavern/art-manifest.json)中的 `runtime_assets` 和[素材使用说明](./games/pishan/notices/Mossy-Cavern.txt)，从有权使用的原工程补齐原路径下的 PNG，再让 Godot 重新导入。`.import` 文件只保存导入信息。
+- **《四季同行》需要另装依赖。** 旧说明提到已包含 `ws`，本归档没有附带该模块。请在副本里按[依赖清单](./games/seasons-together/source/app/package.json)安装，再按[《四季同行》启动步骤](./docs/games.md#四季同行)检查演示入口。
+- **查看首版归档。** `068bbb6` 是分 7 批归档后的首个完整快照。后续提交增加了中文使用指南和兼容性修复。要看首版，在 GitHub 的提交列表中打开 `068bbb6`，选择 **Browse files**。本地克隆若含该提交，也可以用 `git show 068bbb6:README.md` 查看首版索引。
+- **查找作品的早期版本。** 原项目的提交历史没有迁入，请查看[历史快照](./docs/history.md)。历史游戏快照以源码为主，缺失的素材需从对应原工程补配。补丁可能缺少上下文，应用前先核对基线、目录层级和行尾格式。
 
 ## 许可与署名
 
 本归档没有统一的再许可条款。源码、第三方组件、音乐、图像及字体等分别受其原许可约束。请保留目录中的许可、署名和第三方声明。许可不明的内容在分享或再利用前须另行确认授权。
 
+例如，《劈山》的[代码许可](./games/pishan/LICENSE.txt)与[第三方素材声明](./games/pishan/notices/)分开存放。查看 AutoCut Pro 的旧版时，也请一并阅读[许可](./history/autocut-pro/LICENSE)和[来源说明](./history/autocut-pro/NOTICE)。
+
 ## 游戏与互动作品
+
+[查看中文指南](./docs/games.md) · [返回分类导航](#分类导航)
 
 | 项目 | 目录 | 文件数 |
 | --- | --- | ---: |
@@ -29,6 +82,8 @@
 | 云钟山境 · 轻行版、建模与行走优化 | [games/yunzhong](./games/yunzhong/) | 93 |
 
 ## 应用
+
+[查看中文指南](./docs/apps.md) · [返回分类导航](#分类导航)
 
 | 项目 | 目录 | 文件数 |
 | --- | --- | ---: |
@@ -49,6 +104,8 @@
 
 ## 插件与扩展
 
+[查看中文指南](./docs/extensions.md) · [返回分类导航](#分类导航)
+
 | 项目 | 目录 | 文件数 |
 | --- | --- | ---: |
 | Alma · 额度侧栏、模型标记、路由与任务处理 | [extensions/alma](./extensions/alma/) | 12 |
@@ -60,6 +117,8 @@
 | Antigravity · 界面汉化工具 | [extensions/ui-localization](./extensions/ui-localization/) | 7 |
 
 ## 实用工具
+
+[查看中文指南](./docs/tools.md) · [返回分类导航](#分类导航)
 
 | 项目 | 目录 | 文件数 |
 | --- | --- | ---: |
@@ -76,6 +135,8 @@
 
 ## 实验与练习
 
+[查看中文指南](./docs/labs.md) · [返回分类导航](#分类导航)
+
 | 项目 | 目录 | 文件数 |
 | --- | --- | ---: |
 | MATLAB · 声音合成与信号处理实验 | [labs/audio](./labs/audio/) | 8 |
@@ -90,6 +151,8 @@
 
 ## 上游项目改动
 
+[查看中文指南](./docs/changes.md) · [返回分类导航](#分类导航)
+
 | 项目 | 目录 | 文件数 |
 | --- | --- | ---: |
 | Hermes · 消息处理与后台任务改动 | [changes/hermes](./changes/hermes/) | 4 |
@@ -101,6 +164,8 @@
 | 图吧 · 检测、对比与报告导出改动 | [changes/tubatools](./changes/tubatools/) | 36 |
 
 ## 历史版本与阶段快照
+
+[查看中文指南](./docs/history.md) · [返回分类导航](#分类导航)
 
 | 项目 | 目录 | 文件数 |
 | --- | --- | ---: |
@@ -118,7 +183,7 @@
 
 ## 恢复上游基线
 
-各目录只保存选定的现有文件。先在新副本中检出对应的公开上游提交，再将覆盖目录内的文件按相对路径复制到上游仓库根目录。删除、改名和文件模式变更可能没有记录，覆盖后请检查差异。
+`changes/` 下的 7 个目录只保存选定的文件。先在新副本中切换到表中的基线提交，再把对应目录里的文件按相对路径复制到上游仓库根目录。归档可能没有记录删除、改名和文件模式的变化。各项目的补充说明见[上游项目改动指南](./docs/changes.md)。
 
 | 覆盖目录 | 公开上游 | 基线提交 | 许可 |
 | --- | --- | --- | --- |
@@ -130,14 +195,37 @@
 | [changes/tradingagents](./changes/tradingagents/) | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | [04f434e86db88e7707bf16db8ed7183f9764fe26](https://github.com/TauricResearch/TradingAgents/commit/04f434e86db88e7707bf16db8ed7183f9764fe26) | [许可文件](./changes/tradingagents/LICENSE) |
 | [changes/tubatools](./changes/tubatools/) | [luolangaga/tubatools](https://github.com/luolangaga/tubatools) | [7e49da79af28b37fcd8cbe31139e8e84b3078ae6](https://github.com/luolangaga/tubatools/commit/7e49da79af28b37fcd8cbe31139e8e84b3078ae6) | [许可文件](./changes/tubatools/LICENSE) |
 
-以 changes/hermes 为例，在归档根目录运行以下 PowerShell 命令。先确认目标目录 ../restore-hermes 尚不存在。每步成功后再进行下一步。
+### 在新目录中恢复 Hermes
+
+准备好支持 `git switch` 的 Git 和 Windows 自带的 `robocopy`。在归档根目录打开 PowerShell，确认上一级目录可写且没有 `restore-hermes`。复制整个代码块运行。命令会联网克隆公开上游，只在新副本里覆盖文件。
 
 ~~~powershell
-git clone --no-checkout https://github.com/NousResearch/hermes-agent.git ../restore-hermes
-git -C ../restore-hermes checkout --detach 942adf617910f50a39f41bd200d8083bf4cb2bed
-robocopy changes/hermes ../restore-hermes /E /R:1 /W:1
-git -C ../restore-hermes status --short
-git -C ../restore-hermes diff --stat
+& {
+    $ErrorActionPreference = 'Stop'
+    $PSNativeCommandUseErrorActionPreference = $false
+    if (-not (Test-Path -LiteralPath './changes/hermes/run_agent.py' -PathType Leaf)) {
+        throw '请先进入归档根目录并确认 Hermes 文件齐全。'
+    }
+    if (Test-Path -LiteralPath '../restore-hermes') {
+        throw '目标目录已存在，请先保留原目录并另选新位置。'
+    }
+
+    git clone -n https://github.com/NousResearch/hermes-agent.git ../restore-hermes
+    if ($LASTEXITCODE -ne 0) { throw '克隆失败，已停止。' }
+    git -C ../restore-hermes switch --detach 942adf617910f50a39f41bd200d8083bf4cb2bed
+    if ($LASTEXITCODE -ne 0) { throw '无法切换到指定提交，未复制文件。' }
+
+    robocopy .\changes\hermes ..\restore-hermes /E /IS /IT /R:1 /W:1
+    if ($LASTEXITCODE -ge 8) { throw '复制失败，请检查上方的文件清单。' }
+    git -C ../restore-hermes -c core.quotepath=false status --short --untracked-files=all
+    if ($LASTEXITCODE -ne 0) { throw '无法查看工作区状态。' }
+    git -C ../restore-hermes -c core.quotepath=false diff --stat
+    if ($LASTEXITCODE -ne 0) { throw '无法查看差异统计。' }
+}
 ~~~
 
-核对新增和修改的文件后再构建。其他项目请替换上游地址、提交号、覆盖目录和目标目录。
+`robocopy` 返回 1 表示已复制文件，返回 8 或更高表示有复制失败。请核对复制报告和 `git status` 中的新增、修改项。`git diff --stat` 不含未跟踪的新文件。`-c core.quotepath=false` 让这两条命令直接显示中文路径，不会修改全局设置。确认差异符合预期后再构建。
+
+恢复其他项目时，按表替换上游地址、提交号和覆盖目录。把示例里所有 `../restore-hermes` 与 `..\restore-hermes` 换成同一个新目录，并把开头的 `run_agent.py` 检查改为目标项目中实际存在的文件。
+
+[返回分类导航](#分类导航)

@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 Set-Location $PSScriptRoot
 $A=if($env:DUEL_PROJECT){$env:DUEL_PROJECT}else{$PSScriptRoot}

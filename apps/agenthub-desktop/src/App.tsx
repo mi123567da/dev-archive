@@ -6,6 +6,20 @@ import type { Agent, AgentRun, Message } from './types'
 
 const EMPTY_MESSAGES: Message[] = []
 
+const runStatusLabels: Record<AgentRun['status'], string> = {
+  queued: '排队中',
+  running: '运行中',
+  waiting_approval: '等待批准',
+  stopping: '正在停止',
+  completed: '已完成',
+  failed: '执行失败',
+  cancelled: '已取消',
+}
+
+function runStatusLabel(status: AgentRun['status']) {
+  return Object.hasOwn(runStatusLabels, status) ? runStatusLabels[status] : status
+}
+
 function WindowActions() {
   const control = (action: 'minimize' | 'maximize' | 'close') => { void window.agentHub?.windowControls[action]() }
   return <div className="classic-window-actions"><button aria-label="最小化" onClick={() => control('minimize')}><Minus size={13} /></button><button aria-label="最大化或还原" onClick={() => control('maximize')}><Square size={10} /></button><button aria-label="关闭" onClick={() => control('close')}><XCircle size={13} /></button></div>
@@ -60,14 +74,14 @@ function ChatView() {
     <div className="retro-notice"><TerminalSquare size={15} />{supported ? `真实 ${agent.name} 连接 · ${conversation ? conversation.title : '尚未创建对话'}${conversation?.externalId ? ` · ${conversation.externalId.slice(0, 10)}…` : ''}` : '尚未接入 · 本轮不会生成模拟回复'}</div>
     <div className="messages" ref={scrollRef}>{messages.length ? messages.map((message) => <article key={message.id} className={`message-row ${message.role === 'user' ? 'mine' : ''} ${message.role === 'system' ? 'system' : ''}`}>{message.role !== 'system' ? message.role === 'user' ? <div className="avatar avatar-small user-avatar"><span>ME</span></div> : <Avatar agent={agent} size="small" /> : null}<div className="message-body">{message.role !== 'system' ? <div className="message-meta"><strong>{message.role === 'user' ? '我' : message.role === 'tool' ? '工具' : agent.name}</strong><time>{new Date(message.createdAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</time></div> : null}<MessageContent message={message} /></div></article>) : <div className="empty-state"><h2>{supported ? '开始真实会话' : `${agent.name} 尚未接入`}</h2><p>{supported ? '消息和运行记录将由 Electron 主进程持久化。' : '该入口仅保留状态，不会生成模拟消息。'}</p>{supported ? <button className="primary-button" onClick={() => void createConversation()}><Plus size={15} />新建对话</button> : null}</div>}</div>
     {error ? <div className="inline-error">{error}</div> : null}
-    <div className="composer"><textarea value={draft} disabled={!supported} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void submit() } }} placeholder={supported ? `发送给 ${agent.name}…` : `${agent.name} 尚未接入`} /><div className="composer-actions"><small>{conversation?.workingDirectory ? `工作目录：${conversation.workingDirectory}` : 'Enter 发送 · Shift+Enter 换行'}</small><button className="secondary-button" disabled={!isRunning} onClick={() => void stopReply()}><CircleStop size={15} />停止</button><button className="primary-button" disabled={!supported || !draft.trim()} onClick={() => void submit()}><Send size={15} />发送</button></div></div>
+    <div className="composer"><textarea aria-label="消息内容" value={draft} disabled={!supported} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return; if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void submit() } }} placeholder={supported ? `发送给 ${agent.name}…` : `${agent.name} 尚未接入`} /><div className="composer-actions"><small>{conversation?.workingDirectory ? `工作目录：${conversation.workingDirectory}` : 'Enter 发送 · Shift+Enter 换行'}</small><button className="secondary-button" disabled={!isRunning} onClick={() => void stopReply()}><CircleStop size={15} />停止</button><button className="primary-button" disabled={!supported || !draft.trim()} onClick={() => void submit()}><Send size={15} />发送</button></div></div>
   </section>
 }
 
 function TasksView() {
   const runs = useAppStore((state) => state.runs)
   const stop = useAppStore((state) => state.stopReply)
-  return <section className="content-page"><div className="page-title"><small>REAL RUNS</small><h1>任务记录</h1><p>真实 Hermes 与 Codex 运行状态。</p></div><div className="task-table">{runs.length ? runs.map((run: AgentRun) => <article key={run.id}><div className="task-table-top"><span className={`task-status task-${run.status === 'completed' ? 'success' : run.status === 'failed' ? 'failed' : 'running'}`}>{run.status === 'completed' ? <CheckCircle2 size={13} /> : run.status === 'failed' ? <XCircle size={13} /> : <CircleStop size={13} />}{run.status}</span><time>{new Date(run.startedAt).toLocaleString('zh-CN')}</time></div><h3>{run.agentId} · {run.id.slice(0, 8)}</h3>{run.error ? <p>{run.error}</p> : null}{['running', 'waiting_approval'].includes(run.status) ? <button className="secondary-button" onClick={() => void stop()}><Square size={13} />停止任务</button> : null}</article>) : <div className="empty-state"><p>暂无运行记录</p></div>}</div></section>
+  return <section className="content-page"><div className="page-title"><small>REAL RUNS</small><h1>任务记录</h1><p>真实 Hermes 与 Codex 运行状态。</p></div><div className="task-table">{runs.length ? runs.map((run: AgentRun) => <article key={run.id}><div className="task-table-top"><span className={`task-status task-${run.status === 'completed' ? 'success' : run.status === 'failed' ? 'failed' : 'running'}`}>{run.status === 'completed' ? <CheckCircle2 size={13} /> : run.status === 'failed' ? <XCircle size={13} /> : <CircleStop size={13} />}{runStatusLabel(run.status)}</span><time>{new Date(run.startedAt).toLocaleString('zh-CN')}</time></div><h3>{run.agentId} · {run.id.slice(0, 8)}</h3>{run.error ? <p>{run.error}</p> : null}{['running', 'waiting_approval'].includes(run.status) ? <button className="secondary-button" onClick={() => void stop()}><Square size={13} />停止任务</button> : null}</article>) : <div className="empty-state"><p>暂无运行记录</p></div>}</div></section>
 }
 
 function SettingsView() {

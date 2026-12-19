@@ -1,4 +1,4 @@
-$file=Join-Path ([Environment]::GetFolderPath('Desktop')) '电量功耗.csv'
+﻿$file=Join-Path ([Environment]::GetFolderPath('Desktop')) '电量功耗.csv'
 Add-Type -AssemblyName System.Windows.Forms
 while ($true) {
     try {

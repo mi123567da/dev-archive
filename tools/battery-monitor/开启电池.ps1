@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $path = './bin/aida64.ini'
 $source = Join-Path $PSScriptRoot '备份-修改前\aida64.ini'
 if ((Get-FileHash -LiteralPath $path).Hash -ne (Get-FileHash -LiteralPath $source).Hash) { throw '配置已变化，请复核。' }

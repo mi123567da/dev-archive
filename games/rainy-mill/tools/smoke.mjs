@@ -1,8 +1,9 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const BASE = 'http://127.0.0.1:8137/';
-const SHOTS = new URL('./shots/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const SHOTS = fileURLToPath(new URL('./shots/', import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const browser = await chromium.launch();

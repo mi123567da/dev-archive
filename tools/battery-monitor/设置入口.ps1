@@ -1,4 +1,4 @@
-param([switch]$Withdraw)
+﻿param([switch]$Withdraw)
 $ErrorActionPreference = 'Stop'
 $desktop = [Environment]::GetFolderPath('Desktop')
 $python = Join-Path $env:ProgramFiles 'Python312\pythonw.exe'

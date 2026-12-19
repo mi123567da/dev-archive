@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+﻿#Requires -Version 7.0
 param([switch]$仅核验)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot

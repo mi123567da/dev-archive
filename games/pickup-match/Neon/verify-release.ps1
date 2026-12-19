@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $env:PYTHONIOENCODING='utf-8'
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {

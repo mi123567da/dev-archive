@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Continue'
+﻿$ErrorActionPreference = 'Continue'
 Set-Location -LiteralPath $PSScriptRoot
 foreach ($name in @('node','npm','npx','hermes','codex')) {
   $found = Get-Command $name -ErrorAction SilentlyContinue

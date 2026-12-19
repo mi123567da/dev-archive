@@ -109,7 +109,7 @@ function Get-NextStart11Slot {
     $occupied = @{}
     $maximumOrder = 0
     foreach ($value in $Values) {
-        $parts = $value -split '\|', -1
+        $parts = $value -split '\|'
         if ($parts.Count -lt 8) { continue }
 
         $column = 0
@@ -144,7 +144,7 @@ function Find-Start11GroupId {
     )
 
     foreach ($value in $GroupValues) {
-        $parts = $value -split '\|', -1
+        $parts = $value -split '\|'
         if ($parts.Count -ge 2 -and $parts[1].Trim().Equals($GroupName, [StringComparison]::OrdinalIgnoreCase)) {
             return $parts[0].Trim()
         }

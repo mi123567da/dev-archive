@@ -24,7 +24,6 @@ def printt(strr, *args):
 
 if __name__ == "__main__":
     import json
-    import re
     import threading
     import time
     import traceback
@@ -52,6 +51,25 @@ if __name__ == "__main__":
     from pedalboard import Pedalboard, HighpassFilter, PeakFilter, Compressor, Gain
 
     i18n = I18nAuto()
+
+    def _read_model_config(path):
+        # UTF-8 Chinese paths can also decode as GBK without raising an error.
+        try:
+            with open(path, encoding="utf-8-sig") as source:
+                return json.load(source)
+        except UnicodeDecodeError:
+            return json.loads(read_text(path))
+
+    def _check_model_paths(pth_path, index_path, index_rate):
+        if not pth_path.strip():
+            raise ValueError(i18n("请选择pth文件"))
+        if not os.path.isfile(pth_path):
+            raise ValueError("找不到 .pth 模型文件，请检查路径后重新选择。")
+        if index_rate != 0:
+            if not index_path.strip():
+                raise ValueError(i18n("请选择index文件"))
+            if not os.path.isfile(index_path):
+                raise ValueError("找不到 .index 索引文件，请重新选择或将索引比例设为 0。")
 
     class GUIConfig:
         def __init__(self) :
@@ -124,7 +142,7 @@ if __name__ == "__main__":
             if not os.path.exists(path):
                 return {"default_preset": "", "presets": {}}
             try:
-                return json.loads(read_text(path))
+                return _read_model_config(path)
             except Exception:
                 return {"default_preset": "", "presets": {}}
 
@@ -220,7 +238,7 @@ if __name__ == "__main__":
 
         def load(self):
             try:
-                data = json.loads(read_text(realtime_config_path))
+                data = _read_model_config(realtime_config_path)
                 data.setdefault("formant", 0.0)
                 data.setdefault("I_noise_reduce", False)
                 data.setdefault("O_noise_reduce", False)
@@ -797,7 +815,7 @@ if __name__ == "__main__":
             for field, value in pair.items():
                 self.window[field].update(value)
             values.update(pair)
-            settings = json.loads(read_text(realtime_config_path))
+            settings = _read_model_config(realtime_config_path)
             settings.update(pair)
             with open(realtime_config_path, "w", encoding="utf8") as output:
                 json.dump(settings, output, ensure_ascii=False, indent=2)
@@ -835,7 +853,7 @@ if __name__ == "__main__":
             self.window["quick_pitch"].update(params["pitch"])
 
         def save_preferences(self):
-            settings = json.loads(read_text(realtime_config_path))
+            settings = _read_model_config(realtime_config_path)
             settings.update(record_dir=self.record_dir, monitor=self.window["monitor"].get())
             settings["voice_pitches"] = self.voice_pitches
             settings["voice_only"] = self.voice_only
@@ -979,11 +997,10 @@ if __name__ == "__main__":
                 return
             pth_path = values["pth_path"].strip()
             index_path = values["index_path"].strip()
-            if not pth_path or not os.path.isfile(pth_path):
-                sg.popup("当前音色模型文件无效，请检查模型设置。")
-                return
-            if values["index_rate"] > 0 and (not index_path or not os.path.isfile(index_path)):
-                sg.popup("当前模型缺少有效 .index 文件，请检查模型设置。")
+            try:
+                _check_model_paths(pth_path, index_path, values["index_rate"])
+            except ValueError as exc:
+                sg.popup(str(exc))
                 return
 
             resume_vc = self.stream is not None
@@ -1383,9 +1400,14 @@ if __name__ == "__main__":
                     if hasattr(self, "rvc"):
                         self.rvc.change_formant(values["formant"])
                 elif event == "index_rate":
+                    if self.stream is not None and hasattr(self, "rvc"):
+                        try:
+                            self.rvc.change_index_rate(values["index_rate"])
+                        except (OSError, RuntimeError, ValueError) as exc:
+                            self.window["index_rate"].update(self.rvc.index_rate)
+                            sg.popup_error(f"无法启用索引，已保留原比例。{exc}")
+                            continue
                     self.gui_config.index_rate = values["index_rate"]
-                    if hasattr(self, "rvc"):
-                        self.rvc.change_index_rate(values["index_rate"])
                 elif event == "rms_mix_rate":
                     self.gui_config.rms_mix_rate = values["rms_mix_rate"]
                 elif event in ["pm", "rmvpe", "fcpe"]:
@@ -1453,20 +1475,10 @@ if __name__ == "__main__":
                     self.stop_stream()
 
         def set_values(self, values):
-            if len(values["pth_path"].strip()) == 0:
-                sg.popup(i18n("请选择pth文件"))
-                return False
-            if values["index_rate"] > 0 and len(values["index_path"].strip()) == 0:
-                sg.popup(i18n("请选择index文件"))
-                return False
-            pattern = re.compile("[^\x00-\x7F]+")
-            if pattern.findall(values["pth_path"]):
-                sg.popup(i18n("pth文件路径不可包含中文"))
-                return False
-            if len(values["index_path"].strip()) > 0 and pattern.findall(
-                values["index_path"]
-            ):
-                sg.popup(i18n("index文件路径不可包含中文"))
+            try:
+                _check_model_paths(values["pth_path"], values["index_path"], values["index_rate"])
+            except ValueError as exc:
+                sg.popup(str(exc))
                 return False
             self.set_devices(values["sg_input_device"], values["sg_output_device"])
             # self.device_latency = values["device_latency"]

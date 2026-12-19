@@ -68,9 +68,9 @@ try {
     }
 
     Test-Case 'pin path replacement preserves layout metadata' {
-        $value = './local/example'
-        $actual = Update-Start11PinPath -Value $value -OldRoot './local/example' -NewRoot './local/example'
-        Assert-Equal './local/example' $actual 'Nested pin path was not rewritten.'
+        $value = '源目录\旧 分组\设计稿\中文 示例.lnk|-1|0|2|4|-1||9|0|0|-1'
+        $actual = Update-Start11PinPath -Value $value -OldRoot '源目录\旧 分组' -NewRoot '目标目录\新 分组'
+        Assert-Equal '目标目录\新 分组\设计稿\中文 示例.lnk|-1|0|2|4|-1||9|0|0|-1' $actual 'Nested pin path was not rewritten.'
     }
 
     Test-Case 'path comparison expands environment variables and ignores case' {

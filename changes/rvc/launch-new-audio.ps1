@@ -1,4 +1,4 @@
-# 新版 RVC 一键启动（直连系统默认麦克风方案，无需 Voicemeeter）
+﻿# 新版 RVC 一键启动（直连系统默认麦克风方案，无需 Voicemeeter）
 $ErrorActionPreference = "SilentlyContinue"
 $mutex = New-Object System.Threading.Mutex($false, "Local\RVC-New-Voicemeeter-Launcher")
 if (-not $mutex.WaitOne(0)) { exit }

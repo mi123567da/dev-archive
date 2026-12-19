@@ -8,7 +8,17 @@ $OUT="$PSScriptRoot/DigitDuel-2.1.apk"
 node pack.cjs
 python icon.py
 & "$BT/aapt2.exe" compile --dir res -o icons.zip
-(Get-Content "$A/AndroidManifest.xml" -Raw).Replace('versionCode="1"','versionCode="3"').Replace('versionName="1.0"','versionName="2.1"').Replace('<application ','<application android:icon="@mipmap/duel" android:roundIcon="@mipmap/duel" ') | Set-Content AndroidManifest.xml -Encoding utf8
+$manifest = [xml]::new()
+$manifest.PreserveWhitespace = $true
+$manifest.LoadXml((Get-Content -LiteralPath "$A/AndroidManifest.xml" -Raw -Encoding UTF8))
+$androidNs = 'http://schemas.android.com/apk/res/android'
+$root = $manifest.DocumentElement
+if ($root.GetAttribute('versionCode', $androidNs) -eq '1') { [void]$root.SetAttribute('versionCode', $androidNs, '3') }
+if ($root.GetAttribute('versionName', $androidNs) -eq '1.0') { [void]$root.SetAttribute('versionName', $androidNs, '2.1') }
+$app = $root.SelectSingleNode('application')
+[void]$app.SetAttribute('icon', $androidNs, '@mipmap/duel')
+[void]$app.SetAttribute('roundIcon', $androidNs, '@mipmap/duel')
+$manifest.OuterXml | Set-Content -LiteralPath AndroidManifest.xml -Encoding UTF8 -NoNewline
 & "$BT/aapt2.exe" link -o unsigned.apk --manifest AndroidManifest.xml -I "$env:ANDROID_HOME/platforms/android-36/android.jar" "$B/resources.zip" icons.zip -A assets
 jar uf unsigned.apk -C "$B/dex" classes.dex
 & "$BT/zipalign.exe" -f -p 4 unsigned.apk aligned.apk
