@@ -1,0 +1,10 @@
+retry:
+  enabled: false
+  maxRetries: 0
+  modelFallback: false
+  waitForUsageReset: false
+  rateLimitWalksChain: false
+  usageAwareFallback: false
+  fallbackChains: {}
+tools:
+  approvalMode: always-ask
