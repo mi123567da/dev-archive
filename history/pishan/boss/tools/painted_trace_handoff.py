@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path(r'tools/painted_trace_build.py');s=p.read_text(encoding='utf-8');start=s.index('def route(id,region,rows):');end=s.index('im=Image.open(IMAGE)',start);s=s[:start]+'from painted_route_plan import build_routes\nmain,branches=build_routes(solids,landmarks)\n'+s[end:];p.write_text(s,encoding='utf-8');print('Route ownership separated; build now imports painted_route_plan. JSON unchanged.')

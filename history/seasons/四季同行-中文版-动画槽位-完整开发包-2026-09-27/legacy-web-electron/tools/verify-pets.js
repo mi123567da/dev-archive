@@ -1,0 +1,20 @@
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {createService} from '../server.js';import {syncPets,hurtPet} from '../pets.js';
+const require=createRequire(import.meta.url),{chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'seasons-pets-')),service=createService({dataFile:path.join(tmp,'profiles.json')});let browser;const errors=[];
+try{
+ const address=await service.listen(0);browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(`http://127.0.0.1:${address.port}`);await page.waitForFunction(()=>!document.querySelector('#practice-btn').disabled);
+ await page.locator('[data-character=gale]').click();await page.locator('[data-difficulty=nightmare]').click();assert.match(await page.locator('#character-detail').innerText(),/唤灵/);
+ await page.screenshot({path:'artifacts/gale-menu.png',fullPage:true});await page.locator('#practice-btn').click();await page.locator('#game-screen').waitFor({state:'visible'});
+ const room=[...service.rooms.values()][0],g=room.game,p=g.players[0];assert.equal(p.character,'gale');assert.equal(g.difficulty,'nightmare');
+ await page.keyboard.press('KeyR');await page.waitForFunction(()=>document.querySelector('#pet-hud').textContent.includes('风灵'));assert.equal(g.pets.length,1);
+ await page.keyboard.press('KeyE');await page.waitForFunction(()=>document.querySelector('#pet-hud').textContent.includes('↑'));assert.ok(p.petBuffUntil>g.elapsed);
+ await page.keyboard.press('KeyQ');await page.waitForTimeout(100);assert.ok(p.abilityCooldowns.primary>0);
+ p.petLevels.dragon=5;p.petLevels.dog=3;p.x=1000;p.y=650;syncPets(g,p);for(const [i,pet] of g.pets.entries()){pet.x=p.x+(i%3-1)*55;pet.y=p.y+Math.floor(i/3)*55;}g.time=725;g.elapsed=725;g.miniSpawned=true;g.finalSpawned=true;g.spawnBudget=-1000;
+ for(const [i,kind] of ['laser','venom'].entries())g.enemies.push({id:'qa'+kind,kind,season:'spring',name:kind,x:p.x+180+i*90,y:p.y-90,hp:9999,maxHp:9999,radius:20,speed:0,damage:5,xp:0,attackCd:0,phase:0,angle:0,frozen:0,slow:0,vulnerable:0,orbitHits:{}});
+ await page.waitForFunction(()=>document.querySelector('#run-clock').textContent.includes('12:0'));await page.waitForTimeout(450);await page.screenshot({path:'artifacts/gale-pets-battle.png'});
+ const dragon=g.pets.find(a=>a.kind==='dragon');hurtPet(g,dragon,99999);await page.waitForFunction(()=>document.querySelector('#pet-hud').textContent.includes('复活'));await page.keyboard.press('Escape');await page.waitForTimeout(180);const remaining=dragon.reviveLeft;await page.waitForTimeout(500);assert.equal(dragon.reviveLeft,remaining);
+ await page.keyboard.press('Escape');p.abilityCooldowns.secondary=0;await page.waitForFunction(()=>!document.querySelector('[data-ability=secondary]').disabled);await page.keyboard.press('KeyE');await page.waitForFunction(()=>!document.querySelector('#pet-hud').textContent.includes('复活'));assert.ok(dragon.hp>0&&dragon.reviveLeft===0);
+ const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await mobile.goto(`http://127.0.0.1:${address.port}`);await mobile.waitForFunction(()=>!document.querySelector('#practice-btn').disabled);assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await mobile.locator('[data-character=gale]').click();await mobile.screenshot({path:'artifacts/gale-mobile.png',fullPage:true});
+ assert.deepEqual(errors,[]);console.log('E resurrection verified. Browser: gale selection, nightmare, R/E/Q, pets, >12min clock, pause/revive and mobile layout verified.');
+}finally{await browser?.close();await service.close();fs.rmSync(tmp,{recursive:true,force:true});}

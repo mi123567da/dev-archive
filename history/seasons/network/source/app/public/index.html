@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#17140f">
+  <meta name="description" content="四季同行，和朋友或 AI 伙伴并肩作战的双人动作肉鸽。穿过春夏秋冬，学技能、选强化、打装备、养角色，迎战四季首领。">
+  <title>四季同行</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+  <main id="menu" class="menu-screen">
+    <header class="site-header">
+      <button id="back-launcher" class="back-button" title="返回出发营地" aria-label="返回上一级">←</button>
+      <div class="brand-large">
+        <div class="brand-title-row">
+          <span class="wordmark-zh">四季同行</span>
+          <span id="build-badge" class="build-badge hidden">开发版</span>
+        </div>
+        <span class="wordmark-sub">春 · 夏 · 秋 · 冬</span>
+      </div>
+      <nav class="header-tools">
+        <span id="connection" class="connection"><i></i>正在连接</span>
+        <button id="sound-btn" class="icon-button" title="切换战斗音效" aria-label="切换战斗音效">♫</button>
+        <button id="settings-btn" class="text-button">玩家档案 <span>↗</span></button>
+      </nav>
+    </header>
+
+    <div class="menu-body">
+      <section class="roster" aria-label="选择角色">
+        <div class="section-title"><h2>选择角色</h2><p>四位旅人甲，各有一条成长路线</p></div>
+        <div class="hero-art" aria-label="四位可选冒险角色">
+          <div class="portrait-wrap portrait-shade" data-character="shade" role="button" tabindex="0" aria-label="影猎" aria-pressed="true"><em class="portrait-badge">已选</em><img src="/assets/hero-shade-painted-v4.png" alt="" id="portrait-shade"><span><strong>影猎</strong><small>远程 · 弓箭</small></span></div>
+          <div class="portrait-wrap portrait-bloom" data-character="bloom" role="button" tabindex="0" aria-label="花医" aria-pressed="false"><em class="portrait-badge">已选</em><img src="/assets/hero-bloom-painted-v3.png" alt="" id="portrait-bloom"><span><strong>花医</strong><small>辅助 · 治疗</small></span></div>
+          <div class="portrait-wrap portrait-gale" data-character="gale" role="button" tabindex="0" aria-label="风伴" aria-pressed="false"><em class="portrait-badge">已选</em><img src="/assets/hero-gale-painted-v2.png" alt="" id="portrait-gale"><span><strong>风伴</strong><small>召唤 · 灵群</small></span></div>
+          <div class="portrait-wrap portrait-blade" data-character="blade" role="button" tabindex="0" aria-label="刀客" aria-pressed="false"><em class="portrait-badge">已选</em><img src="/assets/hero-blade-painted-v3.png" alt="" id="portrait-blade"><span><strong>刀客</strong><small>近战 · 追击</small></span></div>
+        </div>
+        <div class="character-options" hidden>
+          <button data-character="shade" class="character-option active"><span class="character-thumb thumb-shade"></span><span>影猎<small>影猎 · 远程 · 弓箭</small></span><i>✓</i></button>
+          <button data-character="bloom" class="character-option"><span class="character-thumb thumb-bloom"></span><span>花医<small>花医 · 辅助 · 治疗</small></span><i>✓</i></button>
+          <button data-character="gale" class="character-option"><span class="character-thumb thumb-gale"></span><span>风伴<small>风伴 · 召唤</small></span><i>✓</i></button>
+          <button data-character="blade" class="character-option"><span class="character-thumb thumb-blade"></span><span>刀客<small>刀客 · 近战 · 追击</small></span><i>✓</i></button>
+        </div>
+        <div class="roster-info">
+          <div id="character-detail" class="character-detail"></div>
+          <div id="career-progress" class="career-progress"></div>
+        </div>
+      </section>
+
+      <aside class="depart prep-col--dispatch" data-mode="online" aria-label="模式与开始">
+        <div class="section-title"><h2>整装出发</h2><p>自由切换双人联机或单人 AI 协战</p></div>
+        <div class="mode-cards">
+          <button class="mode-card is-active" data-mode="online" type="button"><span class="mode-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="2.5"/><path d="M6 38 C6 30 10 26 16 26 C20 26 23 28 25 31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="33" cy="18" r="5.5" stroke="currentColor" stroke-width="2.5"/><path d="M27 40 C28 33 31 30 36 30 C41 30 44 34 44 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="mode-name">联机双人</span><span class="mode-desc">好友实时同队 · 共享营地</span></button>
+          <button class="mode-card" data-mode="solo" type="button"><span class="mode-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="15" r="7" stroke="currentColor" stroke-width="2.5"/><path d="M11 40 C11 30 16 26 24 26 C32 26 37 30 37 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="mode-name">单人 / 演示</span><span class="mode-desc">支持 AI 伙伴 · 随时开局</span></button>
+        </div>
+
+        <div class="dispatch-block preset-block">
+          <span class="block-label">局内节奏</span>
+          <div id="preset-options" class="segmented">
+            <button type="button" data-preset="standard" class="active">标准征途 <small>12:00 · 8 Boss</small></button>
+            <button type="button" data-preset="stage">舞台演示 <small>3:30 · 4 Boss</small></button>
+          </div>
+        </div>
+
+        <div class="dispatch-block">
+          <span class="block-label">关卡难度</span>
+          <div id="difficulty-options" class="segmented"><button data-difficulty="beginner" class="active">简单</button><button data-difficulty="normal">普通</button><button data-difficulty="hard">困难</button><button data-difficulty="nightmare">绝境</button></div>
+          <span id="difficulty-hint">标准挑战 · 推荐选择</span>
+        </div>
+
+        <div class="dispatch-block solo-only companion-block">
+          <div class="companion-head">
+            <span class="block-label">同行伙伴（AI 协战）</span>
+            <label class="companion-switch" for="companion-toggle">
+              <input id="companion-toggle" type="checkbox" checked>
+              <span>启用 AI 搭档</span>
+            </label>
+          </div>
+          <div id="companion-pills" class="companion-pills">
+            <button type="button" class="companion-pill" data-companion="shade">影猎</button>
+            <button type="button" class="companion-pill is-selected" data-companion="bloom">花医</button>
+            <button type="button" class="companion-pill" data-companion="gale">风伴</button>
+            <button type="button" class="companion-pill" data-companion="blade">刀客</button>
+          </div>
+          <p id="companion-combo-hint" class="companion-combo-hint">✦ 影猎 + 花医：花影共鸣 · 花影回廊</p>
+        </div>
+
+        <div class="dispatch-block online-only room-block">
+          <span class="block-label">好友房间</span>
+          <div class="join-row"><label class="sr-only" for="room-code">好友房间码</label><input id="room-code" maxlength="8" placeholder="输入好友房间码" autocomplete="off" spellcheck="false"><button id="join-btn">加入</button></div>
+          <button id="create-btn" class="primary-button">创建双人房间 <span>↗</span></button>
+        </div>
+
+        <button id="practice-btn" class="practice-button solo-only">立即出发 <span>→</span></button>
+        <p id="pc-menu-hint" class="pc-menu-hint">WASD 移动 · 鼠标瞄准 · Q/E/R 技能 · 空格闪避 · B 商店</p>
+        <p id="gamepad-menu-hint" class="gamepad-menu-hint hidden" aria-live="polite">手柄：上下选角色 · A 选中后再按 A 开始。</p>
+
+        <div class="vault">
+          <div class="meta-row"><div><span class="coin-icon">◈</span><b id="coin-total">0</b><small>存档金币</small></div><span class="permanent-gear-count" id="meta-level">永久装备 0/6</span></div>
+          <button id="upgrade-btn" class="upgrade-button"><span>永久商店 ↗</span><small><b id="permanent-store-count">已解锁装备 0/6</b> · 用存档金币和铭文养成</small></button>
+        </div>
+      </aside>
+    </div>
+
+    <div hidden aria-hidden="true"><span id="progress-label">四季交汇之地</span><div id="season-tabs"></div><span id="season-description"></span><div id="stage-list"></div><div id="stage-brief"></div></div>
+    <footer class="site-footer"><span>Q / E / R 三项角色技能 · 专属成长路线 · 金币购买装备</span><div class="footer-actions"><details id="home-settings-menu" class="home-settings-menu"><summary>设置与指南 <span>↗</span></summary><div class="home-settings-links"><button id="controls-btn" class="text-button">画面、按键与声音 ↗</button><button id="bestiary-btn" class="text-button">怪物图鉴 ↗</button><button id="skill-guide-btn" class="text-button">技能图鉴 ↗</button><button id="help-btn" class="text-button">游戏手册 ↗</button></div></details></div></footer>
+  </main>
+
+  <section id="game-screen" class="game-screen hidden" aria-label="游戏画面">
+    <canvas id="game-canvas"></canvas>
+    <div class="game-vignette"></div>
+    <div class="game-topbar">
+      <div class="hud-left-stack">
+        <div id="player-hud" class="player-hud"></div>
+        <div class="camp-controls">
+          <div id="affinity-hud" class="affinity-panel" data-season="camp">
+            <div class="affinity-top"><strong id="affinity-title"></strong><span id="affinity-mult" class="affinity-mult"></span></div>
+            <div class="affinity-bottom"><div id="affinity-pips" class="affinity-pips" aria-hidden="true"></div><span id="affinity-sub" class="affinity-sub"></span></div>
+            <div id="affinity-tip" role="status" aria-live="polite"></div>
+          </div>
+          <div id="weapon-hud" class="weapon-hud-pill" data-season="none" data-match="none" hidden></div>
+          <div class="camp-subrow">
+            <button id="camp-btn" class="secondary-button camp-btn-compact"><i class="ui-icon ui-camp" aria-hidden="true"></i> 商店 (B)</button>
+            <details><summary>Boss 记录</summary><div id="boss-ledger"></div></details>
+          </div>
+        </div>
+        <div id="team-cue" class="team-cue hidden" aria-live="polite"></div>
+      </div>
+      <div class="hud-center-stack">
+        <div class="clock-hud" data-season="spring">
+          <div id="stage-hud" class="stage-hud"></div>
+          <div id="run-clock"></div>
+          <div class="timeline" id="run-timeline"><i id="timeline-fill"></i></div>
+          <div id="next-boss-label" class="next-boss-label"></div>
+          <div id="run-objective" aria-live="polite"></div>
+        </div>
+        <div id="boss-hud" class="boss-hud hidden"><div id="boss-name">精英首领</div><div class="boss-health"><b id="boss-health-ghost" class="hp-ghost"></b><i id="boss-health-fill"></i></div><small id="boss-health-label"></small></div>
+        <!-- 中央主信息槽：同一时刻只显示一条（首领公告 > 双人协作 > 季节横幅） -->
+        <div id="season-banner" class="season-banner hidden" aria-live="polite"></div>
+        <div id="combo-banner" class="combo-banner hidden" aria-live="polite"></div>
+        <div id="game-notice" class="game-notice"></div>
+      </div>
+      <div class="run-stats"><div><span>击败</span><b id="kill-count">0</b></div><div><span>金币</span><b id="run-coins">0</b></div><button id="signal-btn" class="game-icon-button" aria-label="集合标记" title="发送集合标记"><i class="ui-icon ui-signal" aria-hidden="true"></i></button><button id="game-menu-btn" class="game-icon-button" aria-label="游戏菜单"><i class="ui-icon ui-menu" aria-hidden="true"></i></button></div>
+    </div>
+
+    <div id="pause-banner" class="pause-banner hidden"></div>
+
+    <!-- 舞台导控微条 (F9 折叠/展开 + F1~F7) -->
+    <div id="director-bar" class="director-bar hidden" aria-label="舞台导控">
+      <div class="director-toolbar">
+        <button type="button" id="stage-hold" class="director-pill hidden" aria-pressed="false" title="保留战场画面，暂停演示计时"><span>讲解暂停</span> <kbd>P</kbd></button>
+        <button type="button" id="director-toggle" class="director-pill" title="展开/收起舞台导控 (F9)">导控 <kbd>F9</kbd></button>
+      </div>
+      <div id="director-panel" class="director-panel hidden">
+        <button type="button" data-director="teleportSeason"><kbd>F1</kbd> 四季巡游</button>
+        <button type="button" data-director="grantLevel"><kbd>F2</kbd> 立即升级</button>
+        <button type="button" data-director="equipSeasonSet"><kbd>F3</kbd> 满配克制</button>
+        <button type="button" data-director="summonSeasonBoss"><kbd>F4</kbd> 召当前季Boss</button>
+        <button type="button" data-director="triggerCoopCombo"><kbd>F5</kbd> 协作连招</button>
+        <button type="button" data-director="toggleGod" id="director-god-btn"><kbd>F6</kbd> 无敌护体</button>
+        <button type="button" data-director="showcaseVictory"><kbd>F7</kbd> 结束演示</button>
+      </div>
+    </div>
+
+    <!-- 开发者调试条 (仅开发版 + F8) -->
+    <div id="dev-debug-bar" class="dev-debug-bar hidden" aria-label="开发者调试">
+      <div class="dev-debug-head"><span>开发调试 <kbd>F8</kbd></span><button type="button" id="dev-debug-close" aria-label="关闭调试条">×</button></div>
+      <div class="dev-debug-grid">
+        <button type="button" id="dev-overlay-btn">碰撞与性能叠加</button>
+        <button type="button" data-director="addGold">+500 金币</button>
+        <button type="button" data-director="advanceTime">推进 60s</button>
+        <button type="button" data-director="grantLevel">立即升级</button>
+        <button type="button" data-director="summonSeasonBoss">召唤 Boss</button>
+        <button type="button" data-director="spawnWave">刷怪波次</button>
+        <button type="button" data-director="healFull">满血回复</button>
+        <button type="button" data-director="toggleGod" id="dev-god-btn">无敌开关</button>
+      </div>
+    </div>
+
+    <div class="game-bottom">
+      <div class="controls-hint">WASD 移动 · 鼠标瞄准 · Q/E/R 技能 · Space 闪避 · B 商店</div>
+      <div class="skill-area">
+        <button id="camp-prompt-pill" class="camp-prompt-pill hidden" type="button"><kbd>B</kbd> 打开商店与锻造</button>
+        <button id="path-status" class="path-status">升级选择角色专属方向 ↗</button>
+        <div id="ability-bar" class="ability-bar"></div>
+        <div id="pet-hud" class="pet-hud" aria-live="polite"></div>
+        <div id="skill-bar" class="skill-bar"></div>
+        <div class="xp-row"><div id="xp-label" class="xp-label">等级 1</div><div class="xp-track"><i id="xp-fill"></i></div></div>
+      </div>
+      <div class="minimap-wrap"><canvas id="minimap" width="156" height="104"></canvas><span id="ping-label">联机中</span><span id="fps-label">检测帧率…</span><span id="network-detail"></span></div>
+    </div>
+
+    <div id="touch-controls" class="touch-controls"><div id="joystick" class="joystick"><i id="joystick-thumb"></i></div><div class="touch-actions"><button id="touch-ability">主技能</button><button id="touch-secondary">第二技能</button><button id="touch-utility">辅助技能</button><button id="touch-dash">闪避</button></div></div>
+  </section>
+
+  <div id="lobby-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lobby-title"><div class="modal-card lobby-card"><button class="close-button" id="leave-lobby" aria-label="离开房间">×</button><div class="eyebrow">双人房间</div><h2 id="lobby-title">等一位朋友加入</h2><p id="lobby-stage" class="modal-subtitle"></p><div class="room-code-card"><span>把房间码发给朋友</span><b id="lobby-code">------</b><button id="copy-code" class="text-button">复制房间码 ↗</button><span style="display:inline;margin:0 10px">·</span><button id="copy-invite" class="text-button">复制房间邀请 ↗</button></div><div id="lobby-players" class="lobby-players"></div><p id="lobby-help" class="modal-subtitle"></p><div class="lobby-actions"><button id="ready-btn" class="secondary-button">我准备好了</button><button id="start-btn" class="primary-button">出发 <span>→</span></button></div><p class="fine-print">开局后升级选择会同步暂停；断线后重新打开网址就能回到本局。</p></div></div>
+
+  <div id="choice-modal" class="modal choice-modal hidden" role="dialog" aria-modal="true" aria-labelledby="choice-title"><div class="choice-inner"><div class="eyebrow"><i></i> 升级中 · 游戏暂停 <i></i></div><h2 id="choice-title">升级 · 三选一</h2><p id="choice-subtitle">选一张卡继续</p><div id="choice-cards" class="choice-cards"></div><button id="reroll-choice" class="secondary-button choice-reroll">刷新这组选择 · 25 金币</button><span class="choice-footnote">按 1 / 2 / 3 直接选卡 · 手柄方向键或左摇杆选择，A 确认</span></div></div>
+
+  <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="modal-card result-card"><div id="result-emblem" class="result-emblem">✧</div><div class="eyebrow">本局结算</div><span id="result-sandbox-badge" class="result-sandbox-badge hidden">舞台/调试局 · 不改动正式存档</span><h2 id="result-title">本局结算</h2><p id="result-description" class="modal-subtitle"></p><div class="result-stats"><div><span>本局时间</span><b id="result-time">12:00</b></div><div><span id="result-kills-label">击败敌人</span><b id="result-kills">0</b></div><div><span id="result-progress-label">流程 Boss</span><b id="result-coins">0</b></div></div><p id="result-experience" class="result-unlock"></p><p id="result-unlock" class="result-unlock"></p><div class="result-actions"><button id="result-next" class="primary-button hidden">继续下一关 <span>→</span></button><button id="result-retry" class="secondary-button hidden">再来一局</button><button id="result-back" class="text-button">返回主菜单 →</button></div><p id="result-party-hint" class="fine-print"></p></div></div>
+
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="modal-card settings-card"><button class="close-button" data-close="settings-modal" aria-label="关闭">×</button><div class="eyebrow">玩家档案</div><h2 id="settings-title">玩家档案</h2><label class="field-label" for="player-name">联机时显示的名字</label><div class="join-row"><input id="player-name" maxlength="16" placeholder="输入名字"><button id="save-name">保存</button></div><div class="settings-divider"></div><section id="profile-local"><h3>保存你的进度</h3><p class="modal-subtitle">档案保存在当前游戏服务器。再次连接到同一服务器时，可用恢复口令找回进度。请自行保管口令。</p><button id="export-token" class="secondary-button full-width">复制我的恢复口令</button><details><summary>恢复已有档案</summary><label class="sr-only" for="recovery-token">恢复口令</label><input id="recovery-token" placeholder="粘贴你的恢复口令" autocomplete="off"><button id="import-token" class="secondary-button full-width">使用此口令并重新连接</button><button id="new-profile" class="danger-button full-width">口令失效？创建一份新档案</button><p class="fine-print">创建新档案会切换当前浏览器身份，旧档案仍可凭原口令恢复。</p></details></section><section id="profile-temporary" class="hidden"><h3>演示版 · 临时档案</h3><p class="modal-subtitle">本次试玩不写入正式存档。短暂掉线时，请保留当前窗口等待重连。关闭窗口后再进入将使用新身份。</p></section></div></div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title"><div class="modal-card help-card"><button class="close-button" data-close="help-modal" aria-label="关闭">×</button><div class="eyebrow">新手上手</div><h2 id="help-title">游戏怎么玩</h2><div class="guide-grid"><article><span>01</span><h3>移动，就是战斗</h3><p>默认 WASD 或方向键移动，空格闪避，获得0.8秒无敌；手柄左摇杆移动，RB闪避，A普攻，RT锁定/瞄准。 “按键与声音”中可改键。远程攻击会朝鼠标方向发射，点击敌人可锁定目标持续攻击；没有锁定时也能朝鼠标开火。Q / E / R 释放三项专属技能。手机可使用摇杆和右侧技能键。按 Esc 或右上角菜单可暂停休整。</p></article><article><span>02</span><h3>升级选卡，技能分岔</h3><p>收集经验，升级时从三张卡中选一张；手柄可用方向键或左摇杆移动焦点，A确认。选择角色专属路线，强化攻击、控场或保护队友的能力；自动技能也能学习和升级，达到三级后选择分支。</p></article><article><span>03</span><h3>给队友留条退路</h3><p>两人进入同一服务器，用房间码组队。按 G 发集合信号。队友倒地时，点击锁定队友并持续攻击，救援条满后复活。标准局里，同行的伙伴也会主动赶来救你。</p></article><article><span>04</span><h3>认准主线首领</h3><p>标准局限时 12 分钟，击败 8 位主线首领。舞台局限时 3 分 30 秒，目标为 4 位。顺序都是春、夏、秋、冬。野外首领和古碑守卫能带来额外收益，击败它们不增加主线进度。</p></article><article><span>05</span><h3>从破芽套开始</h3><p>左上春用破芽，右上夏用寒潮，右下秋用燎原，左下冬用暖阳。全员回到中央营地内圈，按 B 补齐装备。首领看自身属性，换区后可在营地重铸，保留强化等级。</p></article><article><span>06</span><h3>把钱花在刀刃上</h3><p>开局 420 金正好买齐六个空位。重铸每件 8 金，全套换季最多 48 金。正式局优先花起始金币，结算时把剩余的战斗收益存入档案，中途退出只存一半。永久商店里用金币买装备，用铭文为角色升星。</p></article><article><span>07</span><h3>看懂敌人的招</h3><p>冲锋怪先亮出直线路线；爆裂怪停下后显示爆炸圈，及时移开或击败它；召唤怪会不断补充随从，优先处理本体。冰冻可以打断冲锋和引爆。Boss新增飞天下砸和全屏扩散波：下砸前离开红圈，波纹经过时闪避。</p></article></div><button class="primary-button" data-close="help-modal">记住了，开打！ <span>→</span></button></div></div>
+
+  <div id="game-menu-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="game-menu-title"><div class="modal-card rest-card"><button class="close-button" data-close="game-menu-modal" aria-label="继续游戏">×</button><div class="eyebrow">暂停休整</div><h2 id="game-menu-title">暂停休整</h2><p id="rest-status" class="rest-status" aria-live="polite">正在与队友同步休整…</p><div id="rest-summary" class="rest-summary"></div><button id="rest-controls-btn" class="text-button">按键与声音设置 ↗</button><div class="loadout-heading"><h3>本局已获得的强化</h3><button id="rest-bestiary-btn" class="text-button">怪物图鉴 ↗</button><button id="rest-guide-btn" class="text-button">查看技能图鉴 ↗</button></div><p id="rest-ability" class="rest-ability"></p><div id="rest-loadout" class="rest-loadout"></div><p class="fine-print rest-hint">休整期间战斗与计时暂停。所有人都点继续后，游戏才会恢复。</p><button id="resume-run" class="primary-button full-width" data-close="game-menu-modal">继续游戏 <span>→</span></button><button id="quit-run" class="danger-button full-width">结束本局并结算</button></div></div>
+  <div id="skill-guide-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="skill-guide-title"><div class="modal-card skill-guide-card"><button class="close-button" data-close="skill-guide-modal" aria-label="关闭技能图鉴">×</button><div class="eyebrow">技能图鉴</div><h2 id="skill-guide-title">技能与成长路线</h2><p class="modal-subtitle">每个角色拥有三项主动技能，升级时可选择专属路线并强化至 3 级。六种自动技能另有各自分支，可强化至 5 级。路线在本局内固定。</p><h3>角色技能与成长路线</h3><div id="character-guide" class="character-guide"></div><h3>双人协作 · 配合队友的招式</h3><div id="combo-guide" class="combo-guide"></div><h3>敌人的配合，也能拆开</h3><div class="enemy-coop-guide"><article><strong>盾卫 + 射手 · 护阵齐射</strong><p>盾卫挡住正面星弹，射手借护阵蓄力齐射。影步绕后可避开盾面；花医的风刃能破盾并取消蓄力齐射。</p></article><article><strong>缚藤术士 + 冲锋怪 · 藤缚冲阵</strong><p>术士先预警缠绕位置，冲锋怪随后沿锁定路线突进。离开预警区域，或冰冻、击败其中一方即可拆招。</p></article></div><div id="pet-guide" class="pet-guide"></div><div id="skill-guide-grid" class="skill-guide-grid"></div><button class="primary-button" data-close="skill-guide-modal">关闭图鉴 <span>→</span></button></div></div>
+
+  <div id="controls-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="controls-title">
+    <div class="modal-card controls-card">
+      <button class="close-button" data-close="controls-modal" aria-label="关闭设置">×</button>
+      <div class="eyebrow">按键与声音</div><h2 id="controls-title">按键与声音设置</h2>
+      <h3>背景音乐</h3>
+      <div class="music-settings"><button id="music-toggle" class="secondary-button" aria-pressed="true">背景音乐：开</button><label for="music-volume">音量 <output id="music-volume-label">35%</output></label><input id="music-volume" type="range" min="0" max="100" step="5" value="35" aria-label="背景音乐音量"></div>
+      <p id="music-track-label" class="music-track-label" aria-live="polite">首次点击后载入 CC0 配乐</p>
+      <p class="modal-subtitle">四首 CC0 商用许可配乐随游戏离线提供：营地、春冬探索、夏秋探索、Boss 战自动平滑切换。休整降低音量，后台暂停；首次点击后播放。加载失败时回退原合成配乐。<details><summary>配乐致谢</summary>Town Theme RPG — cynicmusic（cynicmusic.com / pixelsphere.org）；The Field Of Dreams — pauliuw；Unexplored Expansion — Bo Jingles / TAD；Fairy Battles — MintoDog。来源：OpenGameArt，CC0 1.0。完整许可见游戏 resources/BGM-LICENSES.md。</details></p>
+      <h3>战斗音效</h3>
+      <div class="music-settings"><button id="combat-sound-toggle" class="secondary-button">攻击音效：开</button><label for="combat-volume">音量 <output id="combat-volume-label">60%</output></label><input id="combat-volume" type="range" min="0" max="100" step="5" value="60" aria-label="战斗音效音量"></div>
+      <h3>画面流畅度</h3>
+      <label class="quality-row" for="quality-mode">画质 <select id="quality-mode"><option value="auto">自动 · 按帧率调整</option><option value="full">精细 · 完整效果</option><option value="performance">流畅 · 减少装饰粒子</option></select></label>
+      <p class="modal-subtitle">右下角显示实际 FPS。自动模式在持续低帧率时降低渲染分辨率与装饰粒子，保留所有攻击预警。</p>
+      <fieldset class="comfort-settings"><legend>动态效果</legend>
+        <label class="comfort-option" for="reduced-motion"><input id="reduced-motion" type="checkbox"><span><strong>减少动态效果</strong><small>减少角色摆动、残影、天气与界面动画，保留危险范围和倒计时。</small></span></label>
+        <label class="comfort-option" for="screen-shake"><input id="screen-shake" type="checkbox" checked><span><strong>屏幕震动</strong><small>受击与协作技的轻微镜头反馈；减少动态效果开启时停用。</small></span></label>
+      </fieldset>
+      <h3>自定义按键</h3>
+      <p id="binding-hint" class="modal-subtitle" aria-live="polite">点击按键，再按下你想使用的新按键。设置自动保存。</p>
+      <h3>手柄</h3>
+      <p id="gamepad-status" class="modal-subtitle" aria-live="polite">未连接手柄</p>
+      <p id="gamepad-hint" class="fine-print">左摇杆移动 · 右摇杆瞄准 · RB 闪避 · A 普攻 · X/Y/B 使用 Q/E/R 技能 · RT 锁定/瞄准 · View/Select 在营地开商店 · Start 休整 · 方向键或左摇杆选卡，A 确认 · 商店内按 B 返回</p>
+      <div id="key-bindings" class="key-bindings"></div><div class="binding-actions"><button id="binding-cancel" class="text-button hidden">取消录入</button><button id="binding-reset" class="text-button">恢复默认按键</button></div>
+      <p class="fine-print">方向键默认也能移动；将某个方向键绑定为其他动作后，会优先执行新动作。升级选卡仍可使用数字 1 / 2 / 3。</p>
+      <button class="primary-button" data-close="controls-modal">保存并继续 <span>→</span></button>
+    </div>
+  </div>
+
+  <div id="bestiary-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bestiary-title"><div class="modal-card bestiary-card"><button class="close-button" data-close="bestiary-modal" aria-label="关闭怪物图鉴">×</button><div class="eyebrow">怪物图鉴</div><h2 id="bestiary-title">四季怪物图鉴</h2><p class="modal-subtitle">按外观辨认敌人，查看招式与克制属性。数值为普通难度单人、开局基础值，实战随时间和装备成长。野外Boss每分钟随机新增，固定掉50金币；其他怪物不掉金币。</p><div id="bestiary-filters" class="segmented" aria-label="图鉴季节"></div><div id="bestiary-grid" class="bestiary-grid"></div></div></div>
+
+  <div id="shop-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title"><div class="modal-card shop-card"><button class="close-button" data-close="shop-modal" aria-label="关闭商店">×</button><div class="eyebrow">商店</div><h2 id="shop-title">永久商店</h2><p id="shop-intro" class="modal-subtitle"></p><div class="shop-wallet"><strong id="shop-coins"></strong><span id="shop-career"></span></div><div id="equipped-slots" class="equipped-slots"></div><div id="shop-filters" class="segmented shop-filters" aria-label="永久培养分类"></div><p id="shop-status" class="shop-status" aria-live="polite"></p><div id="shop-items" class="shop-items"></div><p id="shop-fine-print" class="fine-print">420 起始金币仅供本局使用；存档金币只来自真正赚到且未消费的部分。角色星级、永久装备、恢复训练和铭文随存档保存。</p></div></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://story/chapter_v2/forge_rescue.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/map/west-forge/forge_backdrop.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://assets/map/districts_v2/west-forge-far.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/map/districts_v2/forge-furnace.png" id="4"]
+
+[ext_resource type="Script" path="res://story/chapter_v2/forge_fire/coal_bed.gd" id="Fire"]
+
+[sub_resource type="ShaderMaterial" id="WorkshopMaterial"]
+shader = ExtResource("2")
+shader_parameter/forge_ridge = ExtResource("3")
+shader_parameter/furnace = ExtResource("4")
+
+[node name="ForgeRescueChapter" type="Node2D"]
+material = SubResource("WorkshopMaterial")
+script = ExtResource("1")
+
+[node name="CoalBed" type="Node2D" parent="."]
+script = ExtResource("Fire")

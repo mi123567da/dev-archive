@@ -1,0 +1,18 @@
+from pathlib import Path
+p=Path(r'tools/painted_trace_build.py');s=p.read_text(encoding='utf-8')
+s=s.replace("import json,hashlib,math", "import json,hashlib,math,subprocess")
+s=s.replace("'847,517 860,508 873,500 886,490 899,480 912,469'", "'908,489 916,495 927,505'")
+s=s.replace("'895,466 919,466 940,468 957,466'", "'892,489 911,489 930,486 945,481'")
+s=s.replace("'957,490 942,507 930,507 917,490 905,487'", "'947,496 940,508 927,507 916,495 903,498'")
+s=s.replace("'932,466 944,457 956,446 968,435 980,424 992,418'", "'937,482 947,472 957,462 968,450 980,443 994,441'")
+# The visible intermediate landing and second short stair between y441 and y412.
+s=s.replace("rock('central_stair_court'", "rock('central_stair_half_landing','963,443 987,442 1010,441 1032,442','1029,467 1017,487 1003,500 991,478 980,464 970,479')\nstrip('central_stair_half_steps','996,440 1007,430 1018,419 1029,412',thick=8)\nrock('central_stair_court'")
+s=s.replace("strip('under_main_portal_steps','1282,729 1295,739 1307,750 1320,759',thick=7,region='underworld')", "# No stair joins the main court to B court: the source shows a genuine purple gap.")
+s=s.replace("(890,487,'central_main_first_steps','walk','沿庭院前沿直接走上第一段可见石阶'),(912,469,'central_main_first_steps','walk','沿石阶上行'),(929,466,'central_main_landing','walk','沿画中台阶上行'),(1005,417,'central_stair_court','walk','第二段长石阶')", "(927,507,'central_lower_main','walk','沿画中平庭到短石阶下端'),(912,492,'central_main_first_steps','walk','向左上沿真实短阶折返'),(931,485,'central_main_landing','walk','小庭前沿转向右'),(990,441,'central_stair_half_landing','walk','沿画中向右上的长阶'),(1037,416,'central_stair_court','walk','半山平台再接短上阶')")
+s=s.replace("(890,487,'central_main_first_steps','walk','沿主庭直接走上第一段石阶'),(912,469,'central_main_first_steps','walk','沿石阶上行'),(929,466,'central_main_landing','walk','阶间小平台'),(1005,417,'central_stair_court','walk','沿第二段石阶')", "(927,507,'central_lower_main','walk','平庭到短阶'),(912,492,'central_main_first_steps','walk','向左上短阶折返'),(931,485,'central_main_landing','walk','小庭向右'),(990,441,'central_stair_half_landing','walk','向右长阶'),(1037,416,'central_stair_court','walk','半山短阶')")
+s=s.replace("(610,480,'west_foot_bridge','jump','落到下方吊桥')", "(575,483,'west_foot_bridge','walk','从神龛左侧真边沿落到下方吊桥')")
+s=s.replace("(1381,760,'under_portal_court','setup','幽冥B门庭'),(1153,728", "(1381,760,'under_portal_court','setup','幽冥B门庭'),(1310,760,'under_portal_court','walk','到B庭西边沿'),(1265,728,'under_main_court','jump','双跳跨画中紫色真裂口，不能假造连接阶梯'),(1153,728")
+s=s.replace("(1381,760,'under_portal_court','portal','回B门')", "(1265,728,'under_main_court','walk','主庭东沿'),(1320,760,'under_portal_court','jump','跨真实紫色裂口回B庭'),(1381,760,'under_portal_court','portal','回B门')")
+s=s.replace("# Debug overlay is a separate artifact;", "subprocess.run([r'godot.exe','--headless','--path',str(ROOT),'--script','res://tools/painted_trace_clearance.gd'],check=True)\ndata=json.loads(path.read_text(encoding='utf-8'));solids=data['solids']\n# Debug overlay is a separate artifact;")
+s=s.replace("d.polygon(p,fill=c,outline=c[:3]+(180,));d.line(surface", "\n for fragment in s.get('collision_polygons',[s['polygon']]):d.polygon([tuple(v) for v in fragment],fill=c,outline=c[:3]+(180,))\n d.line(surface")
+p.write_text(s,encoding='utf-8')

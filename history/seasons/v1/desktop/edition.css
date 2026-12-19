@@ -1,0 +1,14 @@
+body.solo-edition .actions {
+  grid-template-columns: minmax(420px, 680px);
+  justify-content: center;
+}
+
+body.solo-edition #internet,
+body.solo-edition #join-card,
+body.solo-edition #sharing {
+  display: none !important;
+}
+
+body.solo-edition .actions article {
+  min-height: 0;
+}

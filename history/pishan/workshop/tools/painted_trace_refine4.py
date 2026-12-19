@@ -1,0 +1,12 @@
+from pathlib import Path
+p=Path(r'tools/painted_trace_build.py');s=p.read_text(encoding='utf-8')
+s=s.replace("(927,507,'central_lower_main','walk','沿画中平庭到短石阶下端')", "(934,514,'central_lower_main','walk','沿平庭走到短阶右端之外'),(926,504,'central_main_first_steps','jump','从短阶右端起跳后向左上行')")
+s=s.replace("(927,507,'central_lower_main','walk','平庭到短阶')", "(934,514,'central_lower_main','walk','到短阶右端之外'),(926,504,'central_main_first_steps','jump','从短阶右端向左上行')")
+s=s.replace("'1314,712 1301,724 1287,730 1275,709 1261,707 1250,717'", "'1314,706 1301,712 1287,704 1275,709 1261,700 1250,708'")
+s=s.replace("'1585,713 1609,714 1631,714 1654,714 1671,713'", "'1585,734 1609,730 1631,723 1654,729 1671,728'")
+s=s.replace("'1594,700 1581,724 1566,746 1554,721 1542,694 1532,700'", "'1594,691 1581,700 1566,701 1554,697 1542,692 1532,696'")
+s=s.replace("'1565,758 1580,747 1592,737 1605,727 1618,718'", "'1565,758 1580,748 1592,738 1605,732 1618,727'")
+s=s.replace("(1606,714,'under_east_top_landing','jump','在台沿前跳上上台前沿'),(1622,714,'under_east_top_landing','walk','沿东上台')", "(1606,731,'under_east_top_landing','walk','沿画中上台前沿'),(1622,726,'under_east_top_landing','walk','沿东上台')")
+s=s.replace("(1622,714,'under_east_top_landing','walk','高阶返回')", "(1622,726,'under_east_top_landing','walk','高阶返回')")
+s=s.replace("(344,443,'west_lower_shelf','walk','沿石階上行')", "(402,480,'west_foot_platform','walk','到西庭短阶右端'),(394,465,'west_lower_steps','jump','在阶端短跳上真阶面'),(370,454,'west_lower_steps','walk','沿西庭上阶'),(344,443,'west_lower_shelf','walk','沿石階上行')")
+p.write_text(s,encoding='utf-8')

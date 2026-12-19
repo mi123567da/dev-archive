@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "asset_provenance": "Reuses existing authored transparent props in assets/map/mossy-cavern/huashan-oct02; no new art created.",
+  "z_index": 0,
+  "draw_order_contract": "Build after the map background and before the player so props remain visible over terrain and behind the actor.",
+  "support_sampling": {
+    "max_vertical_distance_world": 250,
+    "fallback": "retry at the original landmark x, then skip if no same-region repair surface is found"
+  },
+  "assets": {
+    "shrine": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/shrine.png",
+      "native_size_px": [395, 480],
+      "anchor": "bottom_center",
+      "sha256": "416db473958dfb1cf122a82bb8fe83290f7e3a5b697d0e9590b1e0fa943d40c5"
+    },
+    "incense": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/incense.png",
+      "native_size_px": [355, 419],
+      "anchor": "bottom_center",
+      "sha256": "3b092c5550c6da0751999f4f795dc71695879caf122088ae51897d6d1cfafe49"
+    },
+    "bamboo": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/bamboo.png",
+      "native_size_px": [417, 390],
+      "anchor": "bottom_center",
+      "sha256": "1671b33270b454a3b93cc541c556a693ebb201086db1ac7be15a7790a0976cbf"
+    },
+    "soul_lantern": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/soul-lantern.png",
+      "native_size_px": [322, 445],
+      "anchor": "bottom_center",
+      "sha256": "72ada858b2e16a4ac4ed14c2872969e0d1abe8fdf6c7df5180f0131f6767ae77"
+    }
+  },
+  "placements": [
+    {
+      "id": "trial_entry_shrine",
+      "asset": "shrine",
+      "anchor_key": "trial_entry",
+      "offset_world": [-170, 0],
+      "height_world": 184,
+      "replaces_trial_entry_svg": true
+    },
+    {
+      "id": "bow_incense",
+      "asset": "incense",
+      "anchor_key": "bow",
+      "offset_world": [-170, 0],
+      "height_world": 112
+    },
+    {
+      "id": "forge_incense",
+      "asset": "incense",
+      "anchor_key": "forge",
+      "offset_world": [170, 0],
+      "height_world": 112
+    },
+    {
+      "id": "soul_lantern",
+      "asset": "soul_lantern",
+      "anchor_key": "soul",
+      "offset_world": [-165, 0],
+      "height_world": 142
+    },
+    {
+      "id": "summit_shrine",
+      "asset": "shrine",
+      "anchor_key": "summit",
+      "offset_world": [180, 0],
+      "height_world": 154
+    },
+    {
+      "id": "central_path_bamboo",
+      "asset": "bamboo",
+      "anchor_key": "mother_mid",
+      "offset_world": [185, 0],
+      "height_world": 128
+    }
+  ]
+}

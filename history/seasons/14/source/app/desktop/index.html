@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>四季同行</title>
+    <link rel="stylesheet" href="launcher.css">
+    <link rel="stylesheet" href="edition.css">
+</head>
+<body class="mode-dev">
+
+    <!-- ========== 场景层：山林光影 + 四季微粒 ========== -->
+    <div class="scene" aria-hidden="true">
+        <div class="scene__forest"></div>
+        <div class="scene__veil"></div>
+        <div class="scene__warmth"></div>
+    </div>
+    <canvas id="launcher-fx" class="launcher-fx" aria-hidden="true"></canvas>
+
+    <!-- ========== 主界面：出发营地（单一视图，无中间页） ========== -->
+    <div id="view-home" class="launcher">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand__lantern">
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <path d="M24 3.5v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M17.4 8h13.2l-2.3 4.2H19.7L17.4 8Z" fill="currentColor"/>
+                        <rect x="11.6" y="12.2" width="24.8" height="23.6" rx="8.6" fill="currentColor" opacity=".16"/>
+                        <rect x="11.6" y="12.2" width="24.8" height="23.6" rx="8.6" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M19.6 14.4v19.2M28.4 14.4v19.2" stroke="currentColor" stroke-width="1.3" opacity=".5"/>
+                        <path d="M15.4 35.8h17.2l-2.4 4.4H17.8l-2.4-4.4Z" fill="currentColor" opacity=".82"/>
+                        <path d="M24 40.2v4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand__name">出发营地</span>
+                <span id="build-badge" class="build-badge"></span>
+            </div>
+
+            <div class="topbar__right">
+                <button id="music-btn" class="chip chip--music" type="button" aria-pressed="false" title="营地音乐 开 / 关">
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <path d="M30 10v22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M30 10l-13 3.6v22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="13.2" cy="35.6" r="4.6" stroke="currentColor" stroke-width="2.2"/>
+                        <circle cx="30" cy="32" r="4.6" stroke="currentColor" stroke-width="2.2"/>
+                    </svg>
+                    <span class="chip__label">营地音乐</span>
+                </button>
+                <button id="internet" class="chip chip--action" type="button" title="为好友开启公网联机入口" disabled>开启公网联机</button>
+                <span id="status" class="chip chip--state" role="status" hidden title="联机状态"><span id="status-text" class="chip__text">营地待命</span></span>
+            </div>
+        </header>
+
+        <main class="stage">
+
+            <!-- ---------- 左：品牌主区 ---------- -->
+            <section class="pitch">
+                <div class="title-block">
+                    <h1 class="wordmark">四季同行</h1>
+                    <p class="objective" id="objective">
+                        <span id="preset-name">标准征途</span>
+                        <span><time id="run-time" datetime="PT12M">12:00</time> 内击败 <strong id="boss-count">8</strong> 位首领</span>
+                    </p>
+                </div>
+
+                <div class="cta">
+                    <button id="primary" class="btn-hero" type="button" aria-describedby="objective primary-note" disabled>
+                        <span class="btn-hero__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M7.4 4.4 19.6 12 7.4 19.6V4.4Z" fill="currentColor"/></svg>
+                        </span>
+                        <span class="btn-hero__label" id="primary-label">进入游戏大厅</span>
+                    </button>
+                    <p class="cta-note" id="primary-note"></p>
+                </div>
+
+                <div class="secondary" id="secondary">
+                    <button class="btn-secondary" id="alt-1" type="button" disabled>
+                        <span class="btn-secondary__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h11M11 6.5 16.5 12 11 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 5v14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="btn-secondary__text">
+                            <span class="btn-secondary__label"></span>
+                            <span class="btn-secondary__sub"></span>
+                        </span>
+                    </button>
+                    <button class="btn-secondary" id="alt-2" type="button" disabled aria-expanded="false" aria-controls="join-bar">
+                        <span class="btn-secondary__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M10.5 13.5a4.2 4.2 0 0 0 6 0l2.5-2.5a4.24 4.24 0 0 0-6-6L11.7 6.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.5 10.5a4.2 4.2 0 0 0-6 0L5 13a4.24 4.24 0 0 0 6 6l1.3-1.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="btn-secondary__text">
+                            <span class="btn-secondary__label"></span>
+                            <span class="btn-secondary__sub"></span>
+                        </span>
+                    </button>
+                    <div id="join-bar" class="join-bar" hidden>
+                        <label class="join-bar__label" for="friend-url">好友链接</label>
+                        <input id="friend-url" type="url" spellcheck="false" autocomplete="off"
+                               placeholder="粘贴游戏链接" aria-label="好友发来的游戏链接" aria-describedby="message">
+                        <button id="join" class="btn-join" type="button">加入 <span aria-hidden="true">→</span></button>
+                        <button id="join-close" class="join-bar__close" type="button" aria-label="收起输入条" title="收起（Esc）">×</button>
+                    </div>
+                    <button class="btn-secondary" id="alt-3" type="button" disabled>
+                        <span class="btn-secondary__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.1" stroke="currentColor" stroke-width="1.9"/><path d="M3.6 19c.5-3.1 2.7-4.8 5.4-4.8S13.9 15.9 14.4 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M16.5 6.6a2.9 2.9 0 0 1 0 5.6M18.4 13.6c2 .6 3.2 2.2 3.5 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="btn-secondary__text">
+                            <span class="btn-secondary__label"></span>
+                            <span class="btn-secondary__sub"></span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="tiles">
+                    <button class="tile" type="button" data-panel="forge" title="永久商店（装备与铭文）" disabled>
+                        <span class="tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none"><path d="M7 17h21c0-3.6 3.6-5.6 7.4-5.6H40V18h-5.6L30 26H17.6L19.6 17" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 26v11M15 37h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="tile__name">永久商店</span>
+                    </button>
+                    <button class="tile" type="button" data-panel="bestiary" title="怪物图鉴（招式与克制）" disabled>
+                        <span class="tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none"><path d="M24 12c-4-4-12-4-16-2v28c4-2 12-2 16 2 4-4 12-4 16-2V10c-4-2-12-2-16 2Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 12v28" stroke="currentColor" stroke-width="2.4"/></svg>
+                        </span>
+                        <span class="tile__name">怪物图鉴</span>
+                    </button>
+                    <button class="tile" type="button" data-panel="profile" title="玩家档案（改名与恢复档案）" disabled>
+                        <span class="tile__icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="16" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M10 40c0-9 6-13 14-13s14 4 14 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="tile__name">玩家档案</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ---------- 右：四季星轮罗盘 ---------- -->
+            <aside class="emblem-side">
+                <div class="seasons-emblem" role="group" aria-label="四季星轮罗盘">
+
+                    <div class="emblem__aura" aria-hidden="true"></div>
+
+                    <div class="ring ring--outer" aria-hidden="true"><span class="ring__ticks"></span></div>
+                    <div class="ring ring--mid" aria-hidden="true"></div>
+                    <div class="ring ring--inner" aria-hidden="true"></div>
+
+                    <!-- 四方位篆印 -->
+                    <div class="seal seal--n" data-season="spring" aria-label="春 · 破芽">
+                        <span class="seal__disc">春</span><span class="seal__name">破芽</span>
+                    </div>
+                    <div class="seal seal--e" data-season="summer" aria-label="夏 · 寒潮">
+                        <span class="seal__disc">夏</span><span class="seal__name">寒潮</span>
+                    </div>
+                    <div class="seal seal--s" data-season="autumn" aria-label="秋 · 燎原">
+                        <span class="seal__disc">秋</span><span class="seal__name">燎原</span>
+                    </div>
+                    <div class="seal seal--w" data-season="winter" aria-label="冬 · 暖阳">
+                        <span class="seal__disc">冬</span><span class="seal__name">暖阳</span>
+                    </div>
+
+                    <!-- 四象限主角立绘 -->
+                    <div class="hero-badge hero-badge--nw" role="img" tabindex="0" data-role="影猎 · 远程" aria-label="影猎 · 远程">
+                        <img src="../public/assets/hero-shade-painted-v4.png" alt="" draggable="false">
+                    </div>
+                    <div class="hero-badge hero-badge--ne" role="img" tabindex="0" data-role="花医 · 治疗" aria-label="花医 · 治疗">
+                        <img src="../public/assets/hero-bloom-painted-v3.png" alt="" draggable="false">
+                    </div>
+                    <div class="hero-badge hero-badge--sw" role="img" tabindex="0" data-role="风伴 · 召唤" aria-label="风伴 · 召唤">
+                        <img src="../public/assets/hero-gale-painted-v2.png" alt="" draggable="false">
+                    </div>
+                    <div class="hero-badge hero-badge--se" role="img" tabindex="0" data-role="刀客 · 近战" aria-label="刀客 · 近战">
+                        <img src="../public/assets/hero-blade-painted-v3.png" alt="" draggable="false">
+                    </div>
+
+                    <!-- 核心：灯笼星芒 -->
+                    <div class="emblem__core" aria-hidden="true">
+                        <span class="emblem__halo"></span>
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M24 5 27.2 20.8 43 24 27.2 27.2 24 43 20.8 27.2 5 24 20.8 20.8Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+
+                </div>
+                <div class="hotkeys" id="hotkeys">
+                    <span>局内</span>
+                    <span class="dev-key"><kbd>F8</kbd> 调试</span>
+                    <span><kbd>F9</kbd> 导控面板</span>
+                    <span><kbd>F1–F7</kbd> 演示操作</span>
+                    <span id="lecture-key" hidden><kbd>P</kbd> 讲解暂停</span>
+                </div>
+            </aside>
+
+        </main>
+
+        <footer class="footbar">
+            <div class="footbar__left">
+                <details class="host-tools">
+                    <summary>房主工具</summary>
+                    <div class="host-tools__body">
+                        <div class="link-row">
+                            <label for="public-url">游戏链接</label>
+                            <input id="public-url" readonly placeholder="开启公网联机后生成">
+                            <button id="copy-play" type="button" aria-label="复制游戏链接">复制</button>
+                        </div>
+
+                        <div id="host-download" class="host-download" hidden>
+                            <div class="link-row link-row--hot">
+                                <label for="download-url">下载 ZIP</label>
+                                <input id="download-url" readonly>
+                                <button id="copy-download" type="button" aria-label="复制下载链接">复制</button>
+                            </div>
+                        </div>
+                        <p id="download-hint" class="host-tools__tip" hidden>暂无安装包，可分享游戏链接。</p>
+                        <p class="host-tools__tip">好友可用浏览器打开游戏链接。房主退出后，链接失效。</p>
+                        <details class="lan-tools">
+                            <summary>局域网直连地址</summary>
+                            <div class="lan-actions">
+                                <span id="lan-hint" role="status"></span>
+                                <button class="link-btn" id="lan-refresh" type="button">刷新地址</button>
+                            </div>
+                            <div id="lan" role="group" aria-label="本机局域网地址"></div>
+                        </details>
+                    </div>
+                </details>
+                <button id="saves" class="link-btn" type="button">打开存档文件夹</button>
+            </div>
+
+            <p id="message" class="launch-message" role="alert"></p>
+
+            <div class="footbar__right">
+                <span id="edition" class="footbar__edition"></span>
+            </div>
+        </footer>
+
+    </div>
+
+    <audio id="bgm-audio" src="../public/music/town.mp3" loop preload="none"></audio>
+    <script src="launcher.js"></script>
+</body>
+</html>

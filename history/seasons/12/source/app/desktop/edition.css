@@ -1,0 +1,45 @@
+/* ============================================================================
+   四季同行 · edition.css
+   版本外观层：把 state().buildMode / edition 落到视觉上。
+     body.mode-demo       演示版（课堂展示）· 璀璨暖金
+     body.mode-dev        开发版（完整流程）· 沉稳翠金
+     body.solo-edition    单机精简版 · 关闭联机入口
+   入口的显示与可用性随版本切换。
+   ========================================================================== */
+
+/* ---------- 开发版：沉稳翠金 ---------- */
+body.mode-dev .build-badge{
+  color:#e8e2c4;
+  border-color:#6f8f5e8c;
+  background:linear-gradient(180deg,#33452cde,#212e1d);
+  box-shadow:inset 0 1px 0 #ffffff1a,0 1px 5px #0000004d;
+}
+
+/* ---------- 演示版：璀璨暖金 ---------- */
+body.mode-demo .build-badge{
+  color:var(--gold-ink);
+  border-color:#f8d98f;
+  background:linear-gradient(180deg,#fff3d0,var(--gold-hi) 46%,var(--gold) 100%);
+  box-shadow:0 0 18px #f2c46b7a,inset 0 1px 0 #fffaea,0 1px 4px #0000004d;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+body.mode-demo .build-badge::before{background:#8a6a2c;box-shadow:0 0 6px #8a6a2ccc}
+
+/* 演示版：主角光环更亮一档，明确"上台演示"的气质 */
+body.mode-demo .btn-hero{
+  box-shadow:var(--shadow-2),inset 0 1px 0 #fffaea,0 0 30px #f2c46b5c;
+  border-color:#fff0c8;
+}
+body.mode-demo .scene__warmth{
+  background:
+    radial-gradient(circle 46vw at 72% 44%,#f2c46b29 0%,#f2c46b00 70%),
+    radial-gradient(circle 30vw at 12% 86%,#f0c4671a 0%,#f0c46700 72%);
+}
+
+body.mode-dev #preset-name{color:var(--heal)}
+body.mode-demo .dev-key{display:none}
+
+/* 单机版的双人入口由 launcher.js 同步隐藏并禁用。 */
+body.solo-edition #internet,
+body.solo-edition .host-tools{display:none}

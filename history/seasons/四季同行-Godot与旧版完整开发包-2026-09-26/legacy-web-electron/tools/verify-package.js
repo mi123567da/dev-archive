@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {extractFile} from '@electron/asar';
+const version=JSON.parse(fs.readFileSync('package.json','utf8')).version;
+const folder=path.resolve('dist',`四季同行-${version}-Windows-x64`),archive=path.join(folder,'resources/app.asar');
+const files=['game.js','pets.js','campaign.js','content.js','server.js','public/app.js','public/index.html','public/world.js','public/state-codec.js','public/collision.js','public/motion.js','public/combat-audio.js','desktop/main.cjs'];
+for(const file of files)assert.deepEqual(extractFile(archive,path.normalize(file)),fs.readFileSync(file),file);
+assert.equal(JSON.parse(extractFile(archive,'package.json')).version,version);
+assert.deepEqual(fs.readFileSync(path.join(folder,'游戏数值总表.xlsx')),fs.readFileSync('exports/四季同行-游戏数值总表.xlsx'));
+const sha256=crypto.createHash('sha256').update(fs.readFileSync(folder+'.zip')).digest('hex');
+assert.equal(fs.readFileSync(folder+'.zip.sha256','utf8').split(' ')[0],sha256);
+console.log(JSON.stringify({version,sourceFilesVerified:files.length,workbookMatches:true,sha256},null,2));

@@ -1,0 +1,13 @@
+from pathlib import Path
+p=Path(r'tools/painted_trace_build.py')
+s=p.read_text(encoding='utf-8-sig')
+s=s.replace("'847,515 860,508", "'847,517 860,508")
+s=s.replace("'940,182 929,212 916,236 907,208 898,193 887,214 879,202 870,178'", "'936,178 922,188 909,201 895,217 887,214 879,202 870,178'")
+s=s.replace("(848,516,'central_lower_main','walk','走向第一段石阶'),(913,466", "(890,513,'central_lower_main','walk','先沿庭前走过上层鸟居岩底'),(890,487,'central_main_first_steps','jump','在岩底东侧双跳上第一段可见石阶'),(912,469,'central_main_first_steps','walk','沿石阶上行'),(929,466")
+s=s.replace("(981,291,'central_waterfall_down_steps','wall_jump','贴真实岩侧面连续跳到上阶')", "(976,288,'central_waterfall_down_steps','jump','从中庭双跳到画中石阶前沿')")
+s=s.replace("(883,239,'central_waterfall_top','walk','沿瀑布顶前沿')", "(920,240,'central_waterfall_top','walk','沿瀑布台前沿转入长石阶'),(908,225,'central_climb_steps','walk','沿瀑布右侧可见长石阶')")
+s=s.replace("[(1100,443,'central_east_lower','setup','东侧下庭'),", "[(781,524,'central_lower_main','setup','中央主庭'),(890,513,'central_lower_main','walk','沿庭前到第一段石阶'),(890,487,'central_main_first_steps','jump','双跳上真实石阶'),(912,469,'central_main_first_steps','walk','沿石阶上行'),(929,466,'central_main_landing','walk','阶间小平台'),(1005,417,'central_stair_court','walk','沿第二段石阶'),(1057,416,'central_stair_court','walk','庭院东沿'),(1100,443,'central_east_lower','jump','跳过画中崖间缺口到东侧下庭'),")
+s=s.replace("(1386,432,'east_mid_gate','walk','石阶门庭')", "(1350,447,'east_foot_steps','walk','沿阶梯到门庭前'),(1350,432,'east_mid_gate','jump','跳上15像素高的门庭前沿'),(1386,432,'east_mid_gate','walk','石阶门庭')")
+s=s.replace("(1153,735,'under_main_west_court','walk'", "(1153,728,'under_main_court','walk'")
+s=s.replace("(1381,760,'under_portal_court','setup','幽冥B庭'),(1530,758", "(1381,760,'under_portal_court','setup','幽冥B庭'),(1412,759,'under_portal_court','walk','走到悬桥前起跳处'),(1427,747,'under_east_bridge','jump','在桥前起跳到桥面'),(1483,741,'under_east_bridge','walk','沿吊桥到东端'),(1530,758")
+p.write_text(s,encoding='utf-8')

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四季同行 · 配乐致谢</title>
+<style>
+  :root{
+    --ink-0:#0b120f; --ink-1:#101a16; --ink-2:#15231d;
+    --line:#2f453a; --line-soft:#ffffff14;
+    --text:#f6f1e5; --text-2:#d3cec0; --text-3:#a8a294; --text-4:#827c6f;
+    --gold:#f2c46b; --gold-hi:#f9dda0; --gold-lo:#c79c4c; --gold-ink:#20180c;
+    --serif:'Noto Serif SC','Source Han Serif SC','STSong','FangSong','SimSun',Georgia,serif;
+    --sans:'Microsoft YaHei UI','Microsoft YaHei','Noto Sans SC','PingFang SC',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;color-scheme:dark}
+  body{
+    padding:56px 24px 72px;
+    background:
+      radial-gradient(circle 60vw at 76% -10%,#f2c46b1a,transparent 66%),
+      radial-gradient(circle 44vw at 6% 106%,#9fd07a12,transparent 68%),
+      linear-gradient(180deg,var(--ink-1),var(--ink-0));
+    color:var(--text);
+    font:15px/1.85 var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:780px;margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font:600 11px/1 var(--sans);letter-spacing:.26em;
+    color:var(--gold);text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  h1{
+    margin:16px 0 6px;
+    font:900 clamp(30px,5.4vw,42px)/1.25 var(--serif);
+    letter-spacing:.1em;
+    background:linear-gradient(176deg,#fff6da,#f9dda0 30%,var(--gold) 58%,#c79c4c 88%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .subtitle{
+    margin:0 0 26px;font:500 11px/1.7 var(--sans);
+    letter-spacing:.2em;color:var(--text-3);
+  }
+  .rule{
+    height:1px;margin:0 0 26px;
+    background:linear-gradient(90deg,#f2c46b59,#ffffff1a 40%,transparent);
+  }
+  p{margin:0 0 14px;color:var(--text-2)}
+  .lead{color:var(--text-2);font-size:14px}
+  ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  li{
+    position:relative;padding:14px 18px 14px 44px;
+    border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(165deg,#1f3129e6,#16221cf0);
+    box-shadow:0 1px 2px #00000059,inset 0 1px 0 var(--line-soft);
+    transition:border-color 130ms,box-shadow 200ms,transform 130ms;
+  }
+  li::before{
+    content:"♪";position:absolute;left:16px;top:13px;
+    font:700 15px/1.8 var(--serif);color:var(--gold);opacity:.85;
+  }
+  li:hover{border-color:var(--gold-lo);box-shadow:0 3px 6px #00000059,0 0 18px #f2c46b2e,inset 0 1px 0 #ffffff1a;transform:translateY(-1px)}
+  .track{display:block;font:700 15px/1.5 var(--serif);letter-spacing:.04em;color:var(--text)}
+  .author{display:block;margin-top:3px;font-size:12px;letter-spacing:.04em;color:var(--text-3)}
+  a{color:var(--gold-lo);text-decoration:none;border-bottom:1px solid #c79c4c4d;transition:color 130ms,border-color 130ms}
+  a:hover{color:var(--gold-hi);border-color:var(--gold-hi)}
+  .license{
+    margin-top:26px;padding:16px 20px;border-radius:12px;
+    border:1px solid var(--line);border-left:2px solid var(--gold-lo);
+    background:#15231dcc;color:var(--text-3);font-size:12.5px;line-height:1.8;
+  }
+  .license strong{color:var(--text-2);font-weight:600}
+  .back{
+    display:inline-flex;align-items:center;gap:7px;margin-top:30px;
+    padding:9px 18px;border-radius:10px;font-size:12.5px;letter-spacing:.06em;
+    color:var(--gold-ink);border:1px solid #f8d98f;
+    background:linear-gradient(180deg,#fdeec6,var(--gold-hi) 42%,var(--gold));
+    box-shadow:0 2px 4px #00000059,inset 0 1px 0 #fffaea;
+    transition:box-shadow 200ms,transform 130ms;
+  }
+  .back:hover{box-shadow:0 4px 14px #f2c46b4d;transform:translateY(-1px);border-bottom-color:#f8d98f;color:var(--gold-ink)}
+  footer{margin-top:28px;font-size:11px;letter-spacing:.08em;color:var(--text-4)}
+  @media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <span class="eyebrow">Four Seasons Together</span>
+  <h1>四季同行 · 配乐致谢</h1>
+  <p class="subtitle">春生 · 夏盛 · 秋收 · 冬藏 —— 谢谢这些音乐陪我们走过四季</p>
+  <div class="rule"></div>
+
+  <p class="lead">《四季同行》中的离线配乐均由原作者标注 <strong style="color:var(--gold)">CC0 1.0</strong> 授权，允许商用与再分发。以下是它们的位置与作者：</p>
+
+  <ul>
+    <li>
+      <span class="track"><a href="https://opengameart.org/content/town-theme-rpg" target="_blank" rel="noreferrer noopener">Town Theme RPG</a></span>
+      <span class="author">cynicmusic / cynicmusic.com / pixelsphere.org · 营地主题</span>
+    </li>
+    <li>
+      <span class="track"><a href="https://opengameart.org/content/the-field-of-dreams" target="_blank" rel="noreferrer noopener">The Field Of Dreams</a></span>
+      <span class="author">pauliuw · 原野探索</span>
+    </li>
+    <li>
+      <span class="track"><a href="https://opengameart.org/content/unexplored-expansion" target="_blank" rel="noreferrer noopener">Unexplored Expansion</a></span>
+      <span class="author">Bo Jingles / TAD · 探索场景</span>
+    </li>
+    <li>
+      <span class="track"><a href="https://opengameart.org/content/fairy-battles" target="_blank" rel="noreferrer noopener">Fairy Battles</a></span>
+      <span class="author">MintoDog · 战斗场景</span>
+    </li>
+  </ul>
+
+  <p class="license">
+    <strong>授权说明</strong>：以上素材均采用 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer noopener">CC0 1.0 Universal</a> 公有领域贡献协议，
+    可自由商用与再分发。逐条来源、下载地址与作者署名见上方 OpenGameArt 原页面。
+    本致谢页不加载任何外部字体或脚本，全部随安装包离线分发。
+  </p>
+
+  <a class="back" href="./index.html">← 返回四季同行</a>
+
+  <footer>四季同行 · 双人四季动作肉鸽 · 配乐致谢页</footer>
+</main>
+</body>
+</html>

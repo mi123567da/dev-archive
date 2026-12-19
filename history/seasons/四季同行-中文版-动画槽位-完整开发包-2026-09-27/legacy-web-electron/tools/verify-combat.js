@@ -1,0 +1,55 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createService} from '../server.js';
+import {spawnEnemy} from '../game.js';
+import {REGIONS} from '../public/world.js';
+const require=createRequire(import.meta.url);
+const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'seasons-combat-'));
+const service=createService({dataFile:path.join(tmp,'profiles.json')});
+let browser;const errors=[];
+try {
+ const address=await service.listen(0);
+ browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ const open=async()=>{const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>errors.push(e.message));await page.goto(`http://127.0.0.1:${address.port}`);await page.waitForFunction(()=>!document.querySelector('#practice-btn').disabled);return page;};
+ const solo=await open();let closed=0;
+ solo.on('websocket',ws=>ws.on('close',()=>closed++));
+ // Reload so the listener covers the actual gameplay socket.
+ await solo.reload();await solo.waitForFunction(()=>!document.querySelector('#practice-btn').disabled);
+ await solo.locator('[data-character=gale]').click();await solo.locator('#practice-btn').click();
+ await solo.locator('#game-screen').waitFor({state:'visible'});
+ const room=[...service.rooms.values()][0],g=room.game,p=g.players[0];
+ g.spawnBudget=-10000;p.x=900;p.y=650;p.hp=p.maxHp=100000;
+ for(let i=0;i<240;i++){const e=spawnEnemy(g,'tank',{region:REGIONS[0]});e.x=p.x+210+(i%16)*22;e.y=p.y-210+Math.floor(i/16)*28;e.hp=e.maxHp=100000;e.damage=0;e.speed=0;e.attackCd=999;}
+ const before=g.time;
+ await solo.mouse.move(1050,470);await solo.waitForTimeout(12500);
+ assert.equal(closed,0);assert.equal(room.game,g);assert.ok(g.time-before>10);assert.equal(service.networkMetrics.slowDisconnects,0);
+ for(let i=0;i<30&&!g.projectiles.some(projectile=>projectile.kind==='bat');i++)await solo.waitForTimeout(50);
+ assert.ok(g.projectiles.some(projectile=>projectile.kind==='bat'));
+ await solo.screenshot({path:'artifacts/combat-solo-crowd.png'});
+ const crowdCount=g.enemies.length;
+ g.enemies=g.enemies.slice(0,1);g.enemies[0].x=p.x+410;g.enemies[0].y=p.y;
+ p.skills[0].level=5;p.skills[0].branch='swarm';p.skills[0].cooldown=0;g.projectiles=[];
+ await solo.waitForTimeout(350);await solo.screenshot({path:'artifacts/combat-solo-bats.png'});
+ const batPixels=await solo.evaluate(()=>{const c=document.querySelector('#game-canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]===84&&d[i+1]===65&&d[i+2]===110)n++;return n;});
+ assert.ok(batPixels>30,`Expected purple bat wings, got ${batPixels} pixels`);
+ const host=await open(),peer=await open();
+ await host.locator('[data-character=gale]').click();await host.locator('#create-btn').click();
+ await host.locator('#lobby-modal').waitFor({state:'visible'});const code=await host.locator('#lobby-code').innerText();
+ await peer.locator('#room-code').fill(code);await peer.locator('#join-btn').click();await peer.locator('#lobby-modal').waitFor({state:'visible'});
+ await host.locator('#ready-btn').click();await peer.locator('#ready-btn').click();await host.locator('#start-btn').click();
+ await host.locator('#game-screen').waitFor({state:'visible'});await peer.locator('#game-screen').waitFor({state:'visible'});
+ const duo=service.rooms.get(code).game;duo.spawnBudget=-10000;
+ duo.players.forEach((player,i)=>{player.x=900+i*130;player.y=650;player.hp=player.maxHp*(i?.55:.75);player.regen=0;player.shield=30;player.shieldMax=50;player.shieldTime=30;});
+ await host.waitForTimeout(800);
+ const colors=await host.evaluate(()=>{const c=document.querySelector('#game-canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let green=0,blue=0;for(let i=0;i<d.length;i+=4){if(d[i]===67&&d[i+1]===214&&d[i+2]===117)green++;if(d[i]===73&&d[i+1]===165&&d[i+2]===255)blue++;}return{green,blue};});
+ assert.ok(colors.green>30,JSON.stringify(colors));assert.ok(colors.blue>30,JSON.stringify(colors));
+ const shields=await host.evaluate(()=>{const c=document.querySelector('#game-canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let gray=0,below=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;if(d[i]===169&&d[i+1]===173&&d[i+2]===181){gray++;for(let k=4;k<=22&&y-k>=0;k++){const j=((y-k)*c.width+x)*4;if(d[j]===67&&d[j+1]===214&&d[j+2]===117||d[j]===73&&d[j+1]===165&&d[j+2]===255){below++;break;}}}}return{gray,below};});
+ assert.ok(shields.gray>30&&shields.below>30,JSON.stringify(shields));
+ await host.screenshot({path:'artifacts/combat-duo-healthbars.png'});await peer.screenshot({path:'artifacts/combat-peer-healthbars.png'});
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({soloSeconds:g.time-before,crowdCount,batPixels,closed,network:service.networkMetrics,healthbarPixels:colors,shieldPixels:shields,browserErrors:errors},null,2));
+} finally {await browser?.close();await service.close();fs.rmSync(tmp,{recursive:true,force:true});}

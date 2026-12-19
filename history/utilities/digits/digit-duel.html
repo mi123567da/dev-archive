@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>四位数字 · 人机对抗</title><style>
+:root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--text:#172033;--muted:#626c7c;--line:#dce2e9;--accent:#345ecb;--soft:#eaf0ff;--danger:#b32938} [data-theme=dark]{color-scheme:dark;--bg:#10141d;--panel:#1a202c;--text:#edf0f7;--muted:#a6b0c0;--line:#343e50;--accent:#a1baff;--soft:#263552;--danger:#ff9ba2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:22px 16px 50px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}h1{font-size:25px;margin:0}h2{font-size:18px;margin:0 0 10px}p{margin:8px 0}.muted,small{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .panel{margin:0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:var(--soft);padding:12px;border-radius:12px}.metric strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}button,input,select{font:inherit;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:9px 13px}button{cursor:pointer;min-height:42px}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}input.digits{width:155px;font-size:25px;letter-spacing:.2em;font-variant-numeric:tabular-nums}input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.number{font-size:38px;letter-spacing:.22em;font-weight:700;font-variant-numeric:tabular-nums}.feedback button{flex:1;font-size:20px;min-width:44px}.notice{color:var(--danger);white-space:pre-wrap}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:7px 5px;font-variant-numeric:tabular-nums}th{color:var(--muted);font-size:13px}td button{padding:4px 8px;min-height:32px;font-size:13px}[hidden]{display:none!important}.history-item{border-top:1px solid var(--line);padding:12px 0}.history-item:first-child{border-top:0}.end{background:var(--soft);border-radius:12px;padding:14px}footer{font-size:13px;color:var(--muted);margin-top:20px}@media(max-width:620px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:8px;font-size:12px}.metric strong{font-size:18px}.panel{padding:13px}h1{font-size:21px}.number{font-size:32px}}
+
+/* Keep controls readable and tappable on narrow screens and around device cutouts. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{padding-right:max(16px,env(safe-area-inset-right));padding-left:max(16px,env(safe-area-inset-left));padding-top:max(22px,env(safe-area-inset-top));padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+button{min-height:44px;touch-action:manipulation}
+input,button{-webkit-appearance:none;appearance:none}
+.grid>section{min-width:0}
+.feedback{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.feedback button{min-width:0;padding-inline:0}
+.tablewrap{-webkit-overflow-scrolling:touch}
+@media(max-width:390px){
+  main{padding-right:max(10px,env(safe-area-inset-right));padding-left:max(10px,env(safe-area-inset-left))}
+  #guessForm input,#verifyForm input{width:100%}
+  #guessForm button,#verifyForm button{width:100%}
+}
+</style></head><body><main><header><div><h1>四位数字 · 人机对抗</h1><small>0000–9999 · 允许重复 · 只计位置完全正确</small></div><button id="theme" type="button">切换主题</button></header><nav class="row"><button id="tabGame" aria-pressed="true">当前游戏</button><button id="tabHistory" aria-pressed="false">历史战绩</button></nav><p id="globalNotice" class="notice" role="alert"></p><section id="gamePage"><div class="panel"><div class="row"><strong>手动反馈模式</strong><span class="muted">先在纸上写下你的秘密数字，不要输入网页。</span></div><div class="metrics"><div class="metric">当前回合<strong id="round">1</strong></div><div class="metric">剩余候选<strong id="count">10000</strong></div><div class="metric">本轮推理<strong id="elapsed">—</strong></div></div><p id="status" aria-live="polite"></p><div class="row"><button id="restart">重新开始</button><button id="undo">撤销上一轮</button></div></div><div class="grid"><section class="panel"><h2>你的猜测</h2><form id="guessForm" class="row"><input class="digits" id="guess" aria-label="你的猜测" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" required autocomplete="off"><button class="primary" id="submitGuess">提交猜测</button></form><p id="playerResult" class="muted">猜电脑的秘密数字。</p></section><section class="panel"><h2>电脑的猜测</h2><div id="computerGuess" class="number">----</div><p id="feedbackLabel" class="muted">请给出数字与位置同时正确的数量。</p><div class="row feedback" id="feedback"> <button data-feedback="0">0</button><button data-feedback="1">1</button><button data-feedback="2">2</button><button data-feedback="3">3</button><button data-feedback="4">4</button></div></section></div><section id="ending" class="panel" hidden><h2 id="winner"></h2><div id="answers"></div><form id="verifyForm"><p>输入你开局时写下的秘密数字，复核全部有效反馈。提交后不可修改；未复核的战局不计入正式胜率。</p><div class="row"><input id="reveal" class="digits" type="text" aria-label="你的真实秘密数字" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"><button class="primary">复核并保存战绩</button></div></form><p id="verification"></p></section><section class="panel"><h2>双方猜测记录</h2><p class="muted">修改历史反馈将回退到该回合，后续记录从有效战局移除，但保留在审计日志中。终局公开答案后不可回退。</p><div class="tablewrap"><table><thead><tr><th>回合</th><th>你猜</th><th>正确</th><th>电脑猜</th><th>正确</th><th>候选</th><th>耗时</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></section><section class="panel"><h2>导出当前日志</h2><p class="muted">未结束时不导出电脑秘密；终局后公开。建议用 JSON 保留四位数字的文本格式（部分表格软件会自动将 CSV 的前导零去掉）。</p><div id="exports" class="row"></div></section></section><section id="historyPage" hidden><section class="panel"><h2>统计</h2><div class="metrics" id="stats"></div><p class="muted">胜率与猜测统计只计复核通过的完成局；平均/最少猜测次数按双方各自计数。未复核、反馈不符和放弃局单独保留。</p></section><section class="panel"><h2>历史战绩</h2><div id="history"></div></section></section><footer>本地推理 · 本地存储 · 电脑推理只使用有效反馈。浏览器开发者工具可查看本地数据，本游戏不是防作弊系统。</footer><noscript><p class="notice">请在浏览器中开启 JavaScript 后刷新。</p></noscript></main>
+<script id="core">
+/* CORE_BEGIN */
+const Core=(()=>{
+ const ALL=Array.from({length:10000},(_,i)=>i);const digits=ALL.map(n=>[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10]);
+ const fmt=n=>String(n).padStart(4,'0');const valid=s=>typeof s==='string'&&/^[0-9]{4}$/.test(s);const hit=(a,b)=>{const x=digits[a],y=digits[b];return +(x[0]===y[0]) + +(x[1]===y[1]) + +(x[2]===y[2]) + +(x[3]===y[3]);};
+ const filter=(c,g,f)=>c.filter(n=>hit(n,g)===f);const candidates=h=>h.reduce((c,r)=>filter(c,r.guess,r.feedback),ALL.slice());
+ const sample=(a,k)=>a.length<=k?a.slice():Array.from({length:k},(_,i)=>a[Math.floor(i*a.length/k)]);
+ function* evaluateGuesses(h){const c=candidates(h),used=new Set(h.map(r=>r.guess));if(!c.length)throw Error('矛盾反馈');if(c.length===1)return {guess:c[0],count:1,algorithm:'唯一候选',probes:1};if(!h.length)return {guess:123,count:c.length,algorithm:'首轮对称性（精确）',probes:1};const isCandidate=new Set(c);const exact=c.length<=350;const pool=exact?ALL:[...new Set([...sample(c,320),...sample(ALL,192)])];let best=-1,score=-Infinity,worst=Infinity,probes=0;for(const g of pool){if(used.has(g))continue;if(probes&&probes%24===0)yield;
+ probes++;const buckets=[0,0,0,0,0];for(const n of c)buckets[hit(n,g)]++;let entropy=0;for(const b of buckets)if(b){const p=b/c.length;entropy-=p*Math.log2(p)}const w=Math.max(...buckets);if(entropy>score+1e-12||(Math.abs(entropy-score)<=1e-12&&(w<worst||(w===worst&&isCandidate.has(g)&&!isCandidate.has(best))))){best=g;score=entropy;worst=w;}}if(best<0)best=c.find(x=>!used.has(x));return {guess:best,count:c.length,algorithm:exact?'全空间信息熵 + 最小最大桶':'采样探针信息熵 + 最小最大桶',probes,entropy:score,worst};}
+ function choose(h){
+   const evaluation=evaluateGuesses(h);
+   let step=evaluation.next();
+   while(!step.done)step=evaluation.next();
+   return step.value;
+ }
+ return {ALL,fmt,valid,hit,filter,candidates,choose,evaluateGuesses};})();
+/* CORE_END */
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='digit-duel.v1',now=()=>new Date().toISOString();let store,storageOK=true,worker=null,workerURL=null,workerTimer=null,job=0,busy=false,tab='game';
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(v.version===1&&Array.isArray(v.games))return v;throw Error('未知存档版本');}}catch(e){storageOK=false;$('globalNotice').textContent='无法读取本地存档；为避免覆盖旧数据，本次仅使用内存，导出后请检查浏览器存储。';}return {version:1,theme:'auto',current:null,games:[]};}
+store=load();let g=store.games.find(x=>x.id===store.current);function save(){if(!storageOK)return;try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){storageOK=false;$('globalNotice').textContent='存储写入失败，本次后续进度仅在内存中；请及时导出日志。';}}
+function uid(){return globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`;}
+function secret(){if(globalThis.crypto?.getRandomValues){let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=4294960000);return x%10000;}return Math.floor(Math.random()*10000);}
+function log(type,data={}){g.events.push({seq:g.events.length+1,time:now(),round:g.rounds.length||1,type,...data});}
+function history(rounds=g.rounds){return rounds.filter(r=>r.computer?.feedback!==undefined).map(r=>({guess:r.computer.guess,feedback:r.computer.feedback}));}
+function currentCount(){return Core.candidates(history()).length;}
+function stopWorker(){
+  clearTimeout(workerTimer);
+  workerTimer=null;
+  if(worker){worker.terminate();worker=null;}
+  if(workerURL){URL.revokeObjectURL(workerURL);workerURL=null;}
+}
+function cancel(){job++;busy=false;stopWorker();}
+function start(){cancel();if(g&&g.phase!=='end'){g.phase='end';g.outcome='abandoned';g.endedAt=now();log('abandon',{actor:'player',computerAnswer:Core.fmt(g.computerSecret),playerAnswer:null});}g={id:uid(),startedAt:now(),endedAt:null,mode:'manual',computerSecret:secret(),playerSecret:null,phase:'player',outcome:null,verified:null,rounds:[],events:[],notice:''};store.games.push(g);store.current=g.id;log('start',{actor:'system',candidateCount:10000});save();render();}
+function finish(outcome){g.phase='end';g.outcome=outcome;g.endedAt=now();g.notice='';log('finish',{actor:'system',outcome,computerAnswer:Core.fmt(g.computerSecret),playerAnswer:null});save();render();}
+function submitPlayer(s){if(g.phase!=='player'||!Core.valid(s))return;g.notice='';let n=Number(s),f=Core.hit(n,g.computerSecret);const r={number:g.rounds.length+1,player:{guess:n,feedback:f,time:now()}};g.rounds.push(r);log('guess',{actor:'player',guess:s,feedback:f,candidatesBefore:currentCount(),candidatesAfter:currentCount()});if(f===4){finish('player');return;}g.phase='thinking';save();render();think();}
+function think(){
+  if(g.phase!=='thinking')return;
+  cancel();
+  const id=job,gameId=g.id,h=history();
+  const isCurrent=()=>id===job&&g.id===gameId&&g.phase==='thinking';
+  busy=true;
+  log('think_start',{actor:'computer',candidatesBefore:Core.candidates(h).length});
+  save();
+  render();
+
+  function complete(result){
+    if(!isCurrent())return;
+    cancel();
+    const round=g.rounds[g.rounds.length-1];
+    round.computer={...result,time:now()};
+    g.phase='feedback';
+    g.notice='';
+    log('guess',{actor:'computer',guess:Core.fmt(result.guess),feedback:null,
+      candidatesBefore:result.count,candidatesAfter:null,algorithm:result.algorithm,
+      ms:result.ms,probes:result.probes,entropy:result.entropy??null,worstBucket:result.worst??null});
+    save();
+    render();
+  }
+
+  function computeLocally(){
+    if(!isCurrent())return;
+    stopWorker();
+    const evaluation=Core.evaluateGuesses(h);
+    let ms=0;
+    function advance(){
+      if(!isCurrent())return;
+      let step;
+      try{
+        const began=performance.now();
+        step=evaluation.next();
+        ms+=performance.now()-began;
+      }catch(error){
+        fail(String(error));
+        return;
+      }
+      if(step.done)complete({...step.value,ms});
+      else setTimeout(advance,0);
+    }
+    setTimeout(advance,0);
+  }
+
+  const source=$('core').textContent+'\nself.onmessage=e=>{try{const t=performance.now();const result=Core.choose(e.data.history);self.postMessage({result:{...result,ms:performance.now()-t}})}catch(err){self.postMessage({error:String(err)})}};';
+  try{
+    workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+    worker=new Worker(workerURL);
+    worker.onmessage=e=>{
+      if(!isCurrent())return;
+      if(e.data.error)computeLocally();
+      else complete(e.data.result);
+    };
+    worker.onerror=e=>{e.preventDefault();computeLocally();};
+    workerTimer=setTimeout(computeLocally,4000);
+    worker.postMessage({history:h});
+  }catch(error){
+    computeLocally();
+  }
+}
+function fail(message){cancel();g.notice=message+'。请重试或撤销本轮。';log('worker_error',{actor:'system',message});save();render();}
+function feedback(f){if(g.phase!=='feedback'||!Number.isInteger(f)||f<0||f>4)return;const r=g.rounds[g.rounds.length-1],before=Core.candidates(history()),after=Core.filter(before,r.computer.guess,f);if(!after.length){g.notice='该反馈与历史反馈矛盾，候选变为 0。请重新选择，或修改历史反馈。';log('contradiction',{actor:'player',guess:Core.fmt(r.computer.guess),feedback:f,candidatesBefore:before.length,candidatesAfter:0});save();render();return;}Object.assign(r.computer,{feedback:f,feedbackTime:now(),before:before.length,after:after.length});g.notice='';log('feedback',{actor:'player',guess:Core.fmt(r.computer.guess),feedback:f,candidatesBefore:before.length,candidatesAfter:after.length,algorithm:r.computer.algorithm,ms:r.computer.ms});if(f===4){finish('computer');return;}g.phase='player';save();render();}
+function reopen(){g.outcome=null;g.endedAt=null;g.verified=null;g.playerSecret=null;g.notice='';}
+function undo(){if(!g.rounds.length||g.phase==='end')return;cancel();const removed=g.rounds.pop();log('undo',{actor:'player',round:removed.number,removed,candidatesAfter:currentCount()});reopen();g.phase='player';save();render();}
+function edit(i,f){if(g.phase==='end'||!Number.isInteger(f)||f<0||f>4)return false;const r=g.rounds[i];if(!r?.computer||r.computer.feedback===undefined)return false;const before=Core.candidates(history(g.rounds.slice(0,i))),after=Core.filter(before,r.computer.guess,f);if(!after.length){g.notice='修改后的反馈仍与此前记录矛盾。请修改更早的回合。';log('edit_rejected',{actor:'player',round:i+1,guess:Core.fmt(r.computer.guess),feedback:f,candidatesBefore:before.length,candidatesAfter:0});save();render();return false;}cancel();const previous=r.computer.feedback,removed=g.rounds.splice(i+1);Object.assign(r.computer,{feedback:f,feedbackTime:now(),before:before.length,after:after.length});log('edit_feedback',{actor:'player',round:i+1,guess:Core.fmt(r.computer.guess),previous,feedback:f,candidatesBefore:before.length,candidatesAfter:after.length,removed});reopen();if(f===4)finish('computer');else{g.phase='player';save();render();}return true;}
+function verify(s){if(g.phase!=='end'||g.outcome==='abandoned'||g.verified!==null||!Core.valid(s))return;g.playerSecret=Number(s);const mismatches=g.rounds.filter(r=>r.computer?.feedback!==undefined&&Core.hit(r.computer.guess,g.playerSecret)!==r.computer.feedback).map(r=>({round:r.number,guess:Core.fmt(r.computer.guess),reported:r.computer.feedback,actual:Core.hit(r.computer.guess,g.playerSecret)}));g.verified=mismatches.length===0;g.mismatches=mismatches;g.verifiedAt=now();log('verify',{actor:'player',playerAnswer:s,computerAnswer:Core.fmt(g.computerSecret),verified:g.verified,mismatches,outcome:g.outcome});save();render();}
+function safeGame(x){const ended=x.phase==='end';const clean={id:x.id,mode:x.mode,startedAt:x.startedAt,endedAt:x.endedAt,phase:x.phase,outcome:x.outcome,verified:x.verified,verifiedAt:x.verifiedAt??null,rounds:x.rounds.map(r=>({...r,player:{...r.player,guess:Core.fmt(r.player.guess)},...(r.computer?{computer:{...r.computer,guess:Core.fmt(r.computer.guess)}}:{})})),events:x.events.map(e=>{if(ended)return e;const {computerAnswer,playerAnswer,...rest}=e;return rest;})};if(ended){clean.computerAnswer=Core.fmt(x.computerSecret);clean.playerAnswer=x.playerSecret===null?null:Core.fmt(x.playerSecret);clean.mismatches=x.mismatches??[];}return clean;}
+function download(x,format){const data=safeGame(x);let content,mime;if(format==='json'){content=JSON.stringify(data,null,2);mime='application/json';}else if(format==='csv'){const cols=['gameId','startedAt','endedAt','outcome','verified','computerAnswer','playerAnswer','seq','time','round','actor','type','guess','feedback','candidatesBefore','candidatesAfter','algorithm','ms','details'];const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';content='\ufeff'+cols.join(',')+'\r\n'+data.events.map(e=>cols.map(k=>quote(k==='gameId'?data.id:k==='details'?JSON.stringify(e):['startedAt','endedAt','outcome','verified','computerAnswer','playerAnswer'].includes(k)?data[k]:e[k])).join(',')).join('\r\n');mime='text/csv';}else{content='四位数字人机对抗日志\n'+JSON.stringify({...data,events:undefined},null,2)+'\n\n'+data.events.map(e=>JSON.stringify(e)).join('\n');mime='text/plain';}const url=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`digit-duel-${x.id}.${format}`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportButtons(node,x){node.replaceChildren();for(const f of ['json','csv','txt']){const b=document.createElement('button');b.textContent=f.toUpperCase();b.onclick=()=>download(x,f);node.append(b);}}
+const set=(id,text)=>$(id).textContent=text;const formatMS=n=>n===undefined?'—':`${n.toFixed(2)} ms`;const outcomes={player:'玩家获胜',computer:'电脑获胜',abandoned:'已放弃'};
+function render(){if(!g)return;const r=g.rounds[g.rounds.length-1],c=r?.computer;set('round',g.phase==='player'?g.rounds.length+1:Math.max(1,g.rounds.length));set('count',currentCount());set('elapsed',g.phase==='thinking'?'计算中':formatMS(c?.ms));set('status',g.notice||({player:'轮到你猜电脑的数字。',thinking:busy?'电脑正在推理…':'推理尚未完成。',feedback:'轮到你反馈电脑猜中了几位。',end:outcomes[g.outcome]})[g.phase]);$('status').className=g.notice?'notice':'';$('submitGuess').disabled=g.phase!=='player';$('guess').disabled=g.phase!=='player';$('undo').disabled=!g.rounds.length||g.phase==='end';set('playerResult',r?`上一猜：${Core.fmt(r.player.guess)}，正确 ${r.player.feedback} 位`:'猜电脑的秘密数字。');set('computerGuess',g.phase==='thinking'?'····':c?Core.fmt(c.guess):'----');for(const b of $('feedback').querySelectorAll('button'))b.disabled=g.phase!=='feedback';set('feedbackLabel',g.phase==='feedback'?'有几位数字与位置同时正确？':'只反馈正确位数，不透露具体位置。');if(g.phase==='thinking'&&!busy){const b=document.createElement('button');b.textContent='重试推理';b.onclick=think;$('status').append(' ',b);}
+ $('ending').hidden=g.phase!=='end';if(g.phase==='end'){set('winner',outcomes[g.outcome]??'已结束');set('answers',`电脑答案：${Core.fmt(g.computerSecret)}　玩家答案：${g.playerSecret===null?'待复核':Core.fmt(g.playerSecret)}`);$('verifyForm').hidden=g.verified!==null||g.outcome==='abandoned';set('verification',g.verified===true?'全部反馈复核通过，计入战绩。':g.verified===false?'复核不通过，不计入正式胜率。错误回合：'+g.mismatches.map(x=>`${x.round}（反馈 ${x.reported}，实际 ${x.actual}）`).join('、'):g.outcome==='abandoned'?'本局已放弃。':'结果暂未复核。');}
+ const rows=$('rows');rows.replaceChildren();for(const r of g.rounds){const tr=document.createElement('tr'),c=r.computer;for(const v of [r.number,Core.fmt(r.player.guess),r.player.feedback,c?Core.fmt(c.guess):'—',c?.feedback??'—',c?.after??'—',formatMS(c?.ms)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}const td=document.createElement('td');if(c?.feedback!==undefined&&g.phase!=='end'){const b=document.createElement('button');b.textContent='修改';b.onclick=()=>{const s=prompt('输入新的正确位数（0–4）。此操作回退后续回合。',String(c.feedback));if(s!==null&&/^[0-4]$/.test(s)&&Number(s)!==c.feedback)edit(r.number-1,Number(s));};td.append(b);}tr.append(td);rows.append(tr);}exportButtons($('exports'),g);if(tab==='history')renderHistory();}
+function renderHistory(){const completed=store.games.filter(x=>x.verified===true&&(x.outcome==='player'||x.outcome==='computer'));const player=completed.map(x=>x.rounds.length),comp=completed.map(x=>x.rounds.filter(r=>r.computer).length),times=completed.flatMap(x=>x.rounds.filter(r=>r.computer).map(r=>r.computer.ms));const avg=a=>a.length?(a.reduce((s,v)=>s+v,0)/a.length).toFixed(2):'—',min=a=>a.length?Math.min(...a):'—',rate=o=>completed.length?(100*completed.filter(x=>x.outcome===o).length/completed.length).toFixed(1)+'%':'—';const stats=$('stats');stats.replaceChildren();for(const [label,value] of [['总开局',store.games.length],['有效完成',completed.length],['玩家胜率',rate('player')],['电脑胜率',rate('computer')],['玩家平均/最少猜测',`${avg(player)} / ${min(player)}`],['电脑平均/最少猜测',`${avg(comp)} / ${min(comp)}`],['平均推理耗时',times.length?avg(times)+' ms':'—']]){const div=document.createElement('div');div.className='metric';div.append(label);const strong=document.createElement('strong');strong.textContent=value;div.append(strong);stats.append(div);}const node=$('history');node.replaceChildren();for(const x of store.games.slice().reverse()){const div=document.createElement('article');div.className='history-item';const p=document.createElement('p');p.textContent=`${new Date(x.startedAt).toLocaleString()} · ${outcomes[x.outcome]??'进行中'} · ${x.verified===true?'已复核':x.verified===false?'复核失败':'未复核'} · ${x.rounds.length} 回合`;const info=document.createElement('small');info.textContent=x.id;const buttons=document.createElement('div');buttons.className='row';exportButtons(buttons,x);div.append(p,info,buttons);node.append(div);}}
+function showTab(t){tab=t;$('gamePage').hidden=t!=='game';$('historyPage').hidden=t!=='history';$('tabGame').setAttribute('aria-pressed',String(t==='game'));$('tabHistory').setAttribute('aria-pressed',String(t==='history'));if(t==='history')renderHistory();}
+function theme(){document.documentElement.dataset.theme=store.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):store.theme;set('theme',document.documentElement.dataset.theme==='dark'?'浅色模式':'深色模式');}
+$('theme').onclick=()=>{store.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();theme();};$('tabGame').onclick=()=>showTab('game');$('tabHistory').onclick=()=>showTab('history');$('restart').onclick=()=>{if(g.phase==='end'||confirm('结束当前局并开始新游戏？'))start();};$('undo').onclick=undo;$('guessForm').onsubmit=e=>{e.preventDefault();submitPlayer($('guess').value);$('guess').value='';};$('feedback').onclick=e=>{const f=e.target.dataset.feedback;if(f!==undefined)feedback(Number(f));};$('verifyForm').onsubmit=e=>{e.preventDefault();verify($('reveal').value);$('reveal').value='';};window.addEventListener('storage',e=>{if(e.key===KEY){storageOK=false;cancel();$('globalNotice').textContent='检测到另一个标签页修改存档。本页已暂停持久化，请刷新后继续；当前页可导出日志。';render();}});theme();if(!g)start();else{if(g.phase!=='end'){log('restore',{actor:'system',phase:g.phase,candidateCount:currentCount()});save();}render();if(g.phase==='thinking')think();}
+</script></body></html>

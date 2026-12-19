@@ -1,0 +1,13 @@
+{
+    "name":  "seasons-together",
+    "productName":  "四季同行",
+    "version":  "2.0.0",
+    "type":  "module",
+    "main":  "desktop/main.cjs",
+    "seasonsEdition":  "online",
+    "seasonsBuild":  "dev",
+    "scripts":  {
+                    "start:server":  "node server.js",
+                    "start:demo":  "node server.js --build=demo"
+                }
+}

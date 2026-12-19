@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>MusicPortrait</AssemblyName><RuntimeFrameworkVersion>8.0.20</RuntimeFrameworkVersion>
+    <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
+    <FusionDir>$(MSBuildProjectDirectory)/../../outputs/AppleMusic竖屏歌词/LyricifyFusion/App</FusionDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Fonts/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Reference Include="NAudio.Core"><HintPath>$(FusionDir)/NAudio.Core.dll</HintPath></Reference>
+    <Reference Include="NAudio.Wasapi"><HintPath>$(FusionDir)/NAudio.Wasapi.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Windows.SDK.NET"><HintPath>$(FusionDir)/Microsoft.Windows.SDK.NET.dll</HintPath></Reference>
+    <Reference Include="WinRT.Runtime"><HintPath>$(FusionDir)/WinRT.Runtime.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Data.Sqlite"><HintPath>$(FusionDir)/Microsoft.Data.Sqlite.dll</HintPath></Reference>
+    <Reference Include="SQLitePCLRaw.core"><HintPath>$(FusionDir)/SQLitePCLRaw.core.dll</HintPath></Reference>
+    <Reference Include="SQLitePCLRaw.batteries_v2"><HintPath>$(FusionDir)/SQLitePCLRaw.batteries_v2.dll</HintPath></Reference>
+    <Reference Include="SQLitePCLRaw.provider.e_sqlite3"><HintPath>$(FusionDir)/SQLitePCLRaw.provider.e_sqlite3.dll</HintPath></Reference>
+    <Reference Include="Lyricify.Lyrics.Helper"><HintPath>$(FusionDir)/Lyricify.Lyrics.Helper.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(FusionDir)/Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="ChineseConverter"><HintPath>$(FusionDir)/ChineseConverter.dll</HintPath></Reference>
+    <Content Include="$(FusionDir)/runtimes/win-x64/native/e_sqlite3.dll" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

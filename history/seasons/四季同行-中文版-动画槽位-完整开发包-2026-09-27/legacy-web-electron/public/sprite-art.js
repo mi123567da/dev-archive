@@ -1,0 +1,108 @@
+// Runtime atlas slicing keeps the generated masters intact. Alpha bounds are read, not painted over.
+const heroes=new Map(),monsters=new Map(),pets=new Map(),scenery=new Map(),ui=new Map(),heroAnimations=new Map(),projectiles=new Map();
+const ids=['shade','bloom','gale'],seasons=['spring','summer','autumn','winter'];
+export function alphaBounds(data,width,height){let left=width,top=height,right=-1,bottom=-1;for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(data[(y*width+x)*4+3]>=32){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);}return right<0?null:{x:left,y:top,width:right-left+1,height:bottom-top+1};}
+export function horizontalFacingScale(facingX,sourceFacing='right'){
+ const facesRight=Number.isFinite(facingX)?facingX>=0:true;
+ return (sourceFacing==='right')===facesRight?1:-1;
+}
+async function atlas(url,columns,rows,keys,target,maxHeight,bands=null){
+ const image=new Image();image.src=url;await image.decode();const cellW=Math.floor(image.width/columns),cellH=Math.floor(image.height/rows);
+ const read=document.createElement('canvas');read.width=cellW;read.height=image.height;const c=read.getContext('2d',{willReadFrequently:true});
+ for(let i=0;i<keys.length;i++){const row=Math.floor(i/columns),x=i%columns*cellW,y=bands?Math.round(image.height*bands[row]):row*cellH,h=bands?Math.round(image.height*bands[row+1])-y:cellH;c.clearRect(0,0,cellW,h);c.drawImage(image,x,y,cellW,h,0,0,cellW,h);const b=alphaBounds(c.getImageData(0,0,cellW,h).data,cellW,h);if(!b)continue;
+  let dataUrl=null;
+  if(target===heroes){const portrait=document.createElement('canvas');portrait.height=maxHeight;portrait.width=Math.ceil(b.width/b.height*maxHeight);portrait.getContext('2d').drawImage(image,x+b.x,y+b.y,b.width,b.height,0,0,portrait.width,portrait.height);dataUrl=portrait.toDataURL('image/png');portrait.width=portrait.height=0;}
+  // All actors from a category share one decoded atlas texture. The source crop
+  // avoids dozens of GPU texture switches in crowded battles.
+  target.set(keys[i],{image,crop:[x+b.x,y+b.y,b.width,b.height],dataUrl});
+ }
+ read.width=read.height=0;
+}
+async function loadCombatArt(){
+ try{
+  const response=await fetch('/assets/animations/manifest.json');
+  if(!response.ok)return;
+  const manifest=await response.json(),base=new URL('/assets/animations/',location.href);
+  const loadFrame=async(frame,{keepCanvas=false}={})=>{
+   if(!frame?.src)return null;
+   const image=new Image();image.src=new URL(frame.src,base).href;await image.decode();
+   if(keepCanvas)return{image,crop:[0,0,image.width,image.height],durationMs:Math.max(1,Number(frame.durationMs)||100)};
+   const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0);
+   const crop=alphaBounds(context.getImageData(0,0,image.width,image.height).data,image.width,image.height);canvas.width=canvas.height=0;
+   return crop?{image,crop:[crop.x,crop.y,crop.width,crop.height],durationMs:Math.max(1,Number(frame.durationMs)||100)}:null;
+  };
+  const entries=Object.entries(manifest.animations||{});
+  await Promise.allSettled(entries.map(async([key,definition])=>{
+   const frames=await Promise.all((definition?.frames||[]).map(frame=>loadFrame(frame,{keepCanvas:true})));
+   if(frames.length&&frames.every(Boolean))heroAnimations.set(key,{frames,loop:definition.loop===true,anchor:definition.anchor||{point:'bottom-center',x:64,y:112},facing:definition.facing||'left',height:Math.max(1,Number(definition.height)||82),releaseFrameIndex:definition.releaseFrameIndex??null,durationMs:frames.reduce((sum,frame)=>sum+frame.durationMs,0)});
+  }));
+  await Promise.allSettled(Object.entries(manifest.projectiles||{}).map(async([key,definition])=>{const frame=await loadFrame(definition);if(frame)projectiles.set(key,{...frame,facing:definition.facing||'right'});}));
+ }catch(error){console.warn('战斗动作素材加载失败，使用原有角色绘制',error?.message);}
+}
+export async function loadRedrawnArt(){
+ // Pre-raster near the largest on-screen size. Repeatedly shrinking 320px sources
+ // for dozens of 40–90px actors overloaded Chromium's GPU raster queue.
+ const smallFrames=seasons.flatMap(season=>Array.from({length:4},(_,frame)=>`grunt-${season}-${frame}`));
+ const companionDogFrames=Array.from({length:4},(_,frame)=>`dog-${frame}`),spiritFrames=Array.from({length:4},(_,frame)=>`spirit-${frame}`);
+ const results=await Promise.allSettled([atlas('/assets/heroes-redrawn.png',3,1,ids,heroes,128),atlas('/assets/hero-blade.png',1,1,['blade'],heroes,128),atlas('/assets/exploration-monuments.png',4,1,seasons.map(season=>`monument-${season}`),scenery,220),atlas('/assets/monsters-redrawn.png',4,3,['grunt','ranged','boss'].flatMap(k=>seasons.map(s=>`${k}-${s}`)),monsters,160,[0,.285,.575,1]),atlas('/assets/small-monster-frames.png',4,4,smallFrames,monsters,128),atlas('/assets/final-boss-frames.png',4,1,seasons.map(season=>`boss-final-${season}`),monsters,220),atlas('/assets/dragon-frames.png',4,1,['dragon-0','dragon-1','dragon-2','dragon-3'],pets,96),atlas('/assets/companion-dog-frames.png',4,1,companionDogFrames,pets,96),atlas('/assets/wind-spirit-frames.png',4,1,spiritFrames,pets,96),atlas('/assets/camp-landmark.png',1,1,['camp'],scenery,256),atlas('/assets/ui-icons.png',5,1,['camp','signal','menu','shop','forge'],ui,64)]);
+ for(const result of results)if(result.status==='rejected')console.warn('新版美术加载失败，沿用内置绘制',result.reason?.message);
+ try{
+  await atlas('/assets/shade-archer-static-v1/shade-archer-128-v1.png',1,1,['shade'],heroes,128);
+  const shade=heroes.get('shade');if(shade)heroes.set('shade',{...shade,facing:'right'});
+ }catch(error){console.warn('影的静态弓手图加载失败，沿用原有角色图',error?.message);}
+ await loadCombatArt();
+ return {heroes:heroes.size,monsters:monsters.size,pets:pets.size,scenery:scenery.size,ui:ui.size};
+}
+export function heroArt(id){return heroes.get(id);}
+export function heroActionArt(key,elapsedMs=0,{reducedMotion=false}={}){
+ const animation=heroAnimations.get(key);if(!animation)return null;
+ const rawElapsed=Math.max(0,Number(elapsedMs)||0);if(rawElapsed>=animation.durationMs&&!animation.loop)return null;
+ const elapsed=animation.loop?rawElapsed%animation.durationMs:rawElapsed;
+ let time=reducedMotion?0:elapsed;for(const frame of animation.frames){if(time<frame.durationMs)return {...frame,facing:animation.facing,anchor:animation.anchor,height:animation.height,durationMs:animation.durationMs,releaseFrameIndex:animation.releaseFrameIndex};time-=frame.durationMs;}
+ return null;
+}
+export function projectileArt(key){return projectiles.get(key)||null;}
+export function explorationArt(season){return scenery.get(`monument-${season}`);}
+export function campArt(){return scenery.get('camp');}
+export function uiArt(id){return ui.get(id);}
+export function petArt(kind,frame=0){return pets.get(`${kind}-${frame}`);}
+export function monsterArchetype(kind){
+ if(['boss','mini','tank','warden','charger','special'].includes(kind))return 'boss';
+ if(['ranged','hexer','summoner','laser','venom'].includes(kind))return 'ranged';
+ if(['grunt','fast','bomber','minion'].includes(kind))return 'grunt';
+ return 'grunt';
+}
+export function enemyVisualHeight(enemy){
+ const heights={minion:34,fast:36,grunt:38,bomber:40,ranged:44,hexer:46,venom:46,charger:54,special:56,laser:56,tank:58,warden:58,summoner:60,mini:110,boss:170};
+ const base=enemy.fieldBoss?112:(heights[enemy.kind]||38),tier=Number.isInteger(enemy.tier)?Math.max(0,Math.min(2,enemy.tier)):1;
+ const boss=enemy.kind==='boss'||enemy.kind==='mini'||enemy.fieldBoss;
+ const scales=boss?[.94,1,1.06]:[.85,1,1.2];
+ return Math.round(base*scales[tier]);
+}
+export function spriteFrame(entity,time,speed=7){
+ const moving=entity.moving!==false,offset=((entity.x||0)+(entity.y||0))*.012;
+ const frame=moving?Math.floor((time*speed+offset)%4):Math.floor((time*2.2+offset)%2)*2;
+ return {frame,bob:[0,-2.2,0,-1.1][frame],tilt:[-.018,.012,.018,-.01][frame]};
+}
+export function monsterSpriteKey(enemy,walkFrame=0){
+ const type=monsterArchetype(enemy.kind),frame=enemy.attacking?3:walkFrame;
+ if(enemy.kind==='boss')return `boss-final-${enemy.season}`;
+ if(type==='grunt'||(type==='boss'&&enemy.season==='winter'))return `grunt-${enemy.season}-${frame}`;
+ return `${type}-${enemy.season}`;
+}
+export function drawPetArt(ctx,p,time,{reducedMotion=false}={}){
+ if(!['dragon','dog','spirit'].includes(p.kind)||!pets.size)return false;
+ const attackThreshold={dragon:.82,dog:.54,spirit:.62}[p.kind],attacking=(p.cooldown||0)>attackThreshold,phase=reducedMotion?{frame:0,bob:0,tilt:0}:spriteFrame(p,time,p.kind==='dog'?9:p.kind==='spirit'?7:8);
+ const walkFrame=[0,1,0,2][phase.frame]??0,item=pets.get(`${p.kind}-${attacking?3:walkFrame}`)||pets.get(`${p.kind}-0`);
+ if(!item)return false;
+ const height=p.kind==='dog'?46:p.kind==='spirit'?48:52,width=item.crop[2]/item.crop[3]*height,facing=horizontalFacingScale(Math.cos(Number.isFinite(p.angle)?p.angle:0),'right');
+ ctx.save();ctx.translate(0,phase.bob+(p.kind==='dog'?-8:p.kind==='spirit'?-11:-16));ctx.rotate(phase.tilt);ctx.scale(facing,1);ctx.drawImage(item.image,...item.crop,-width/2,-height/2,width,height);ctx.restore();
+ return true;
+}
+export function drawMonsterArt(ctx,e,t,{reducedMotion=false}={}){
+ const type=monsterArchetype(e.kind),phase=reducedMotion?{frame:0,bob:0,tilt:0}:spriteFrame(e,t,type==='boss'?3.5:6.5),walkFrame=[0,1,0,2][phase.frame]??0;
+ const sprite=monsters.get(monsterSpriteKey(e,walkFrame));if(!sprite)return false;
+ const r=e.radius||16,height=enemyVisualHeight(e),width=sprite.crop[2]/sprite.crop[3]*height;
+ const facing=horizontalFacingScale(Math.cos(Number.isFinite(e.angle)?e.angle:0),'right');
+ ctx.save();const breathe=reducedMotion?0:Math.sin(t*3.5+(e.x||0)*.015)*.012;ctx.translate(0,phase.bob);ctx.rotate(phase.tilt);ctx.scale(facing*(1+breathe),1-breathe*.6);ctx.drawImage(sprite.image,...sprite.crop,-width/2,-height+r*.65,width,height);ctx.restore();return true;
+}
