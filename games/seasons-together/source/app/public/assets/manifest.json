@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "heroes": {
+    "shade": {
+      "src": "/assets/hero-shade.png",
+      "reference": "/assets/hero-shade-reference.jpg",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "bounds": {
+        "x": 344,
+        "y": 6,
+        "width": 607,
+        "height": 1244
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "bloom": {
+      "src": "/assets/hero-bloom.png",
+      "reference": "/assets/hero-bloom-reference.jpg",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "bounds": {
+        "x": 190,
+        "y": 32,
+        "width": 926,
+        "height": 1199
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "gale": {
+      "src": "/assets/hero-gale.png",
+      "width": 752,
+      "height": 1340,
+      "alpha": true,
+      "bounds": {
+        "x": 74,
+        "y": 28,
+        "width": 647,
+        "height": 1240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "blade": {
+      "src": "/assets/hero-blade.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "anchor": {"x": 0.5, "y": 1},
+      "origin": "OpenAI image generation, original asset, 2026-09-22"
+    }
+  },
+  "selectionPortraits": {"src":"/assets/hero-portraits.png","columns":4,"origin":"OpenAI image generation, original asset, 2026-09-22"},
+  "explorationMonuments": {"src":"/assets/exploration-monuments.png","columns":4,"origin":"OpenAI image generation, original asset, 2026-09-22"},
+  "monsters": null
+}

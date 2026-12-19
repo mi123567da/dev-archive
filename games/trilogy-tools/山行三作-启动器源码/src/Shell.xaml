@@ -1,0 +1,154 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="山行三作" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="#091623" FontFamily="Microsoft YaHei UI, Microsoft YaHei, SimHei" Foreground="#EBF3F5"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal"
+        AutomationProperties.AutomationId="CollectionWindow" KeyboardNavigation.TabNavigation="Cycle">
+ <Window.Resources>
+  <FontFamily x:Key="TitleFont">KaiTi, STKaiti, SimSun</FontFamily>
+  <LinearGradientBrush x:Key="Gold" StartPoint="0,0" EndPoint=".85,1">
+   <GradientStop Color="#FFF0BF" Offset="0"/><GradientStop Color="#F2D08A" Offset=".56"/><GradientStop Color="#E5B979" Offset="1"/>
+  </LinearGradientBrush>
+  <Style x:Key="FocusFrame">
+   <Setter Property="Control.Template">
+    <Setter.Value><ControlTemplate><Rectangle Margin="-3" Stroke="#FFF6CB" StrokeThickness="2" StrokeDashArray="3 2" RadiusX="2" RadiusY="2"/></ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#D3E1EB"/>
+   <Setter Property="FontSize" Value="17"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="FocusVisualStyle" Value="{StaticResource FocusFrame}"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Grid>
+      <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="3"/>
+      <Border x:Name="Wash" CornerRadius="3"/>
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Wash" Property="Background" Value="#28FFF0C4"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Wash" Property="Background" Value="#33000000"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,0,14"/>
+   <Setter Property="Height" Value="103"/><Setter Property="Foreground" Value="#E0EBF2"/>
+   <Setter Property="FocusVisualStyle" Value="{StaticResource FocusFrame}"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="RadioButton">
+     <Grid Background="Transparent">
+      <Border x:Name="Selected" Opacity="0" BorderThickness="1,1,0,1">
+       <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#50396575" Offset="0"/><GradientStop Color="#342D5368" Offset=".8"/><GradientStop Color="#002D5368" Offset="1"/></LinearGradientBrush></Border.Background>
+       <Border.BorderBrush><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#BAE0C486" Offset="0"/><GradientStop Color="#00E0C486" Offset="1"/></LinearGradientBrush></Border.BorderBrush>
+      </Border>
+      <Border x:Name="Hover" Background="#1723A7CC" Opacity="0"/>
+      <Grid Width="47" Height="47" HorizontalAlignment="Left" Margin="15,0,0,0">
+       <Path Name="Seal" Data="M23.5,1 L46,23.5 23.5,46 1,23.5Z" Stroke="#618298" StrokeThickness="1.1"/>
+       <TextBlock x:Name="Number" Text="{TemplateBinding Tag}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="20" FontFamily="{StaticResource TitleFont}" Foreground="#B7C9D4"/>
+      </Grid>
+      <ContentPresenter Margin="82,0,28,0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Path x:Name="Pointer" Margin="0,0,17,0" HorizontalAlignment="Right" VerticalAlignment="Center" Data="M0 0 L7 8 0 16 13 8Z" Fill="#F9D592" Visibility="Collapsed"/>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" TargetName="Hover" Value="1"/></Trigger>
+      <Trigger Property="IsChecked" Value="True">
+       <Setter TargetName="Selected" Property="Opacity" Value="1"/><Setter TargetName="Pointer" Property="Visibility" Value="Visible"/>
+       <Setter TargetName="Seal" Property="Stroke" Value="#F9D798"/><Setter TargetName="Seal" Property="Fill" Value="#243747"/>
+       <Setter TargetName="Number" Property="Foreground" Value="#FFDFA0"/><Setter Property="Foreground" Value="#FFE3A8"/>
+      </Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Category" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#B8CDDA"/><Setter Property="FontSize" Value="16"/><Setter Property="Margin" Value="0,6,0,0"/>
+  </Style>
+ </Window.Resources>
+ <Border BorderBrush="#426275" BorderThickness="1" Background="#0B1929" ClipToBounds="True">
+  <Grid>
+   <Grid.Background><RadialGradientBrush GradientOrigin=".14,.77" Center=".14,.77" RadiusX=".88" RadiusY=".92"><GradientStop Color="#1D394F" Offset="0"/><GradientStop Color="#10263A" Offset=".46"/><GradientStop Color="#091726" Offset="1"/></RadialGradientBrush></Grid.Background>
+   <Viewbox Stretch="Uniform" VerticalAlignment="Bottom" HorizontalAlignment="Left" IsHitTestVisible="False">
+    <Grid x:Name="Hills" Width="1160" Height="676" ClipToBounds="True"/>
+   </Viewbox>
+   <Border IsHitTestVisible="False">
+    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00091726" Offset=".80"/><GradientStop Color="#D2091726" Offset="1"/></LinearGradientBrush></Border.Background>
+   </Border>
+   <Viewbox x:Name="Zoom" Stretch="Uniform" StretchDirection="Both">
+    <Grid x:Name="Page" Width="1160" Height="676" ClipToBounds="True">
+     <Grid Margin="36,0,36,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="30"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="98"/><RowDefinition Height="446"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,1" Grid.ColumnSpan="2">
+       <Grid Width="54" Height="54" x:Name="Mark" Margin="0,0,13,0"/>
+       <TextBlock Text="山行三作" VerticalAlignment="Center" FontFamily="{StaticResource TitleFont}" Foreground="#FFF0C8" FontWeight="Bold" FontSize="43"/>
+      </StackPanel>
+      <Grid x:Name="Rule" Grid.Column="2" Margin="0,0,30,0">
+       <Path Data="M0 5L5 0 10 5 5 10Z" Fill="#CFB983" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+       <Border Height="1" Margin="12,0,0,0">
+        <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#BFAC79" Offset="0"/><GradientStop Color="#30536A" Offset=".75"/><GradientStop Color="#2B465C" Offset="1"/></LinearGradientBrush></Border.Background>
+       </Border>
+      </Grid>
+      <StackPanel KeyboardNavigation.TabNavigation="Once" x:Name="Games" Grid.Row="1" VerticalAlignment="Top" Margin="0,0,0,0">
+       <RadioButton x:Name="Game0" GroupName="Journey" Tag="壹" AutomationProperties.Name="劈山，横版动作" AutomationProperties.AutomationId="Game0" IsChecked="True" TabIndex="0">
+        <StackPanel><TextBlock Text="劈山" FontFamily="{StaticResource TitleFont}" FontSize="31" FontWeight="Bold"/><TextBlock x:Name="Sub0" Text="横版动作  ·  单人" Style="{StaticResource Category}"/></StackPanel>
+       </RadioButton>
+       <RadioButton x:Name="Game1" GroupName="Journey" Tag="贰" AutomationProperties.Name="四季同行，单人或双人" AutomationProperties.AutomationId="Game1" TabIndex="1">
+        <StackPanel><TextBlock Text="四季同行" FontFamily="{StaticResource TitleFont}" FontSize="31" FontWeight="Bold"/><TextBlock x:Name="Sub1" Text="生存战斗  ·  1–2 人" Style="{StaticResource Category}"/></StackPanel>
+       </RadioButton>
+       <RadioButton x:Name="Game2" GroupName="Journey" Tag="叁" AutomationProperties.Name="云钟山境，山寺探索" AutomationProperties.AutomationId="Game2" TabIndex="2">
+        <StackPanel><TextBlock Text="云钟山境" FontFamily="{StaticResource TitleFont}" FontSize="31" FontWeight="Bold"/><TextBlock x:Name="Sub2" Text="山寺解谜  ·  单人" Style="{StaticResource Category}"/></StackPanel>
+       </RadioButton>
+      </StackPanel>
+      <Grid Grid.Row="1" Grid.Column="2" x:Name="Preview">
+       <Border Margin="2" BorderThickness="1" BorderBrush="#897F64" Background="#050D16" Padding="5">
+        <Grid>
+         <TextBlock x:Name="NoImage" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#C4D3E0" FontSize="20" Text="暂无实机画面"/>
+         <Image x:Name="Still" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.AutomationId="Still"/>
+        </Grid>
+       </Border>
+       <Path Stroke="#FFEAB2" StrokeThickness="2" Data="M0,21 V0 H21" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+       <Path Stroke="#FFEAB2" StrokeThickness="2" Data="M0,21 V0 H21" HorizontalAlignment="Right" VerticalAlignment="Top"><Path.LayoutTransform><ScaleTransform ScaleX="-1"/></Path.LayoutTransform></Path>
+       <Path Stroke="#FFEAB2" StrokeThickness="2" Data="M0,21 V0 H21" HorizontalAlignment="Left" VerticalAlignment="Bottom"><Path.LayoutTransform><ScaleTransform ScaleY="-1"/></Path.LayoutTransform></Path>
+       <Path Stroke="#FFEAB2" StrokeThickness="2" Data="M0,21 V0 H21" HorizontalAlignment="Right" VerticalAlignment="Bottom"><Path.LayoutTransform><ScaleTransform ScaleX="-1" ScaleY="-1"/></Path.LayoutTransform></Path>
+      </Grid>
+      <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Margin="2,0,0,34" x:Name="HelpKeys">
+       <TextBlock Foreground="#CBDCE8" FontSize="16" Text="↑ ↓  选游戏      Enter  开始"/>
+       <TextBlock Foreground="#C1D4E2" FontSize="15" Margin="0,7,0,0" Text="Tab  切换按钮     Esc  退出"/>
+      </StackPanel>
+      <Grid Grid.Row="2" Grid.Column="2" Margin="4,0,4,8">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+        <TextBlock x:Name="Story" AutomationProperties.AutomationId="Story" Foreground="#F8E9C5" FontFamily="{StaticResource TitleFont}" FontSize="25" FontWeight="Bold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Guide" AutomationProperties.AutomationId="Guide" Foreground="#C2D5E3" Margin="0,9,0,0" FontSize="17" TextWrapping="Wrap"/>
+       </StackPanel>
+       <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="Play" AutomationProperties.AutomationId="Play" TabIndex="3" Width="184" Height="59" Background="{StaticResource Gold}" Foreground="#102335" BorderBrush="#FEE2AA" FontSize="21" FontWeight="Bold">
+         <StackPanel Orientation="Horizontal"><Path Data="M0,0 V16 L13,8 Z" Fill="#142C3D" VerticalAlignment="Center" Margin="0,1,12,0"/><TextBlock x:Name="ActionLabel"/></StackPanel>
+        </Button>
+        <Button x:Name="Save" AutomationProperties.AutomationId="Save" TabIndex="4" Width="124" Height="59" Background="#11283A" Foreground="#FCE3AE" BorderBrush="#B9A373" FontSize="19" Margin="12,0,0,0" Content="存档版"/>
+       </StackPanel>
+      </Grid>
+     </Grid>
+    </Grid>
+   </Viewbox>
+   <StackPanel x:Name="Tools" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,9,10,0" Orientation="Horizontal">
+    <Button x:Name="Gallery" TabIndex="5" AutomationProperties.AutomationId="Gallery" AutomationProperties.Name="看游戏" Width="115" Height="35" FontSize="15" Foreground="#F5DBAC">
+     <StackPanel Orientation="Horizontal">
+      <Path Stroke="#EED2A3" StrokeThickness="1.4" Data="M1,1 H19 V15 H1 Z M2,13 L8,7 12,11 15,8 19,12 M14,4 h2 v1 h-2Z" VerticalAlignment="Center" Margin="0,0,9,0"/>
+      <TextBlock Text="看游戏"/>
+     </StackPanel>
+    </Button>
+    <Button x:Name="Minimize" AutomationProperties.AutomationId="Minimize" TabIndex="6" AutomationProperties.Name="最小化" Width="40" Height="35" ToolTip="最小化"><Path Data="M0 6 H13" Stroke="#C7D8E6" StrokeThickness="1.4"/></Button>
+    <Button x:Name="Maximize" AutomationProperties.AutomationId="Maximize" TabIndex="7" AutomationProperties.Name="最大化或还原" Width="40" Height="35" ToolTip="最大化或还原"><Path Data="M0 0 H12 V12 H0 Z" Stroke="#C7D8E6" StrokeThickness="1.3"/></Button>
+    <Button x:Name="Close" AutomationProperties.AutomationId="Close" TabIndex="8" AutomationProperties.Name="关闭" Width="40" Height="35" ToolTip="关闭"><Path Data="M0 0 L12 12 M12 0 L0 12" Stroke="#C7D8E6" StrokeThickness="1.5"/></Button>
+   </StackPanel>
+   <Border x:Name="Notice" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="25" Background="#FF142B3C" BorderBrush="#EAC78B" BorderThickness="1" Padding="24,19" MaxWidth="500">
+    <StackPanel><TextBlock x:Name="NoticeText" Foreground="#F5E9C9" FontSize="17" TextWrapping="Wrap"/>
+     <Button x:Name="Dismiss" AutomationProperties.AutomationId="Dismiss" HorizontalAlignment="Right" Margin="0,18,0,0" Content="知道了" Width="108" Height="40" Foreground="#FFE5AE" BorderBrush="#BAA574"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Border>
+</Window>
