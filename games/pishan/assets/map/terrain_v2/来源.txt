@@ -1,0 +1,20 @@
+本模块复用既有素材，不新增外部图片、付费服务或第三方依赖。
+
+岩壁纹理：res://assets/map/huashan-hd/stone-fill.png
+道路上缘：res://assets/map/huashan-hd/path-strip.png
+原图、背景管理器、人物、道具、剧情和战斗文件保持基线版本。
+
+terrain_profile.tres 是本机 Godot 4.7.2 生成的地形资源。
+输入：res://data/painted_collision.json
+生成器：res://maps/terrain_v2/bake_terrain.gd
+资源记录输入 SHA256。输入不匹配时，模块恢复原地形显示和碰撞。
+
+岩壁先合并原有竖向碎片，再向内圆角，并对长的下沿增加内收弧线。
+实体岩壁的贴图网格与碰撞共用同一组多边形。
+道路保持既有起伏、地标与单向薄碰撞；下部增加自然岩棚美术。
+单向道路下部岩纹不新增实体墙，仍支持从下方跳上和按下加跳下穿。
+路口保留角色净空，并保持原岩体在旧碰撞范围内，避免填回已经清空的通道。
+
+素材继续沿用原工程已有授权边界；本次没有重新授权或更改原素材许可证。
+几何 API 已核对 Godot 官方 Geometry2D 文档：
+https://docs.godotengine.org/en/stable/classes/class_geometry2d.html

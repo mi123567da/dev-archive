@@ -1,0 +1,8 @@
+Mossy Cavern by Maaot
+Official source: https://maaot.itch.io/mossy-cavern
+Downloaded via official name-your-own-price 0 minimum public endpoint, 2026-10-01.
+
+LICENSE: V0.1
+This asset pack can be used in free and commercial projects. You can modify the assets as you need. Credit is not necessary but always appreciated. You may not repackage, redistribute, or resell the assets, no matter how much they are modified.
+
+Original archive is retained locally for provenance only. Do not include source/ in game distribution. Runtime images are embedded parts of this game, not a redistributed asset pack.

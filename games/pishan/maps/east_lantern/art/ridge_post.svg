@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="232" viewBox="0 0 58 116">
+  <defs>
+    <linearGradient id="wood"><stop stop-color="#917168"/><stop offset=".3" stop-color="#655054"/><stop offset="1" stop-color="#342e39"/></linearGradient>
+  </defs>
+  <!-- Split stone footing and weathered ridge marker. -->
+  <path d="M1 114 3 107 11 102 23 104 29 110 28 115 5 115Z" fill="#252730"/>
+  <path d="m2 110 9-8 12 2 5 5-10 2-6-3-7 5Z" fill="#77737b"/>
+  <path d="M9 108 11 14 16 8 21 13 19 108 15 111Z" fill="url(#wood)" stroke="#2d2932" stroke-width="1.4"/>
+  <path d="m12 102 3-74m2-6 1-8m-2 89 1-23" fill="none" stroke="#ad8980" stroke-opacity=".68" stroke-width=".85"/>
+  <path d="M12 17C20 9 38 5 48 7c5 1 6 5 3 7" fill="none" stroke="#302931" stroke-width="6" stroke-linecap="round"/>
+  <path d="M12 15c9-6 23-9 35-8 4 0 6 3 4 5" fill="none" stroke="#ae8b79" stroke-width="2" stroke-linecap="round"/>
+  <path d="m18 31 1-3L32 11l5-1-17 25Z" fill="#58454b" stroke="#322a33" stroke-width="1.1"/>
+  <path d="m10 15 11 3m-11 0 10 3m-10 0 10 3" fill="none" stroke="#bb9f86" stroke-width="1.2"/>
+  <path d="M6 37 24 32 27 38 25 62 19 67 5 64 4 57Z" fill="#45404c" stroke="#302933" stroke-width="1.5"/>
+  <path d="m6 38 18-5m-18 5-1 19 2 6 12 2" fill="none" stroke="#a1877e" stroke-width="1.3"/>
+  <path d="m8 56 6-9 4 4 5-7m-13 16 4-5 3 3 4-4" fill="none" stroke="#bf9e88" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="15.5" cy="39" r="1.4" fill="#c4a58c"/>
+</svg>

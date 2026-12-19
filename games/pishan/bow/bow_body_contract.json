@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "contract_id": "pishan_bow_grip_v1_provisional",
+  "status": "h04_w02_composite_reviewed_in_isolated_baseline_copy",
+  "canonical_facing": "left",
+  "mirror_rule": "scale.x = -facing * world_units_per_pixel; scale.y = world_units_per_pixel",
+  "world_units_per_pixel": 0.17560975609756097,
+  "hero_canvas_px": [
+    512,
+    512
+  ],
+  "hero_origin_px": [
+    256,
+    480
+  ],
+  "bow_canvas_px": [
+    512,
+    512
+  ],
+  "bow_origin_px": [
+    256,
+    256
+  ],
+  "bow_grip_px": [
+    256,
+    256
+  ],
+  "bow_grip_world_relative_to_player": [
+    -27,
+    -36
+  ],
+  "bow_grip_hero_px_left": [
+    102.25,
+    275
+  ],
+  "string_axis_y_px": 256,
+  "release_socket_world_left": [
+    -27,
+    -36
+  ],
+  "release_socket_semantics": "existing bullet collision-center spawn, not arrow tip or bow-string nock",
+  "release_event": "existing player.bullet_fired(bullet), at fire() t=0",
+  "release_behavior": "show release pose immediately; do not wait for draw animation",
+  "shot_interval_s": 0.14,
+  "projectile": {
+    "speed": 650,
+    "lifetime_s": 1.7,
+    "collision_radius": 8,
+    "collision_layer": 4,
+    "collision_mask": 2
+  },
+  "bow_intro": "draw/charge may play on entering aim; subsequent actual fire events interrupt intro into release",
+  "clock": "advance from existing unpaused physics tick only; clear on player reset, retry or scene replacement",
+  "notes": [
+    "Main and off-hand sockets for each body pose remain owned by the hero group.",
+    "Aimed horizontal axis remains at player y=-36 to preserve the existing projectile path.",
+    "No weapon visual changes collision shape, damage count, cooldown, travel or save data."
+  ],
+  "body_source": "raw-body-final.png",
+  "body_source_sha256": "a35324bea690ad954c4f5cc58320ec2946d6b79638a293d9d611f224dd4dba90",
+  "body_original_png_count": 1,
+  "body_distinct_authored_pose_count": 6,
+  "body_runtime_atlas_frame_count": 6,
+  "body_runtime_processing": "Godot AtlasTexture regions and CanvasItem chroma key shader; no source pixels rewritten",
+  "body_grid": [
+    3,
+    2
+  ],
+  "source_frame_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "event_frame_order": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2
+  ],
+  "event_durations_ms": [
+    23,
+    24,
+    23,
+    23,
+    24,
+    23
+  ],
+  "body_cell_origin_px": [
+    256,
+    480
+  ],
+  "front_fist_observed_px": [
+    105,
+    273
+  ],
+  "alignment_note": "W02 grip at H04 (102.25,275) passes within the illustrated front fist. Rear hook/index tips reviewed in GPU composites; release/rebound hands do not remain attached to the string.",
+  "validation": {
+    "gpu_capture_dir": "captures",
+    "checks": 106,
+    "behavior_checks": 28,
+    "reviewed_utc": "2026-11-01T05:57:18.550310+00:00",
+    "scope": "isolated baseline, pending parent integrated project regression"
+  }
+}

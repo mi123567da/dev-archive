@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="470" viewBox="490 50 896 470">
+ <defs>
+  <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#263344"/><stop offset=".64" stop-color="#404447"/><stop offset="1" stop-color="#827666"/></linearGradient>
+  <linearGradient id="iron" x2=".86" y2=".36"><stop stop-color="#242c32"/><stop offset=".35" stop-color="#5b5a51"/><stop offset=".52" stop-color="#373738"/><stop offset="1" stop-color="#201e23"/></linearGradient>
+  <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#30272a"/><stop offset=".58" stop-color="#92472e"/><stop offset="1" stop-color="#ffbd66"/></linearGradient>
+  <linearGradient id="smoke" x2="0" y2="1"><stop stop-color="#303e50" stop-opacity="0"/><stop offset="1" stop-color="#4d4748" stop-opacity=".78"/></linearGradient>
+ </defs>
+ <!-- Mountain-facing eaves: the open colonnade frames the distant ridge. -->
+ <path fill="#222c30" d="M682 216Q806 237 870 223L929 199 1127 196Q1211 229 1375 202L1361 223 1305 247 755 251 700 237Z"/>
+ <path fill="url(#tile)" d="M670 197Q759 221 856 205L922 175 1123 174Q1245 217 1384 184L1368 203Q1240 237 1121 202L929 201 864 226Q762 240 688 217Z"/>
+ <path fill="none" stroke="#828277" stroke-width="3" d="M677 204Q765 230 858 213L924 185 1123 184Q1242 225 1378 194"/>
+ <path fill="#332f30" d="M721 232L1371 209 1342 226 734 255Z"/>
+ <path fill="#726354" d="M744 246L1333 222 1322 228 752 252Z"/>
+ <g fill="#353b3d"><path d="M763 248h20l-13 45-25 15 16-29Z M885 239h20l-11 38-22 12 12-29Z M1287 230h29l-5 284h-20Z"/></g>
+ <path fill="#65594d" d="M1307 239l7-5-3 277-6 1Z"/>
+ <!-- Split stone crown and cheeks around the chapter's retractable bars. -->
+ <path fill="url(#iron)" d="M590 195l47-26 43 2 46 28-10 14-10 1-5 296-18 5 1-289-11-17-33-1-16 17-1 282-21 5 1-300-11-4Z"/>
+ <path fill="#979482" d="M586 193l51-28 46 2 45 29-52-20-37-2-46 27Z M602 221l7 1-4 275-4 4Z"/>
+ <path fill="#24333a" d="M589 205l44-24 48 1 40 23-9 7-37-13-38-1-38 15Z"/>
+ <path fill="#b39265" d="M641 187l14-10 14 10-14 10Z"/><path fill="#354c50" d="M649 187l6-5 6 5-6 5Z"/>
+ <g fill="#68716c"><path d="M596 248h27l-2 9h-25z M680 245h27l-1 9h-26z M595 397h28l-1 9h-27z M680 397h25v9h-25z"/></g>
+ <!-- Two offset flues share a hood. Bands follow the changing direction of the duct. -->
+ <path fill="url(#smoke)" d="M1111 168c-18-21 17-32-7-55-20-19-66-13-94-51l44-12c5 31 67 30 82 62 8 20-8 32-4 52Z"/>
+ <path fill="url(#iron)" stroke="#27292c" stroke-width="4" d="M959 362v-45l105-64 25-91 34-3-27 113-102 62v28Z"/>
+ <path fill="#a18b71" d="M959 317l104-65 25-90 5 1-24 94-105 65Z"/>
+ <g fill="#555451" stroke="#272a2b" stroke-width="2"><path d="M1083 157l49-4-2 15-49 5Z M1075 206l44 5-3 11-44-6Z M1037 266l11-7 18 32-10 6Z M990 297l10-7 19 31-11 7Z"/></g>
+ <path fill="#36383a" d="M1200 345l-38-13-6-99-15-13 4-58 20-2-4 50 19 11 7 96 22 8Z"/>
+ <!-- Faceted firebox, refractory lining, coals and stepped stone footing. -->
+ <path fill="#343339" d="M921 389l18-25 15-7 2-21 52-3 3 22 22 9 17 27-3 115-18 11-109-2Z"/>
+ <path fill="url(#iron)" d="M914 390l23-30 20-8 46-2 25 13 12 25-16 116-103 7Z"/>
+ <path fill="#716152" d="M914 390l22-32 22-9 48-1 18 10-65 3-18 8-16 26Z"/>
+ <path fill="#292b30" d="M931 505v-75q2-36 48-42 42 1 49 38l-2 74Z"/>
+ <path fill="#88664e" d="M934 475v-42q4-32 43-38 35 0 44 31l-2 43-7 2 1-38q-7-25-35-27-31 4-35 28v40Z"/>
+ <path fill="url(#lit)" d="M943 473v-37q4-24 33-29 27 1 36 25l-1 38-15 7Z"/>
+ <path fill="#e48c48" d="M949 469q-4-13 9-23-2 10 4 10 10-12 5-32 18 12 12 30 12-4 16-22 10 16 5 29l8-7-5 15Z"/>
+ <path fill="#ffe1a0" d="M961 470q4-12 9-14l2 7 11-16q3 10-1 16l11-6-4 13Z"/>
+ <path fill="#242629" d="M937 468l78-3 8 8-9 6-78 2-7-6Z M937 489l72-2-1 10-69 3Z"/>
+ <path fill="#cc8f5a" d="M936 471l78-4 5 3-80 5Z"/>
+ <path fill="#444448" d="M915 503l114-4 19-8-2 16-18 10-114 1Z"/>
+ <!-- Anvil horn and polished working face project beyond a strapped stone stump. -->
+ <path fill="url(#iron)" d="M1075 480l33-4 12 10-3 29-44 2-7-8Z"/>
+ <path fill="#8a785f" d="M1070 490l47-5 3 5-49 7Z M1069 506l48-5v4l-47 6Z"/>
+ <path fill="#343e43" d="M1048 462q18 4 29-3l2-5 51-3 8 5-3 10-15 4q-22 6-12 12l7 3-41 3q11-11 5-15-22-1-31-11Z"/>
+ <path fill="#b6aea0" d="M1047 461q20 4 31-3l2-6 50-3 9 6-58 6q-16 8-34 0Z"/>
+</svg>

@@ -1,0 +1,35 @@
+[
+  {
+    "source": "local-art/697e1f22f4b4.png",
+    "destination": "res://assets/map/natural_surfaces/loam-fill.png",
+    "sha256": "39dfb5e7a311cec97e58952fa1b5edb25f4e8820fd63b9afbefa94098a323c16",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "opaque earth fill",
+    "origin": "previously generated for this game on 2026-10-30; reused without raster editing"
+  },
+  {
+    "source": "local-art/be2f837f50e2.png",
+    "destination": "res://assets/map/natural_surfaces/grass-earth-strip.png",
+    "sha256": "50a047680db8f4602b64b67a1e6b83086a44baf65bd75e5663f882cc221b3299",
+    "size": [
+      2172,
+      724
+    ],
+    "purpose": "alpha grass and earth road band",
+    "origin": "previously generated for this game on 2026-10-30; reused without raster editing"
+  },
+  {
+    "source": "local-art/afb71df1db41.png",
+    "destination": "res://assets/map/natural_surfaces/mountain-plants.png",
+    "sha256": "c44ae70c86a1a7eb9b27cd9ff5ed206249d67bfb3f5a4dfb9a559902881e44b7",
+    "size": [
+      1536,
+      1024
+    ],
+    "purpose": "alpha atlas: grass, fern, white flowers, golden flowers",
+    "origin": "previously generated for this game on 2026-10-30; reused without raster editing"
+  }
+]

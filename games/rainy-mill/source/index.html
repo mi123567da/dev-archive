@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>雨夜磨坊 · 第一章</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div id="objective-panel">
+      <div class="obj-title">雨夜磨坊 <span class="obj-chapter">第一章 · 山雨</span></div>
+      <div class="obj-line" id="objective-text">走进村子，看看发生了什么。</div>
+    </div>
+
+    <div id="clue-panel">
+      <div class="clue-title">线索 <span id="clue-count">0/3</span></div>
+      <ul id="clue-list">
+        <li data-clue="procedure"><i></i>检修规程</li>
+        <li data-clue="driftwood"><i></i>断桥漂木</li>
+        <li data-clue="pressure"><i></i>水压困局</li>
+      </ul>
+    </div>
+
+    <div id="topbar-right">
+      <button id="btn-sound" class="hud-btn">声音：开</button>
+      <button id="btn-restart" class="hud-btn">重新开始</button>
+    </div>
+
+    <div id="prompt" class="hidden"><span class="key">E</span><span id="prompt-text"></span></div>
+    <div id="toast" class="hidden"></div>
+
+    <div id="dialog" class="hidden">
+      <div class="dlg-name" id="dlg-name"></div>
+      <div class="dlg-text" id="dlg-text"></div>
+      <div class="dlg-hint" id="dlg-hint">按 E 继续</div>
+    </div>
+  </div>
+
+  <div id="title-screen">
+    <div class="t-wrap">
+      <p class="t-kicker">单机 · 3D 探索 · 第一章</p>
+      <h1>雨夜磨坊</h1>
+      <p class="t-sub">山雨下了四天，水车停了。渠里的水干了，村里的人在等你。</p>
+      <div class="t-controls">
+        <span><b>W A S D</b> 移动</span>
+        <span><b>鼠标拖动</b> 环视</span>
+        <span><b>Shift</b> 快走</span>
+        <span><b>E</b> 互动 / 继续对话</span>
+      </div>
+      <button id="btn-start">走入雨夜</button>
+    </div>
+  </div>
+
+  <div id="victory" class="hidden">
+    <div class="v-card">
+      <p class="v-kicker">第一章 · 完</p>
+      <h1>水车转起来了</h1>
+      <p class="v-text">磨坊的灯一盏盏亮起，渠水回了村。阿岚在桥头朝你挥手——今晚，村子能磨面了。</p>
+      <p class="v-stats" id="v-stats"></p>
+      <div class="v-buttons">
+        <button id="btn-roam">继续漫步</button>
+        <button id="btn-restart-v">再玩一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

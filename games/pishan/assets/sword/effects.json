@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "slash": {
+    "canvas_px": [
+      512,
+      512
+    ],
+    "origin_px": [
+      256,
+      256
+    ],
+    "world_units_per_pixel": 0.17560975609756097,
+    "anchor_actor_px": [
+      -51.5,
+      297.77777777777777
+    ],
+    "frames": [
+      {
+        "file": "res://assets/sword/slash/frame_00.png",
+        "duration_ms": 20
+      },
+      {
+        "file": "res://assets/sword/slash/frame_01.png",
+        "duration_ms": 20
+      },
+      {
+        "file": "res://assets/sword/slash/frame_02.png",
+        "duration_ms": 30
+      },
+      {
+        "file": "res://assets/sword/slash/frame_03.png",
+        "duration_ms": 30
+      },
+      {
+        "file": "res://assets/sword/slash/frame_04.png",
+        "duration_ms": 30
+      },
+      {
+        "file": "res://assets/sword/slash/frame_05.png",
+        "duration_ms": 30
+      }
+    ]
+  },
+  "impact": {
+    "canvas_px": [
+      512,
+      512
+    ],
+    "origin_px": [
+      256,
+      256
+    ],
+    "world_units_per_pixel": 0.10909090909090909,
+    "frames": [
+      {
+        "file": "res://assets/sword/impact/frame_00.png",
+        "duration_ms": 40
+      },
+      {
+        "file": "res://assets/sword/impact/frame_01.png",
+        "duration_ms": 40
+      },
+      {
+        "file": "res://assets/sword/impact/frame_02.png",
+        "duration_ms": 40
+      },
+      {
+        "file": "res://assets/sword/impact/frame_03.png",
+        "duration_ms": 40
+      }
+    ]
+  }
+}

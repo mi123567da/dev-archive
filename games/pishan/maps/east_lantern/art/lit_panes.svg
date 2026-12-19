@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="132" viewBox="0 0 48 66">
+  <defs>
+    <radialGradient id="paper" cx=".5" cy=".63" r=".58"><stop stop-color="#edac70"/><stop offset=".58" stop-color="#c67c50"/><stop offset="1" stop-color="#9f5947"/></radialGradient>
+    <linearGradient id="flame" x2="0" y2="1"><stop stop-color="#f3a461"/><stop offset="1" stop-color="#ffdc9d"/></linearGradient>
+  </defs>
+  <path d="m8 25 8-2 1 20 1.5 3-6-2Z" fill="#b76d53"/>
+  <path d="m32 23 8 2-4 19-6 2 1-3Z" fill="#a76050"/>
+  <path d="M18 23h12l-1 19-2 4h-6l-2-4Z" fill="url(#paper)"/>
+  <path d="M24 38c-5 0-6-4-3-7 2-2 4-3 4-7 4 4 5 8 4 10-.8 2.6-2.5 4-5 4Z" fill="url(#flame)"/>
+  <path d="M24 37c-2.5 0-3-2-2-3.8 1.2-1.5 2.4-2.4 2.6-4.4 2.4 3.6 2.5 7.2-.6 8.2Z" fill="#ffe0a6"/>
+  <path d="M24 36v4m-4 1h8" stroke="#764b43" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="m11 24 6-2h14l6 2m-21 24 3 1h10l3-1" fill="none" stroke="#efb183" stroke-width="1.25" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "name": "tools",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "serve": "node serve.mjs 8137",
+    "build": "node build.mjs",
+    "smoke": "node smoke.mjs",
+    "record": "node record.mjs",
+    "check": "node check_output.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.66.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

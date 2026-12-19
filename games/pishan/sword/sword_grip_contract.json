@@ -1,0 +1,685 @@
+{
+  "schema_version": "pishan-sword-grip-contract-1",
+  "status": "body_wave1_6_offline_mapping_12_frame_alternatives_proposed",
+  "actor_id": "hero",
+  "action": "sword_attack",
+  "canvas_px": [
+    512,
+    512
+  ],
+  "origin_px": [
+    256,
+    480
+  ],
+  "facing": "left",
+  "world_units_per_pixel": 0.17560975609756097,
+  "coordinate_convention": {
+    "x": "right",
+    "y": "down",
+    "rotation_deg": "Godot positive clockwise; zero means blade points left",
+    "main_hand_px": "absolute actor canvas pixels before root subtraction and mirroring",
+    "support_hand_px": "null means inactive; these proposals are one-handed",
+    "facing_right": 1,
+    "facing_left": -1,
+    "actor_to_world": "Vector2(-facing,1)*(72.0/410.0)*(actor_px-Vector2(256,480))",
+    "weapon_to_actor": "main_hand_px + Rotation(rotation_deg)*texture_to_actor_uniform_scale*(weapon_px-Vector2(400,256))"
+  },
+  "held_weapon": {
+    "path": "res://assets/sword/held_weapon.png",
+    "canvas_px": [
+      512,
+      512
+    ],
+    "grip_px": [
+      400,
+      256
+    ],
+    "optional_support_grip_px": null,
+    "tip_px": [
+      112,
+      256
+    ],
+    "pommel_px": [
+      443.5,
+      256
+    ],
+    "grip_to_tip_px": 288,
+    "grip_to_tip_world": 50.57560975609756,
+    "full_length_px": 331.5,
+    "full_length_world": 58.21463414634146,
+    "static_art_frame_count": 1,
+    "landmark_status": "grip and tip fixed; pommel approximate measured from parent source processing",
+    "source_to_held_uniform_scale": 0.20809248554913296,
+    "source_to_actor_uniform_scale": 0.15,
+    "superseded_source_to_actor_scale": 0.23,
+    "texture_to_actor_uniform_scale": 0.7208333333333333,
+    "rendered_grip_to_tip_world": 36.456585365853655,
+    "rendered_full_length_world": 41.96304878048781,
+    "source_grip_px": [
+      1475,
+      459
+    ],
+    "source_tip_px": [
+      91,
+      459
+    ],
+    "scaling_note": "Apply texture_to_actor_uniform_scale to weapon pivot only; actor scale stays 72/410. Uniform .15 source scale avoids below-ground tip positions in all six reviewed poses; no per-frame scaling.",
+    "final_asset_sha256": "b430d3bd0bef06b734eec893318a522aa00f78398c0aa55574ae467cf7c164bc",
+    "final_asset_alpha_bbox_px": [
+      112,
+      238,
+      444,
+      275
+    ],
+    "scale_review_evidence": "evidence/held/body-comparison-0p15.png"
+  },
+  "body_dependency": {
+    "target_frame_count": 12,
+    "status": "six_external_frames_delivered_twelve_not_delivered",
+    "measured_matching_frames": 0,
+    "note": "These are transforms, not newly drawn body frames. Rotation is not new artwork.",
+    "external_frame_count": 6,
+    "offline_review": "parent inspected weapon overlay and accepted the equivalent transform; final game/body alignment remains pending",
+    "source_manifest": "animation.json",
+    "source_manifest_sha256": "5a24071b7f25018ec425878f2bc11d4d9d17e726cfc1e8692481728485559b64"
+  },
+  "combat": {
+    "authority": "existing player.gd::_swing_sword only",
+    "damage_time_ms": 0,
+    "cooldown_ms": 450,
+    "original_flash_ms": 160,
+    "hitbox_size_world": [
+      72,
+      64
+    ],
+    "hitbox_center_world": "Vector2(facing*54,-32)",
+    "legacy_visual_center_world": [
+      0,
+      -32
+    ],
+    "legacy_visual_tip_radius_world": 86,
+    "change_damage_or_hitbox": false,
+    "signal": "sword_swung(hits: int)",
+    "signal_order": "after existing target.hit() calls",
+    "signal_has_contact_position": false
+  },
+  "effects": {
+    "slash": {
+      "path_pattern": "res://assets/sword/slash/frame_%02d.png",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "origin_px": [
+        256,
+        256
+      ],
+      "suggested_anchor_actor_px": [
+        -51.5,
+        297.77777777777777
+      ],
+      "duration_ms": 160,
+      "frame_count": 6,
+      "proposed_frame_count": 6,
+      "status": "generated_parent_processing",
+      "durations_ms": [
+        20,
+        20,
+        30,
+        30,
+        30,
+        30
+      ],
+      "anchor_world_left": [
+        -54,
+        -32
+      ],
+      "anchor_behavior": "fixed attack-local sword-energy layer, not following the hand",
+      "visibility_note": "160 ms can show only 5 of 6 samples at 30 Hz; check real presentation, do not stretch damage window"
+    },
+    "impact": {
+      "path_pattern": "res://assets/sword/impact/frame_%02d.png",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "origin_px": [
+        256,
+        256
+      ],
+      "duration_ms": 160,
+      "frame_count": 4,
+      "proposed_frame_count": 4,
+      "status": "generated_parent_packaging",
+      "position": "explicit world-space position supplied by integration",
+      "infer_contact_from_hits_count_or_tip": false,
+      "durations_ms": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "world_units_per_pixel": 0.10909090909090909,
+      "scaling_note": "Independent impact scale; do not inherit hero 72/410."
+    }
+  },
+  "playback": {
+    "loop": false,
+    "clock": "existing unpaused physics clock only",
+    "default_clip": "body_wave1_6",
+    "interpolate_sockets": false,
+    "apply_world_scale_once": true,
+    "latch_facing_on_attack": true,
+    "reset_on": [
+      "controls_frozen",
+      "reset_air_jumps",
+      "scene_exit",
+      "retry",
+      "load"
+    ],
+    "layers": [
+      "body_rear_if_delivered",
+      "weapon",
+      "body_hand_mask_if_delivered",
+      "slash",
+      "independent_impact"
+    ],
+    "weapon_default_z_index": -1
+  },
+  "socket_override": {
+    "api": "set_socket_override(frames, provenance) -> bool",
+    "required_count": "active compatible clip frame count: 6 by default, 12 for compat_t0",
+    "required_fields": [
+      "main_hand_px",
+      "rotation_deg"
+    ],
+    "optional_fields": [
+      "support_hand_px",
+      "body_frame_path"
+    ],
+    "provenance_fields": [
+      "body_clip_id",
+      "source_manifest",
+      "matched_by"
+    ],
+    "timing_override_allowed": false,
+    "acceptance_does_not_claim_visual_alignment": true
+  },
+  "clips": {
+    "compat_t0": {
+      "frame_count": 12,
+      "total_ms": 450,
+      "damage_authority": "none_visual_observer_only",
+      "events": [
+        {
+          "time_ms": 0,
+          "type": "damage_already_resolved_observation",
+          "source": "player.sword_swung",
+          "may_call_hit": false
+        },
+        {
+          "time_ms": 0,
+          "type": "slash_start_visual"
+        },
+        {
+          "time_ms": 160,
+          "type": "slash_end_visual"
+        },
+        {
+          "time_ms": 450,
+          "type": "clip_complete_visual"
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "start_ms": 0,
+          "duration_ms": 20,
+          "main_hand_px": [
+            190,
+            300
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 0,
+          "phase": "contact"
+        },
+        {
+          "frame": 1,
+          "start_ms": 20,
+          "duration_ms": 20,
+          "main_hand_px": [
+            180,
+            306
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -12,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 2,
+          "start_ms": 40,
+          "duration_ms": 25,
+          "main_hand_px": [
+            176,
+            316
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -24,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 3,
+          "start_ms": 65,
+          "duration_ms": 25,
+          "main_hand_px": [
+            180,
+            326
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -36,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 4,
+          "start_ms": 90,
+          "duration_ms": 30,
+          "main_hand_px": [
+            190,
+            332
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -48,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 5,
+          "start_ms": 120,
+          "duration_ms": 40,
+          "main_hand_px": [
+            202,
+            334
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -58,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 6,
+          "start_ms": 160,
+          "duration_ms": 40,
+          "main_hand_px": [
+            212,
+            330
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -50,
+          "phase": "recover"
+        },
+        {
+          "frame": 7,
+          "start_ms": 200,
+          "duration_ms": 45,
+          "main_hand_px": [
+            222,
+            324
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -38,
+          "phase": "recover"
+        },
+        {
+          "frame": 8,
+          "start_ms": 245,
+          "duration_ms": 50,
+          "main_hand_px": [
+            230,
+            318
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -25,
+          "phase": "recover"
+        },
+        {
+          "frame": 9,
+          "start_ms": 295,
+          "duration_ms": 50,
+          "main_hand_px": [
+            236,
+            314
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -12,
+          "phase": "recover"
+        },
+        {
+          "frame": 10,
+          "start_ms": 345,
+          "duration_ms": 50,
+          "main_hand_px": [
+            240,
+            312
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 0,
+          "phase": "recover"
+        },
+        {
+          "frame": 11,
+          "start_ms": 395,
+          "duration_ms": 55,
+          "main_hand_px": [
+            242,
+            310
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 8,
+          "phase": "ready"
+        }
+      ],
+      "status": "proposed_not_default_not_body_matched",
+      "damage_time_ms": 0
+    },
+    "suggested_full_pose": {
+      "frame_count": 12,
+      "total_ms": 450,
+      "enabled_for_gameplay": false,
+      "damage_authority": "none_design_reference_only",
+      "requires": "Body/combat coordination before gameplay activation; never add delayed damage on top of t=0 damage.",
+      "events": [
+        {
+          "time_ms": 215,
+          "type": "proposed_contact_marker_only",
+          "may_call_hit": false
+        },
+        {
+          "time_ms": 215,
+          "type": "proposed_slash_start_visual"
+        },
+        {
+          "time_ms": 375,
+          "type": "proposed_slash_end_visual"
+        },
+        {
+          "time_ms": 450,
+          "type": "clip_complete_visual"
+        }
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "start_ms": 0,
+          "duration_ms": 50,
+          "main_hand_px": [
+            270,
+            260
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 150,
+          "phase": "prepare"
+        },
+        {
+          "frame": 1,
+          "start_ms": 50,
+          "duration_ms": 50,
+          "main_hand_px": [
+            278,
+            240
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 110,
+          "phase": "prepare"
+        },
+        {
+          "frame": 2,
+          "start_ms": 100,
+          "duration_ms": 45,
+          "main_hand_px": [
+            266,
+            230
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 85,
+          "phase": "prepare"
+        },
+        {
+          "frame": 3,
+          "start_ms": 145,
+          "duration_ms": 40,
+          "main_hand_px": [
+            240,
+            240
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 55,
+          "phase": "drive"
+        },
+        {
+          "frame": 4,
+          "start_ms": 185,
+          "duration_ms": 30,
+          "main_hand_px": [
+            215,
+            265
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 25,
+          "phase": "drive"
+        },
+        {
+          "frame": 5,
+          "start_ms": 215,
+          "duration_ms": 25,
+          "main_hand_px": [
+            190,
+            300
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 0,
+          "phase": "contact"
+        },
+        {
+          "frame": 6,
+          "start_ms": 240,
+          "duration_ms": 30,
+          "main_hand_px": [
+            178,
+            315
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -22,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 7,
+          "start_ms": 270,
+          "duration_ms": 35,
+          "main_hand_px": [
+            180,
+            330
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -42,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 8,
+          "start_ms": 305,
+          "duration_ms": 35,
+          "main_hand_px": [
+            202,
+            334
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -58,
+          "phase": "follow_through"
+        },
+        {
+          "frame": 9,
+          "start_ms": 340,
+          "duration_ms": 40,
+          "main_hand_px": [
+            220,
+            326
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -40,
+          "phase": "recover"
+        },
+        {
+          "frame": 10,
+          "start_ms": 380,
+          "duration_ms": 40,
+          "main_hand_px": [
+            234,
+            316
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -15,
+          "phase": "recover"
+        },
+        {
+          "frame": 11,
+          "start_ms": 420,
+          "duration_ms": 30,
+          "main_hand_px": [
+            242,
+            310
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 8,
+          "phase": "ready"
+        }
+      ]
+    },
+    "body_wave1_6": {
+      "frame_count": 6,
+      "total_ms": 450,
+      "damage_time_ms": 0,
+      "damage_authority": "none_visual_observer_only",
+      "frames": [
+        {
+          "frame": 0,
+          "start_ms": 0,
+          "duration_ms": 50,
+          "main_hand_px": [
+            48,
+            202
+          ],
+          "support_hand_px": null,
+          "rotation_deg": 14.03624346792651,
+          "phase": "contact",
+          "body_frame_source": "res://assets/hero/sword_body/frame_00.png",
+          "body_frame_sha256": "fc6cb642cf15bb5141f7ad9853d5469fe790537a0ad485d22686bdb70ca010e0",
+          "socket_status": "aligned_to_current_sword_body_art"
+        },
+        {
+          "frame": 1,
+          "start_ms": 50,
+          "duration_ms": 60,
+          "main_hand_px": [
+            275,
+            309
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -33,
+          "phase": "follow_through",
+          "body_frame_source": "res://assets/hero/sword_body/frame_01.png",
+          "body_frame_sha256": "2047efd298d3b08be4d483faeac4f6fad3cd7c45c48f12adf1833ec732a4df84",
+          "socket_status": "aligned_to_current_sword_body_art"
+        },
+        {
+          "frame": 2,
+          "start_ms": 110,
+          "duration_ms": 60,
+          "main_hand_px": [
+            256,
+            337
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -29.744881296942225,
+          "phase": "follow_through",
+          "body_frame_source": "res://assets/hero/sword_body/frame_02.png",
+          "body_frame_sha256": "cfcd7488d75c0ede045734c327e95c6a66319416c50f7b9795058c360909b9aa",
+          "socket_status": "aligned_to_current_sword_body_art"
+        },
+        {
+          "frame": 3,
+          "start_ms": 170,
+          "duration_ms": 80,
+          "main_hand_px": [
+            234,
+            219
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -38,
+          "phase": "recover",
+          "body_frame_source": "res://assets/hero/sword_body/frame_04.png",
+          "body_frame_sha256": "a572e9198b730a6c8255ec6684f3ee8738b5553633c0e303c3ad8aaa0a731da0",
+          "socket_status": "aligned_to_current_sword_body_art"
+        },
+        {
+          "frame": 4,
+          "start_ms": 250,
+          "duration_ms": 100,
+          "main_hand_px": [
+            234,
+            219
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -15,
+          "phase": "recover",
+          "body_frame_source": "res://assets/hero/sword_body/frame_04.png",
+          "body_frame_sha256": "a572e9198b730a6c8255ec6684f3ee8738b5553633c0e303c3ad8aaa0a731da0",
+          "socket_status": "aligned_to_current_sword_body_art"
+        },
+        {
+          "frame": 5,
+          "start_ms": 350,
+          "duration_ms": 100,
+          "main_hand_px": [
+            249,
+            237
+          ],
+          "support_hand_px": null,
+          "rotation_deg": -27,
+          "phase": "ready",
+          "body_frame_source": "res://assets/hero/sword_body/frame_05.png",
+          "body_frame_sha256": "c10390a49279ac871a420cc5a207efda57665c61b3892bc4d10a8e90f4081cab",
+          "socket_status": "aligned_to_current_sword_body_art"
+        }
+      ],
+      "status": "current_sword_body_socket_mapping",
+      "events": [
+        {
+          "time_ms": 0,
+          "type": "damage_already_resolved_observation",
+          "source": "player.sword_swung",
+          "may_call_hit": false
+        },
+        {
+          "time_ms": 0,
+          "type": "slash_start_visual"
+        },
+        {
+          "time_ms": 160,
+          "type": "slash_end_visual"
+        },
+        {
+          "time_ms": 450,
+          "type": "clip_complete_visual"
+        }
+      ],
+      "weapon_fade_out_ms": 55
+    }
+  },
+  "source": {
+    "specs": [
+      "task-27/动画统一规格.md",
+      "task-27/先读-角色动画清单.md",
+      "task-27/action-tasks.json"
+    ],
+    "code": "Stage5/game/player.gd:250-293",
+    "source_reads_only": true,
+    "art_provenance": "Parent thread owns actual imagegen assets; no art generated by integration."
+  }
+}

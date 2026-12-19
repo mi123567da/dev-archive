@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "facing": "left",
+  "world_units_per_pixel": 0.17560975609756097,
+  "clips": {
+    "arrow_flight": {
+      "origin_px": [
+        224,
+        80
+      ],
+      "canvas_px": [
+        448,
+        160
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "index": 0,
+          "duration_ms": 45,
+          "origin_px": [
+            224,
+            80
+          ],
+          "file": "arrow_flight/arrow_flight_00.png",
+          "tip_px": [
+            115.8056,
+            80
+          ],
+          "shaft_tail_socket_px": [
+            366,
+            80
+          ]
+        },
+        {
+          "index": 1,
+          "duration_ms": 45,
+          "origin_px": [
+            224,
+            80
+          ],
+          "file": "arrow_flight/arrow_flight_01.png",
+          "tip_px": [
+            115.8056,
+            80
+          ],
+          "shaft_tail_socket_px": [
+            366,
+            80
+          ]
+        },
+        {
+          "index": 2,
+          "duration_ms": 45,
+          "origin_px": [
+            224,
+            80
+          ],
+          "file": "arrow_flight/arrow_flight_02.png",
+          "tip_px": [
+            115.8056,
+            80
+          ],
+          "shaft_tail_socket_px": [
+            366,
+            80
+          ]
+        },
+        {
+          "index": 3,
+          "duration_ms": 45,
+          "origin_px": [
+            224,
+            80
+          ],
+          "file": "arrow_flight/arrow_flight_03.png",
+          "tip_px": [
+            115.8056,
+            80
+          ],
+          "shaft_tail_socket_px": [
+            366,
+            80
+          ]
+        }
+      ]
+    },
+    "arrow_impact": {
+      "origin_px": [
+        128,
+        128
+      ],
+      "canvas_px": [
+        256,
+        256
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "index": 0,
+          "duration_ms": 30,
+          "origin_px": [
+            128,
+            128
+          ],
+          "file": "arrow_impact/arrow_impact_00.png"
+        },
+        {
+          "index": 1,
+          "duration_ms": 35,
+          "origin_px": [
+            128,
+            128
+          ],
+          "file": "arrow_impact/arrow_impact_01.png"
+        },
+        {
+          "index": 2,
+          "duration_ms": 40,
+          "origin_px": [
+            128,
+            128
+          ],
+          "file": "arrow_impact/arrow_impact_02.png"
+        },
+        {
+          "index": 3,
+          "duration_ms": 45,
+          "origin_px": [
+            128,
+            128
+          ],
+          "file": "arrow_impact/arrow_impact_03.png"
+        },
+        {
+          "index": 4,
+          "duration_ms": 45,
+          "origin_px": [
+            128,
+            128
+          ],
+          "file": "arrow_impact/arrow_impact_04.png"
+        },
+        {
+          "index": 5,
+          "duration_ms": 45,
+          "origin_px": [
+            128,
+            128
+          ],
+          "file": "arrow_impact/arrow_impact_05.png"
+        }
+      ],
+      "hide_on_finish": true
+    },
+    "bow_prepare": {
+      "origin_px": [
+        256,
+        256
+      ],
+      "canvas_px": [
+        512,
+        512
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "index": 0,
+          "duration_ms": 70,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_00.png",
+          "string_nock_px": [
+            289.81,
+            256
+          ],
+          "nocked_arrow": true
+        },
+        {
+          "index": 1,
+          "duration_ms": 70,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_01.png",
+          "string_nock_px": [
+            352.6,
+            256
+          ],
+          "nocked_arrow": true
+        },
+        {
+          "index": 2,
+          "duration_ms": 70,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_02.png",
+          "string_nock_px": [
+            373.99,
+            256
+          ],
+          "nocked_arrow": true
+        }
+      ]
+    },
+    "bow_hold": {
+      "origin_px": [
+        256,
+        256
+      ],
+      "canvas_px": [
+        512,
+        512
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "index": 2,
+          "duration_ms": 100,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_02.png",
+          "string_nock_px": [
+            373.99,
+            256
+          ],
+          "nocked_arrow": true
+        }
+      ]
+    },
+    "bow_release": {
+      "origin_px": [
+        256,
+        256
+      ],
+      "canvas_px": [
+        512,
+        512
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "index": 3,
+          "duration_ms": 23,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_03.png",
+          "string_nock_px": [
+            274.285,
+            256
+          ],
+          "nocked_arrow": false
+        },
+        {
+          "index": 4,
+          "duration_ms": 24,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_04.png",
+          "string_nock_px": [
+            312.58,
+            256
+          ],
+          "nocked_arrow": false
+        },
+        {
+          "index": 5,
+          "duration_ms": 23,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_05.png",
+          "string_nock_px": [
+            286.015,
+            256
+          ],
+          "nocked_arrow": false
+        },
+        {
+          "index": 0,
+          "duration_ms": 23,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_00.png",
+          "string_nock_px": [
+            289.81,
+            256
+          ],
+          "nocked_arrow": true
+        },
+        {
+          "index": 1,
+          "duration_ms": 24,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_01.png",
+          "string_nock_px": [
+            352.6,
+            256
+          ],
+          "nocked_arrow": true
+        },
+        {
+          "index": 2,
+          "duration_ms": 23,
+          "origin_px": [
+            256,
+            256
+          ],
+          "file": "bow_flex/bow_flex_02.png",
+          "string_nock_px": [
+            373.99,
+            256
+          ],
+          "nocked_arrow": true
+        }
+      ],
+      "event_contract": "actual fire at t=0; complete rearm within 140ms; never delay projectile"
+    }
+  },
+  "gameplay_unchanged": {
+    "fire_interval": 0.14,
+    "speed": 650,
+    "lifetime": 1.7,
+    "radius": 8,
+    "spawn_offset": [
+      27,
+      -36
+    ]
+  },
+  "hero_body_handoff": "H04 must align hands to bow_grip_contract.json before final composite approval."
+}

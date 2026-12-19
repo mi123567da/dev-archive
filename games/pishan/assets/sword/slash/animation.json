@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "actor_id": "sword",
+  "action": "slash",
+  "status": "asset_and_isolated_godot_qc_passed",
+  "canvas_px": [
+    512,
+    512
+  ],
+  "origin_px": [
+    256,
+    256
+  ],
+  "facing": "left",
+  "world_units_per_pixel": 0.17560975609756097,
+  "loop": false,
+  "frame_count": 6,
+  "duration_ms": 160,
+  "fps": "37.5 mean; variable frame durations",
+  "frames": [
+    {
+      "frame": 0,
+      "file": "slash/frame_00.png",
+      "start_ms": 0,
+      "duration_ms": 20,
+      "phase": "contact",
+      "sha256": "814e724d1b5320c06d2583a062b0e8ed201e0a864ea2794c61d47f0f9d468e81",
+      "rgba_sha256": "ba5bb9d3f72a2cab3c0496313999d13f63933d317a416afbc217b4669cd7ef6d",
+      "alpha_bbox": [
+        134,
+        133,
+        409,
+        302
+      ],
+      "nonzero_alpha_pixels": 17223,
+      "edge_touch": false,
+      "atlas_rect_px": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 1,
+      "file": "slash/frame_01.png",
+      "start_ms": 20,
+      "duration_ms": 20,
+      "phase": "sweep",
+      "sha256": "25ea81f5267d1e86a5e1ffc88bfe5abdfaf36268991b0b83ee3f2652d0131f0e",
+      "rgba_sha256": "512a74f6b0da88c13ca7766e5b118ac9a7eacfd45ceabb19ab130f5c0cedfe62",
+      "alpha_bbox": [
+        53,
+        75,
+        466,
+        412
+      ],
+      "nonzero_alpha_pixels": 49676,
+      "edge_touch": false,
+      "atlas_rect_px": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 2,
+      "file": "slash/frame_02.png",
+      "start_ms": 40,
+      "duration_ms": 30,
+      "phase": "follow_through",
+      "sha256": "71c7521452915ec2dcb6a70fa1ca8a9aae855cfe69c6e9213cf27ffc2b1216ef",
+      "rgba_sha256": "33dde7403ce22b9e54cc993633b8833125e8282a0cd704ce0bd0d1983821bccc",
+      "alpha_bbox": [
+        51,
+        47,
+        450,
+        470
+      ],
+      "nonzero_alpha_pixels": 45645,
+      "edge_touch": false,
+      "atlas_rect_px": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 3,
+      "file": "slash/frame_03.png",
+      "start_ms": 70,
+      "duration_ms": 30,
+      "phase": "breakup",
+      "sha256": "f08eec7ddb10f4ef053699a140106d2911c9e3a9cec43390d347ae470a1b4d7c",
+      "rgba_sha256": "4a594d59c248ed0b2d29844be458d4f192638f28b76ec5d1939039feb817ac06",
+      "alpha_bbox": [
+        78,
+        84,
+        400,
+        436
+      ],
+      "nonzero_alpha_pixels": 48183,
+      "edge_touch": false,
+      "atlas_rect_px": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 4,
+      "file": "slash/frame_04.png",
+      "start_ms": 100,
+      "duration_ms": 30,
+      "phase": "fade",
+      "sha256": "117b5381be11f5aaa075296e75a1bd196414feec3d3c3f3d663a3543fdf09d59",
+      "rgba_sha256": "f6de33250d8fe0a057f769634a27ad91dfa93a71cca4ea5bd94ebed9fc183473",
+      "alpha_bbox": [
+        79,
+        158,
+        384,
+        434
+      ],
+      "nonzero_alpha_pixels": 25012,
+      "edge_touch": false,
+      "atlas_rect_px": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 5,
+      "file": "slash/frame_05.png",
+      "start_ms": 130,
+      "duration_ms": 30,
+      "phase": "near_clear",
+      "sha256": "277e5ae90c83187f1bc9258b6024f447c2eee87d7e6c1904ee74cc30d16962e8",
+      "rgba_sha256": "1c3e170fefc4aeaa435afb3f8e96b239d9446d8c616409c2cc2554ad698d8800",
+      "alpha_bbox": [
+        95,
+        143,
+        372,
+        404
+      ],
+      "nonzero_alpha_pixels": 11496,
+      "edge_touch": false,
+      "atlas_rect_px": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    }
+  ],
+  "anchor_actor_px": [
+    -51.5,
+    297.77777777777777
+  ],
+  "anchor_world_left": [
+    -54,
+    -32
+  ],
+  "events": [
+    {
+      "at_ms": 0,
+      "name": "visual_start",
+      "may_call_hit": false
+    },
+    {
+      "at_ms": 160,
+      "name": "visual_complete"
+    }
+  ],
+  "source": {
+    "generation_tool": "built_in_image_gen",
+    "raw_path": "art/slash/raw-sheet.png",
+    "raw_sha256": "d3265cc6bcca0b34bc08dbb5f7c415821ffc7a840a19c61f0c96159da9e6b23f",
+    "prompt_path": "art/slash/prompt-used.txt",
+    "generated_frames": 6,
+    "transformed_copies_counted": 0
+  },
+  "processing": {
+    "clear_alpha_lte": 1,
+    "cleared_alpha1_pixels": 105950,
+    "per_frame_resize": false,
+    "per_frame_translation": false,
+    "method": "fixed 512-cell extraction; preserve generated alpha above 1; no recoloring"
+  },
+  "render_limit": "At 30 Hz, some 20-30ms frames may be skipped. The source still contains six separately painted frames; no game visibility claim until validation.",
+  "godot_evidence": "evidence/godot/verification-summary.json"
+}

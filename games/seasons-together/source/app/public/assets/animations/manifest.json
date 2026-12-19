@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "animations": {
+    "shadow_auto_attack": {
+      "facing": "right",
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 199,
+      "frames": [
+        {
+          "src": "flow12/shade/attack0.png",
+          "durationMs": 94,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/attack1.png",
+          "durationMs": 103,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/attack2.png",
+          "durationMs": 97,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/attack3.png",
+          "durationMs": 146,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ],
+      "loop": false
+    },
+    "shadow_blink_afterimage": {
+      "facing": "right",
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 199,
+      "frames": [
+        {
+          "src": "flow12/shade/walk0.png",
+          "durationMs": 75,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk1.png",
+          "durationMs": 75,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk3.png",
+          "durationMs": 75,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk4.png",
+          "durationMs": 75,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ],
+      "loop": false
+    },
+    "blade_auto_attack": {
+      "facing": "right",
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 194,
+      "frames": [
+        {
+          "src": "flow12/blade/attack0.png",
+          "durationMs": 86,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/attack1.png",
+          "durationMs": 95,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/attack2.png",
+          "durationMs": 119,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/attack3.png",
+          "durationMs": 140,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ],
+      "loop": false
+    },
+    "blade_auto_attack_fx": {
+      "facing": "right",
+      "anchor": {
+        "point": "center",
+        "x": 64,
+        "y": 64
+      },
+      "height": 82,
+      "frames": [
+        {
+          "src": "blade-slash-approved-v1/slash-fx/attack-fx-1.png",
+          "durationMs": 110
+        },
+        {
+          "src": "blade-slash-approved-v1/slash-fx/attack-fx-2.png",
+          "durationMs": 110
+        },
+        {
+          "src": "blade-slash-approved-v1/slash-fx/attack-fx-3.png",
+          "durationMs": 110
+        },
+        {
+          "src": "blade-slash-approved-v1/slash-fx/attack-fx-4.png",
+          "durationMs": 110
+        }
+      ]
+    },
+    "hero_walk_shade": {
+      "facing": "right",
+      "loop": true,
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 199,
+      "frames": [
+        {
+          "src": "flow12/shade/walk0.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk1.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk2.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk3.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk4.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/walk5.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ]
+    },
+    "hero_walk_bloom": {
+      "facing": "right",
+      "loop": true,
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 198,
+      "frames": [
+        {
+          "src": "flow12/bloom/walk0.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/walk1.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/walk2.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/walk3.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/walk4.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/walk5.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ]
+    },
+    "hero_walk_gale": {
+      "facing": "right",
+      "loop": true,
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 206,
+      "frames": [
+        {
+          "src": "flow12/gale/walk0.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/walk1.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/walk2.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/walk3.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/walk4.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/walk5.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ]
+    },
+    "hero_walk_blade": {
+      "facing": "right",
+      "loop": true,
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 194,
+      "frames": [
+        {
+          "src": "flow12/blade/walk0.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/walk1.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/walk2.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/walk3.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/walk4.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/walk5.png",
+          "durationMs": 80,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ]
+    },
+    "shadow_fold_step": {
+      "facing": "right",
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 199,
+      "frames": [
+        {
+          "src": "flow12/shade/attack0.png",
+          "durationMs": 110,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/attack1.png",
+          "durationMs": 140,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/attack2.png",
+          "durationMs": 180,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/shade/attack3.png",
+          "durationMs": 220,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ],
+      "loop": false
+    },
+    "blade_q": {
+      "facing": "right",
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 194,
+      "frames": [
+        {
+          "src": "flow12/blade/attack0.png",
+          "durationMs": 120,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/attack1.png",
+          "durationMs": 145,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/attack2.png",
+          "durationMs": 175,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/blade/attack3.png",
+          "durationMs": 210,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ],
+      "loop": false
+    },
+    "gale_cast": {
+      "facing": "right",
+      "loop": false,
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 206,
+      "frames": [
+        {
+          "src": "flow12/gale/attack0.png",
+          "durationMs": 130,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/attack1.png",
+          "durationMs": 145,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/attack2.png",
+          "durationMs": 161,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/gale/attack3.png",
+          "durationMs": 204,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ]
+    },
+    "gale_summon_fx": {
+      "facing": "right",
+      "loop": false,
+      "anchor": {
+        "point": "center",
+        "x": 63,
+        "y": 64
+      },
+      "height": 60,
+      "frames": [
+        {
+          "src": "gale-production-v1/spirit-summon/fx/hover-1.png",
+          "durationMs": 160
+        },
+        {
+          "src": "gale-production-v1/spirit-summon/fx/hover-2.png",
+          "durationMs": 160
+        },
+        {
+          "src": "gale-production-v1/spirit-summon/fx/hover-3.png",
+          "durationMs": 160
+        },
+        {
+          "src": "gale-production-v1/spirit-summon/fx/hover-4.png",
+          "durationMs": 160
+        }
+      ]
+    },
+    "bloom_garden_fx": {
+      "facing": "right",
+      "loop": false,
+      "anchor": {
+        "point": "center",
+        "x": 62,
+        "y": 66
+      },
+      "height": 32,
+      "frames": [
+        {
+          "src": "bloom-production-v1/garden-cast/fx/cast-1.png",
+          "durationMs": 140
+        },
+        {
+          "src": "bloom-production-v1/garden-cast/fx/cast-2.png",
+          "durationMs": 140
+        },
+        {
+          "src": "bloom-production-v1/garden-cast/fx/cast-3.png",
+          "durationMs": 140
+        },
+        {
+          "src": "bloom-production-v1/garden-cast/fx/cast-4.png",
+          "durationMs": 140
+        }
+      ]
+    },
+    "bloom_seed_fx": {
+      "facing": "right",
+      "loop": true,
+      "anchor": {
+        "point": "center",
+        "x": 64,
+        "y": 64
+      },
+      "height": 22,
+      "frames": [
+        {
+          "src": "bloom-production-v1/seed-toss/fx/projectile-1.png",
+          "durationMs": 90,
+          "anchor": {
+            "x": 49,
+            "y": 64
+          }
+        },
+        {
+          "src": "bloom-production-v1/seed-toss/fx/projectile-2.png",
+          "durationMs": 90,
+          "anchor": {
+            "x": 70,
+            "y": 65
+          }
+        },
+        {
+          "src": "bloom-production-v1/seed-toss/fx/projectile-3.png",
+          "durationMs": 90,
+          "anchor": {
+            "x": 70,
+            "y": 69
+          }
+        },
+        {
+          "src": "bloom-production-v1/seed-toss/fx/projectile-4.png",
+          "durationMs": 90,
+          "anchor": {
+            "x": 65,
+            "y": 60
+          }
+        }
+      ]
+    },
+    "bloom_shield_fx": {
+      "facing": "right",
+      "loop": false,
+      "anchor": {
+        "point": "center",
+        "x": 62,
+        "y": 63
+      },
+      "height": 58,
+      "frames": [
+        {
+          "src": "bloom-production-v1/shield-cast/fx/cast-1.png",
+          "durationMs": 150
+        },
+        {
+          "src": "bloom-production-v1/shield-cast/fx/cast-2.png",
+          "durationMs": 150
+        },
+        {
+          "src": "bloom-production-v1/shield-cast/fx/cast-3.png",
+          "durationMs": 150
+        },
+        {
+          "src": "bloom-production-v1/shield-cast/fx/cast-4.png",
+          "durationMs": 150
+        }
+      ]
+    },
+    "bloom_cast": {
+      "anchor": {
+        "point": "bottom-center",
+        "x": 128,
+        "y": 242
+      },
+      "height": 198,
+      "facing": "right",
+      "loop": false,
+      "frames": [
+        {
+          "src": "flow12/bloom/attack0.png",
+          "durationMs": 98,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/attack1.png",
+          "durationMs": 110,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/attack2.png",
+          "durationMs": 144,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        },
+        {
+          "src": "flow12/bloom/attack3.png",
+          "durationMs": 148,
+          "anchor": {
+            "x": 128,
+            "y": 242
+          }
+        }
+      ]
+    }
+  },
+  "projectiles": {},
+  "heroBases": {
+    "shade": {
+      "facing": "right",
+      "src": "flow12/shade/idle.png"
+    },
+    "bloom": {
+      "facing": "right",
+      "src": "flow12/bloom/idle.png"
+    },
+    "gale": {
+      "facing": "right",
+      "src": "flow12/gale/idle.png"
+    },
+    "blade": {
+      "facing": "right",
+      "src": "flow12/blade/idle.png"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "asset_provenance": "Shared props reuse the Oct02 transparent pack. Foothill courtyard art is isolated in assets/map/foothill-courtyard.",
+  "z_index": 0,
+  "draw_order_contract": "Build after the map background and before the player so props remain visible over terrain and behind the actor.",
+  "support_sampling": {
+    "max_vertical_distance_world": 250,
+    "fallback": "retry at the original landmark x, then skip if no same-region repair surface is found"
+  },
+  "assets": {
+    "foothill_shrine": {
+      "path": "res://assets/map/foothill-courtyard/shrine.png",
+      "native_size_px": [240, 276],
+      "anchor": "bottom_center",
+      "sha256": "0f8474b6e742135635fe7e554e5c7cd65f72488975b3c6ea084677296aa22ace"
+    },
+    "foothill_bamboo-stones": {
+      "path": "res://assets/map/foothill-courtyard/bamboo-stones.png",
+      "native_size_px": [417, 390],
+      "anchor": "bottom_center",
+      "sha256": "8468a7955cddb644dd37417092bb8e640648b8b01e81fa3b66d49f80ee3b1d7b"
+    },
+    "foothill_stone-lamp": {
+      "path": "res://assets/map/foothill-courtyard/stone-lamp.png",
+      "native_size_px": [367, 452],
+      "anchor": "bottom_center",
+      "sha256": "2dcd69b0b2e77d39c80d398208cb16bee1d0eaa9e8a3dfab5ca13885cb21b553"
+    },
+    "foothill_incense-table": {
+      "path": "res://assets/map/foothill-courtyard/incense-table.png",
+      "native_size_px": [527, 334],
+      "anchor": "bottom_center",
+      "sha256": "05e4aaa455df0c6df99bf74d7cbc527461cd548cf83c93f248f68f7748eb96b7"
+    },
+    "shrine": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/shrine.png",
+      "native_size_px": [395, 480],
+      "anchor": "bottom_center",
+      "sha256": "416db473958dfb1cf122a82bb8fe83290f7e3a5b697d0e9590b1e0fa943d40c5"
+    },
+    "incense": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/incense.png",
+      "native_size_px": [355, 419],
+      "anchor": "bottom_center",
+      "sha256": "3b092c5550c6da0751999f4f795dc71695879caf122088ae51897d6d1cfafe49"
+    },
+    "bamboo": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/bamboo.png",
+      "native_size_px": [417, 390],
+      "anchor": "bottom_center",
+      "sha256": "1671b33270b454a3b93cc541c556a693ebb201086db1ac7be15a7790a0976cbf"
+    },
+    "soul_lantern": {
+      "path": "res://assets/map/mossy-cavern/huashan-oct02/soul-lantern.png",
+      "native_size_px": [322, 445],
+      "anchor": "bottom_center",
+      "sha256": "72ada858b2e16a4ac4ed14c2872969e0d1abe8fdf6c7df5180f0131f6767ae77"
+    }
+  },
+  "placements": [
+    {
+      "id": "foothill_bamboo_stones",
+      "asset": "foothill_bamboo-stones",
+      "anchor_key": "spawn",
+      "offset_world": [-504, 0],
+      "height_world": 99
+    },
+    {
+      "id": "foothill_stone_lamp",
+      "asset": "foothill_stone-lamp",
+      "anchor_key": "spawn",
+      "offset_world": [-426, 0],
+      "height_world": 53
+    },
+    {
+      "id": "trial_entry_shrine",
+      "asset": "foothill_shrine",
+      "anchor_key": "trial_entry",
+      "offset_world": [-49, 0],
+      "height_world": 152,
+      "base_embed_world": 10
+    },
+    {
+      "id": "foothill_incense_table",
+      "asset": "foothill_incense-table",
+      "anchor_key": "spawn",
+      "offset_world": [-151, 0],
+      "height_world": 48
+    },
+    {
+      "id": "bow_incense",
+      "asset": "incense",
+      "anchor_key": "bow",
+      "offset_world": [-170, 0],
+      "height_world": 112,
+      "base_embed_world": 8,
+      "z": -1
+    },
+    {
+      "id": "forge_incense",
+      "asset": "incense",
+      "anchor_key": "forge",
+      "offset_world": [170, 0],
+      "height_world": 112
+    },
+    {
+      "id": "soul_lantern",
+      "asset": "soul_lantern",
+      "anchor_key": "soul",
+      "offset_world": [-165, 0],
+      "height_world": 142
+    },
+    {
+      "id": "summit_shrine",
+      "asset": "shrine",
+      "anchor_key": "summit",
+      "offset_world": [180, 0],
+      "height_world": 154
+    }
+  ]
+}

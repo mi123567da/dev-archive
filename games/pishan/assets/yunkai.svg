@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#1d4553"/><stop offset="1" stop-color="#0b1925"/></linearGradient>
+  <linearGradient id="light" x1="0" y1="0" x2="0.4" y2="1"><stop stop-color="#fff6d6"/><stop offset="1" stop-color="#dda14a"/></linearGradient>
+ </defs>
+ <rect x="8" y="8" width="240" height="240" rx="55" fill="url(#sky)" stroke="#c9ac72" stroke-width="5"/>
+ <circle cx="134" cy="106" r="73" fill="url(#light)"/>
+ <path fill="#538883" d="M26 148 68 102 92 131 143 78 181 125 202 104 232 143 232 184 27 184Z"/>
+ <path fill="#0c202c" d="M17 176 55 145 65 148 108 72 124 92 138 73 165 124 182 133 192 157 212 144 239 168 239 195Q230 235 199 236H59Q16 229 17 188Z"/>
+ <path d="M36 191 79 151 79 162 109 95 102 141 93 137 78 180Z" fill="#599890"/>
+ <path fill="url(#light)" d="M152 28 118 102 133 107 97 173 120 160 113 187 87 218 162 218 134 194 135 158 165 138 130 145 154 97 136 95Z"/>
+ <path d="M166 91 188 143 177 136 197 170 170 160 158 122 170 127Z" fill="#90bbae"/>
+ <path d="M27 209C63 191 78 210 100 193M164 191C191 182 203 197 230 178" stroke="#739c91" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg>

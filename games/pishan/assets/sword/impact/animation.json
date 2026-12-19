@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "actor_id": "sword",
+  "action": "impact",
+  "canvas_px": [
+    512,
+    512
+  ],
+  "origin_px": [
+    256,
+    256
+  ],
+  "facing": "left; radial fragments may mirror with attack",
+  "world_units_per_pixel": 0.10909090909090909,
+  "loop": false,
+  "frame_count": 4,
+  "duration_ms": 160,
+  "fps": 25,
+  "frames": [
+    {
+      "frame": 0,
+      "file": "impact/frame_00.png",
+      "phase": "point-contact",
+      "start_ms": 0,
+      "duration_ms": 40,
+      "sha256": "ef1aee8c61e0cdee3bdb37b96b15284fc18bc1f781b57eede7ae0783abdee983",
+      "alpha_bbox": [
+        212,
+        195,
+        303,
+        299
+      ],
+      "atlas_rect_px": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 1,
+      "file": "impact/frame_01.png",
+      "phase": "compact-star",
+      "start_ms": 40,
+      "duration_ms": 40,
+      "sha256": "0aeb83a66575e0f5dcf7dc6a266df7c674c8a5e378733c218ca1f4670ba2ba23",
+      "alpha_bbox": [
+        99,
+        122,
+        404,
+        380
+      ],
+      "atlas_rect_px": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 2,
+      "file": "impact/frame_02.png",
+      "phase": "separated-curved-sparks",
+      "start_ms": 80,
+      "duration_ms": 40,
+      "sha256": "3fe31132b9335d996961498d6daf6c1f94e6d23e295729fd08290512fa72930d",
+      "alpha_bbox": [
+        103,
+        107,
+        441,
+        395
+      ],
+      "atlas_rect_px": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    {
+      "frame": 3,
+      "file": "impact/frame_03.png",
+      "phase": "sparse-decay",
+      "start_ms": 120,
+      "duration_ms": 40,
+      "sha256": "ec66bf07176773135b38275522d6a7093687ac1d5f227668bfac25f80351c80d",
+      "alpha_bbox": [
+        164,
+        122,
+        401,
+        371
+      ],
+      "atlas_rect_px": [
+        512,
+        512,
+        512,
+        512
+      ]
+    }
+  ],
+  "events": [
+    {
+      "at_ms": 0,
+      "name": "confirmed_contact_visual",
+      "may_call_hit": false
+    },
+    {
+      "at_ms": 160,
+      "name": "hide"
+    }
+  ],
+  "source": {
+    "generation_tool": "built_in_image_gen",
+    "raw_path": "art/impact/raw-sheet.png",
+    "raw_sha256": "8db2194692227433df913062b1f04da8dcaa788f87e0f92af0114d307be7f9f8",
+    "prompt_path": "art/impact/prompt-used.txt"
+  },
+  "event_authority": "Actual combat caller supplies world-space contact position. Hit count alone supplies no position.",
+  "status": "asset_and_isolated_godot_qc_passed",
+  "godot_evidence": "evidence/godot/verification-summary.json"
+}
