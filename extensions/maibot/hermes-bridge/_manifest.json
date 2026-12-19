@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "id": "hermes-bridge",
+  "version": "1.0.0",
+  "name": "Hermes Agent 桥接",
+  "description": "把 QQ 私聊消息桥接到电脑上的 Hermes Agent（hermes -z 单次执行），结果发回 QQ。白名单用户专用。",
+  "author": {
+    "name": "local",
+    "url": "https://github.com/local"
+  },
+  "license": "MIT",
+  "urls": {
+    "repository": "https://github.com/local/hermes-bridge"
+  },
+  "host_application": "maibot",
+  "sdk": "maibot_sdk",
+  "capabilities": [
+    "command",
+    "event_handler",
+    "api"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "Hermes Agent 桥接",
+      "description": "把 QQ 私聊消息桥接到电脑上的 Hermes Agent"
+    }
+  },
+  "min_sdk_version": "2.7.1"
+}

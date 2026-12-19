@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autocut-pro"
+version = "3.0.0"
+description = "口播视频智能粗剪与可视化剪辑工作台"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "av==15.1.0",
+    "faster-whisper>=1.2.0",
+    "silero-vad>=6.0",
+    "opencc-python-reimplemented>=0.1.7",
+    "srt>=3.5.3",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.0",
+    "numpy>=1.26.0",
+    "onnxruntime>=1.18.0",
+    "torch>=2.3.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12",
+    "nvidia-cuda-nvrtc-cu12",
+]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27.0",
+    "matplotlib>=3.8",
+    "pandas>=2.0",
+    "psutil>=5.9",
+    "nvidia-ml-py>=12.0",
+]
+
+[project.scripts]
+autocut-pro = "autocut_pro.__main__:main"
+
+[tool.setuptools]
+py-modules = ["env_bootstrap"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["autocut_pro*"]
+
+[tool.setuptools.package-data]
+autocut_pro = ["web/static/*"]

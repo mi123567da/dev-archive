@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映室 · 写实精修</title>
+<style>
+:root{color-scheme:dark;--bg:#161718;--panel:#202123;--surface:#28292b;--stroke:#383a3d;--ink:#f5f1eb;--sub:#b9b8b4;--quiet:#a09f9b;--gold:#f2bb79;--light:#ffd59e;--tint:#372f26;--dark:#291e12;--green:#94c8a1;--clear:transparent;--danger:#ffac98;--mono:Consolas,monospace;--display:"STZhongsong","SimSun",serif;--ui:"HarmonyOS Sans SC","Microsoft YaHei UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 var(--ui)}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;background:none;border:1px solid var(--clear);border-radius:9px;padding:9px 12px;transition:background .16s,color .16s}button:enabled:hover{background:var(--stroke);color:var(--ink)}button:disabled{opacity:.42;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,p{margin:0}svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex-shrink:0}input[type=range]{accent-color:var(--gold);cursor:pointer}a{color:var(--gold)}[hidden]{display:none!important}
+header,main,footer{max-width:1660px;margin:auto;padding:0 clamp(18px,3.5vw,62px)}
+header,.row,.bar,footer,.option,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:82px}.brand svg{width:38px;height:38px;color:var(--gold)}h1{font:700 26px var(--display);letter-spacing:3px}.brand span{font-size:14px;color:var(--sub);border-left:1px solid var(--stroke);padding-left:15px;letter-spacing:2px}.online{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-right:10px}.online:before{content:'';width:7px;height:7px;border-radius:100%;background:var(--green)}.outline{border-color:var(--stroke);background:var(--panel);font-size:14px}.dim{color:var(--sub)}main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;min-height:620px;height:calc(100dvh - 135px);max-height:1200px}
+.scene,aside{border:1px solid var(--stroke);border-radius:16px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;min-width:0;min-height:0}.bar{min-height:58px;padding:0 18px;border-bottom:1px solid var(--stroke);font-size:14px}.bar button{padding:6px 9px}.bar .row{min-width:0}.filename{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:25vw}.tag{color:var(--quiet);font:13px var(--mono);white-space:nowrap}.canvas{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:#111213}.canvas.drag{outline:2px solid var(--gold);outline-offset:-5px}.canvas.drag:after{content:'松开即可载入照片';display:grid;place-items:center;position:absolute;inset:0;background:#171717e8;color:var(--gold);font-size:20px;z-index:5;pointer-events:none}
+#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:radial-gradient(ellipse at 50% 40%,#2a2825 0%,#1a1b1c 56%,#191a1b 84%);text-align:center}#empty:before{content:'';inset:22px;position:absolute;border:1px dashed #494744;border-radius:10px;pointer-events:none}
+#empty h2{font-size:23px;letter-spacing:1px;font-weight:600}#empty p{font-size:14px;color:var(--sub);margin-top:-9px}#empty small{font-size:12px;color:var(--quiet);letter-spacing:.5px}.art{width:200px;height:auto;margin-bottom:7px;stroke:none}.primary{font-weight:700;border-color:var(--gold);color:var(--dark);background:var(--gold);font-size:16px;padding:13px 23px}.primary:enabled:hover{background:var(--light);color:var(--dark)}#choose{margin-top:8px;padding:11px 26px}
+aside{padding:23px 23px 20px;overflow:auto}aside h2{font-size:19px;letter-spacing:1px}.mini{font-size:13px;color:var(--quiet);font-weight:400}.split{height:1px;background:var(--stroke);flex-shrink:0;margin:19px 0}fieldset{padding:0;border:0;margin:0;min-inline-size:0}legend{font-weight:600;margin-bottom:12px;padding:0}.presets{display:grid;gap:9px}.preset{width:100%;text-align:left;justify-content:flex-start;gap:13px;border:1px solid var(--stroke);background:var(--surface);padding:12px 14px;border-radius:11px;white-space:normal}.preset span{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:600}.preset small,.option small{color:var(--sub);font-size:13px;font-weight:400}.preset svg{width:25px;height:25px;color:var(--sub)}.preset:after{content:'';margin-left:auto;width:14px;height:14px;border:1px solid #77787a;border-radius:50%;flex:none}.preset[aria-pressed=true],.preset[aria-pressed=true]:enabled:hover{background:var(--tint);border-color:var(--gold);color:var(--gold)}.preset[aria-pressed=true] svg{color:var(--gold)}.preset[aria-pressed=true]:after{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 3px var(--tint)}.option{cursor:pointer}.option+.option{margin-top:18px}.option small{display:block;margin-top:3px}.features{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;color:var(--sub);cursor:pointer}.features input{margin:0;width:15px;height:15px;accent-color:var(--gold)}.switch{appearance:none;display:block;flex-shrink:0;width:40px;height:23px;border-radius:16px;background:#515255;cursor:pointer;position:relative;margin:0}.switch:before{content:'';position:absolute;top:3px;left:3px;border-radius:50%;width:17px;height:17px;background:#eee;transition:transform .16s}.switch:checked{background:var(--gold)}.switch:checked:before{transform:translateX(17px);background:var(--dark)}.action{margin-top:auto;padding-top:18px}.action button{width:100%}.action p{text-align:center;font-size:12px;color:var(--sub);margin-top:10px}.action #stop{border-color:var(--stroke);margin-top:12px}progress{width:100%;height:8px;accent-color:var(--gold)}#message{font-size:13px;min-height:20px;white-space:normal;word-break:break-all}.error{color:var(--danger)}.bottom{min-height:54px;padding:9px 16px;font-size:13px;color:var(--sub);border-top:1px solid var(--stroke);display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}.bottom button{padding:5px 10px}.bottom button[aria-pressed=true],#pen[aria-pressed=true]{background:var(--tint);color:var(--gold)}select{border:1px solid var(--stroke);border-radius:7px;background:var(--surface);padding:5px 8px;font-size:13px}.bottom input{width:95px}.bottom label{display:flex;align-items:center;gap:8px}
+#frame{position:relative;user-select:none;overflow:hidden}#frame img,#paint,#after,#compare{position:absolute;width:100%;height:100%;inset:0;display:block;-webkit-user-drag:none}#cursor{pointer-events:none;position:absolute;border:1px solid white;box-shadow:0 0 0 1px #0008;border-radius:50%;transform:translate(-50%,-50%)}#paint{opacity:.55;cursor:crosshair;touch-action:none}#compare{opacity:0;margin:0;cursor:ew-resize;touch-action:none}#divider{background:var(--ink);width:2px;position:absolute;top:0;bottom:0;pointer-events:none;left:50%}#divider:before{content:'‹ ›';font:700 22px/37px var(--ui);text-align:center;white-space:pre;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);width:37px;height:37px;border-radius:50%;box-shadow:0 1px 8px #0006}.side{position:absolute;top:12px;border-radius:6px;padding:4px 10px;background:#18191ac9;font-size:12px;pointer-events:none}.left{left:12px}.right{right:12px}
+footer{min-height:52px;color:var(--quiet);font-size:12px}footer .row{gap:7px}footer svg{width:15px;height:15px}#exit{padding:3px 5px}dialog{background:var(--panel);border:1px solid var(--stroke);color:var(--ink);border-radius:14px;width:min(440px,92vw);padding:26px}dialog::backdrop{background:#000a}dialog h2{font-size:20px;margin-bottom:14px}dialog p{margin:12px 0;font-size:14px;color:var(--sub)}dialog b{color:var(--ink)}dialog button{width:100%;margin-top:9px}#notice{color:var(--light);font-size:13px;line-height:1.6;margin-top:12px}.square{padding:9px}#doneName{word-break:break-all}
+@media(min-width:1000px) and (max-height:820px){header{height:66px}main{height:calc(100dvh - 110px);min-height:574px}aside{padding:12px 20px}.preset{padding:9px 13px}.split{margin:14px 0}.option+.option{margin-top:14px}.action{padding-top:14px}.bar{min-height:50px}footer{min-height:44px}}
+@media(max-width:999px){main{grid-template-columns:minmax(0,1fr) 302px;gap:12px;padding:0 14px}header,footer{padding:0 15px}aside{padding:14px}.preset{padding:10px;gap:9px}.preset svg{width:21px}.bar{padding:0 9px}.bar .row{gap:4px}.art{width:155px}.filename{max-width:15vw}.tag{display:none}}
+@media(max-width:760px){header{height:64px}.brand span,.online,footer .extras,.wide{display:none}main{display:flex;flex-direction:column;min-height:0;height:auto;max-height:none}.scene{height:clamp(450px,62dvh,620px);flex:none}.art{width:140px;margin:0}#empty{gap:12px}#empty h2{font-size:20px}#empty p{font-size:13px}#empty:before{inset:12px}.bar{min-height:48px}.bottom{padding:6px 9px;min-height:45px}.presets{grid-template-columns:repeat(3,1fr);gap:6px}.preset{padding:12px 4px;justify-content:center}.preset small,.preset:after{display:none}.preset svg{width:18px}.preset span{font-size:14px}.split{margin:15px 0}.filename{max-width:30vw}aside{overflow:visible}.brand{gap:8px}.brand svg{width:31px}h1{font-size:23px}footer{gap:4px}.option+.option{margin-top:14px}.row{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+aside{overflow:hidden;padding:0}
+#panelTop{padding:16px 20px 12px;flex:none}
+#panelTop h2{font-size:17px}
+#reset{padding:5px 0 5px 8px}
+#switcher{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:10px;padding:4px}
+#switcher button{font-size:14px;font-weight:600;padding:8px 4px;color:var(--sub);gap:7px}
+#switcher button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #0004}
+#switcher svg{color:var(--gold);width:17px;height:17px}
+#switcher #lightTab{color:var(--gold)}
+#switcher #lightTab[aria-pressed=true]{background:var(--tint);border-color:var(--gold)}
+#controls{flex:1;overflow-y:auto;min-height:0;scrollbar-color:#575451 var(--panel);scrollbar-width:thin;padding:6px 20px 10px}
+#controls .preset{padding:10px 13px}
+#controls .split{margin:15px 0}
+#lookSettings legend{margin-bottom:8px;font-size:14px}
+#lookChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#lookChoices button{position:relative;min-height:37px;background:var(--surface);border:1px solid var(--stroke);font-size:14px;padding:6px 4px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+#lookChoices button[data-style=balance]:not([aria-pressed=true]){color:var(--gold)}
+#lookChoices button:hover{border-color:var(--quiet)}
+#lookChoices button[aria-pressed=true]{color:var(--gold);background:var(--tint);border-color:var(--gold)}
+#lookDetail{margin:11px 0 9px;line-height:1.5}
+#lookDesc,#lightHint,#retouchHint{color:var(--sub);font-size:13px}
+#lookRefs{color:var(--quiet);font-size:12px;overflow-wrap:anywhere}
+#refRow{margin-top:4px;min-height:23px;gap:6px}
+#copyPrompt,#enableRetouch{color:var(--gold);font-size:13px;padding:3px 5px}
+#copyPrompt svg{width:15px;height:15px}
+#manual{color:var(--quiet);font-size:12px;font-weight:400;margin-left:10px}
+.adjust{display:grid;grid-template-columns:auto minmax(0,1fr) 32px;align-items:center;gap:12px;min-height:39px;font-size:14px}
+.adjust>span{display:flex;align-items:center;gap:7px}
+.adjust svg{width:16px;height:16px;color:var(--gold)}
+.adjust output{text-align:right;font:15px var(--mono);color:var(--gold)}
+.adjust input{margin:0;width:100%;min-width:0;height:29px}
+#optMode{margin-top:10px;border-top:1px solid var(--stroke);padding-top:12px;font-size:14px}
+#lightHint{margin-top:6px}
+#retouchHint{margin-bottom:11px;background:var(--tint);border-radius:9px;padding:8px 11px}
+#settings:disabled{opacity:.5}
+#lookSummary{font-size:12px;margin-bottom:9px;overflow-wrap:anywhere;line-height:1.45;color:var(--light);text-align:center}
+#notice{padding:4px 20px 8px;margin:0;flex:none;max-height:64px;overflow:auto}
+.action{flex:none;padding:10px 20px 14px;border-top:1px solid var(--stroke);background:var(--panel)}
+.action #tip{overflow-wrap:anywhere;margin-top:6px}
+.action .primary{padding:11px 18px}
+#promptText{width:100%;height:180px;border:1px solid var(--stroke);border-radius:7px;padding:10px;color:var(--ink);font:14px/1.6 var(--ui);resize:vertical;background:var(--bg)}
+@media (min-width:761px) and (max-height:850px){
+ #panelTop{padding:11px 17px 9px}
+ #controls{padding:4px 17px 9px}
+ #switcher{margin-top:6px}
+ #controls .preset{padding:8px 12px}
+ #controls .split{margin:11px 0}
+ #lookChoices{gap:6px}
+ #lookChoices button{min-height:31px;padding-block:4px}
+ #lookDetail{margin:6px 0 3px} #refRow{margin-top:0} #lightHint{margin-top:4px;line-height:1.38} #lookSettings legend{margin-bottom:5px}
+ .adjust{min-height:35px}
+ #optMode{padding-top:7px;margin-top:4px}
+ .action{padding:9px 17px 11px}
+ #lookSummary{margin-bottom:6px}
+ .action .primary{padding:10px 18px}
+}
+@media (max-width:760px){
+ aside{overflow:visible}
+ #panelTop{padding:12px 15px 9px}
+ #switcher{margin-top:7px}
+ #controls{overflow:visible;padding:6px 15px 12px}
+ .action{padding:12px 15px 15px}
+ #controls .preset{padding:12px 4px}
+ #lookChoices button{min-height:43px}
+ .adjust{min-height:46px}
+ #switcher button{min-height:42px}
+ #copyPrompt{min-height:36px}
+ #notice{padding-inline:15px}
+}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="logo" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="10"/><circle cx="18" cy="18" r="10.3"/><path d="M18 8l6 11m4-2-11 6m1 5-6-11M8 19l11-6"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 012-2h5l2 3h7a2 2 0 012 2v2M3 18l2-7h17l-2 8a2 2 0 01-2 1H5a2 2 0 01-2-2Z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.35"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.5"/><path d="M4 18l5-5 3 3 4-5 5 6"/></symbol>
+<symbol id="penIcon" viewBox="0 0 24 24"><path d="M9 14l9-11a2.2 2.2 0 013 3l-11 9M4 15q2-4 6 0c2 5-4 7-8 5q2-1 2-5Z"/></symbol>
+<symbol id="shine" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M4 21 15 10M6 19C-2 6 14 7 20 3c1 12-3 19-14 16Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+<symbol id="detail" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5M7 11l2.4-3 2.3 5 2.4-3"/></symbol>
+<symbol id="iris" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m12 2.5 5.5 9.7M21 9l-10 6m1 6.5L6.5 12M3 15l10-6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4.5 14H11l-1 8 9.5-12H13Z"/></symbol>
+<symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3m-4 4v3"/></symbol>
+</svg>
+<header><div class="brand"><svg><use href="#logo"/></svg><h1>映室</h1><span>写实精修</span></div><div class="row"><span class="online">本机工作台</span><button class="outline" id="open"><svg><use href="#folder"/></svg>成品文件夹</button><button class="square dim" id="help" aria-label="使用帮助"><svg><use href="#info"/></svg></button></div></header>
+<main>
+<section class="scene" aria-label="照片预览">
+<div class="bar"><div class="row"><svg class="dim"><use href="#photo"/></svg><span class="filename" id="filename">照片预览</span><span id="size" class="tag"></span></div>
+<div class="row" id="tools" hidden><button id="pen" aria-pressed="false"><svg><use href="#penIcon"/></svg>画笔</button><button id="change" class="outline">换一张</button></div></div>
+<div class="canvas" id="drop">
+<div id="empty">
+<svg class="art" viewBox="0 0 216 152" role="img" aria-label="叠放的日落山景照片">
+<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#675867"/><stop offset=".49" stop-color="#e89872"/><stop offset="1" stop-color="#ffdd9d"/></linearGradient><clipPath id="cut"><rect x="32" y="23" width="152" height="104" rx="6"/></clipPath>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<g transform="rotate(-12 105 80)"><rect x="22" y="19" width="163" height="115" rx="9" fill="#484442" stroke="#827468"/><path d="M33 32h139v88H33Z" fill="#302f30"/></g>
+<g transform="rotate(6 108 74)"><rect x="25" y="16" width="166" height="119" rx="11" fill="#e9d9bf"/>
+<g clip-path="url(#cut)"><rect x="32" y="23" width="152" height="104" fill="url(#sky)"/><circle cx="133" cy="69" r="20" fill="#ffdf9f"/>
+<path fill="#a76451" d="M30 74 55 62 63 64 90 79 104 78 130 88 152 79 173 63 190 65V131H30Z"/>
+<path fill="#6b4946" d="M30 72 62 76 91 93 115 91 143 79 149 81 175 71 190 73V131H30Z"/>
+<path fill="#40383d" d="M30 103 52 94 67 88 101 99 124 103 166 83 188 77V131H30Z"/>
+<path fill="#26282e" d="M30 91 50 99 72 102 88 109 116 112 134 106 158 105 191 94V131H30Z"/>
+<path stroke="#533d39" stroke-width="1.4" d="M66 48q5-1 8 2 2-5 7-5M85 53q3 0 5 2 2-4 5-4"/><rect filter="url(#grain)" width="200" height="150" opacity=".19"/></g></g></svg>
+<h2>把照片拖到这里</h2><p>也可以按 Ctrl + V 粘贴图片</p>
+<button class="primary" id="choose"><svg><use href="#photo"/></svg>选择照片</button><small>JPG　/　PNG　/　WebP　·　最大 50 MB</small>
+</div>
+<input id="file" type="file" hidden accept="image/jpeg,image/png,image/webp">
+<div id="frame" hidden><img id="before" alt="原图"><img id="after" alt="精修结果" hidden><canvas id="paint" hidden></canvas><div id="cursor" hidden></div><div id="divider" hidden></div><span class="side left" hidden>原图</span><span class="side right" hidden>精修</span><input type="range" id="compare" min="0" max="100" value="50" aria-label="移动对比线" hidden></div>
+</div>
+<div class="bottom" id="hint">精修会另存为 PNG，保留原尺寸</div>
+<div class="bottom" id="brush" hidden><select id="mode" aria-label="涂抹用途"><option value="protect">保护涂过的区域</option><option value="only">只修涂过的区域</option></select><label>笔刷<input type="range" id="radius" min="5" max="110" value="42"></label><button id="undo">撤销</button><button id="clear">清空</button></div>
+<div class="bottom" id="view" hidden><button id="orig">原图</button><button id="split">滑动对比</button><button id="edited">精修</button></div>
+</section>
+<aside>
+<div id="panelTop">
+<div class="row"><h2>照片设置</h2><button class="mini" id="reset">恢复默认</button></div>
+<div id="switcher" role="group" aria-label="设置分类">
+<button id="retouchTab" aria-pressed="true" aria-controls="retouchPanel"><svg><use href="#sliders"/></svg>写实精修</button>
+<button id="lightTab" aria-pressed="false" aria-controls="lookSettings"><svg><use href="#iris"/></svg>人像光效</button>
+</div>
+</div>
+<div id="controls">
+<section id="retouchPanel">
+<div id="retouchHint" hidden>当前只调光效，画笔与重绘均已暂停。<button id="enableRetouch">同时精修</button></div>
+<fieldset id="settings"><legend>精修强度</legend><div class="presets">
+<button class="preset" aria-pressed="false"><svg><use href="#leaf"/></svg><span>轻柔<small>轻微调整，尽量贴近原片</small></span></button>
+<button class="preset" aria-pressed="true"><svg><use href="#sun"/></svg><span>自然<small>细化光影、发丝与衣物纹理</small></span></button>
+<button class="preset" aria-pressed="false"><svg><use href="#detail"/></svg><span>细致<small>增强纹理，细节变化更明显</small></span></button>
+</div><div class="split"></div>
+<label class="option"><span>保护人脸<small>默认保留检测到的整张脸</small></span><input id="face" type="checkbox" class="switch" role="switch" checked></label>
+<label class="features" id="featureLine"><input type="checkbox" id="features">保留五官，轻修皮肤</label>
+<label class="option" style="margin-top:16px"><span>加强结构约束<small>用 Tile 稳定轮廓，耗时稍长</small></span><input id="tile" type="checkbox" class="switch" role="switch"></label>
+</fieldset>
+</section>
+<fieldset id="lookSettings" hidden>
+<legend>选择光效<span id="manual">可单独调整虚化或直闪</span></legend>
+<div id="lookChoices" role="group" aria-label="光效预设"></div>
+<div id="lookDetail">
+<p id="lookDesc"></p>
+<div class="row" id="refRow">
+<span id="lookRefs"></span>
+<button id="copyPrompt"><svg><use href="#duplicate"/></svg><span id="copyLabel">复制提示词</span></button>
+</div>
+</div>
+<label class="adjust"><span><svg><use href="#iris"/></svg>背景虚化</span>
+<input type="range" min="0" max="100" step="1" value="0" id="aperture" aria-label="背景虚化强度">
+<output id="apertureValue" for="aperture">0</output></label>
+<label class="adjust"><span><svg><use href="#bolt"/></svg>正面直闪</span>
+<input type="range" min="0" max="100" step="1" value="0" id="flash" aria-label="正面直闪强度">
+<output id="flashValue" for="flash">0</output></label>
+<label class="option" id="optMode"><span>只调光效 · 不重绘五官<small>关闭后同时用 RealVisXL 精修</small></span><input id="opticsOnly" type="checkbox" class="switch" role="switch"></label>
+<p id="lightHint">推荐单人照。全图光效会调整明暗和焦外，画笔与人脸保护只对重绘生效。</p>
+</fieldset>
+</div>
+<div role="status" id="notice" hidden></div>
+<div class="action"><div id="lookSummary" hidden></div><div id="running" hidden><div class="row"><span id="message" role="status"></span><span id="percent" class="tag"></span></div><progress max="100" value="0"></progress><button id="stop">取消处理</button></div>
+<button id="go" class="primary" disabled><svg><use href="#shine"/></svg><span id="goText">开始精修</span></button>
+<p id="tip">请先选择一张照片</p></div></aside></main>
+<footer><div class="row"><svg><use href="#lock"/></svg>仅在本机处理<span class="extras">　·　RealVisXL V5.0　/　SDXL</span></div><button id="exit">退出工作台</button></footer>
+<dialog id="promptDialog"><h2>复制生成提示词</h2><p>可在 GPT Image 或 Nano Banana 中使用。选中文字，按 Ctrl + C 复制。</p><textarea readonly id="promptText"></textarea><button class="primary" id="promptClose">关闭</button></dialog>
+<dialog id="guide"><h2>第一次使用</h2><p><b>一键精修</b>　拖入单张成图，保留默认选项，点「开始精修」。完成后拖动分界线对比，成品自动存入右上角的文件夹。</p>
+<p><b>光圈和直闪</b>　点「人像光效」选预设，或直接拖动两条滑块。只要背景虚化，就把直闪拉到 0。只要正面补光，就把虚化拉到 0。点下方按钮生成后可滑动对比。</p>
+<p><b>只调光效</b>　适合单人照。选择新光效时默认跳过重绘，保留五官形状与姿势。想同时精修可关掉此开关，再到「写实精修」选择强度。画笔与人脸保护只管重绘，整体光色仍会变化。点「恢复默认」即可回到原精修。</p>
+<p><b>精确保护</b>　人脸检测可能漏掉侧脸或小脸。需要严格保留时，点画笔，选「保护涂过的区域」，把脸和轮廓涂满。涂色只用来标记，不会出现在成品里。</p>
+<p><b>局部精修</b>　选「只修涂过的区域」再涂抹。人脸保护优先。勾选「保留五官，轻修皮肤」可让脸颊少量参与精修，眼鼻和嘴部仍受保护。很小的人脸默认整脸保护。支持 Ctrl + Z 撤销。</p>
+<p><b>本机运行</b>　照片上限 2400 万像素。首次加载需要一些时间。完成后自动释放显存。关掉网页不会中断当前任务，点「退出工作台」可关闭本机服务。</p>
+<button class="primary" id="ok">知道了</button></dialog><script>
+const $=id=>document.getElementById(id), key='__KEY__',$$=selector=>[...document.querySelectorAll(selector)]
+let source=null,level=1,busy=false,painting=false,lines=[],drawing=false,result=false,session='',fileUrl='',resultUrl='',pending=0
+const canvas=$('paint'),ctx=canvas.getContext('2d'),pic=$('before'),processed=$('after'),frame=$('frame')
+const show=(id,on=true)=>$(id).hidden=!on
+const pressed=(el,v)=>el.setAttribute('aria-pressed',String(v))
+const looks=__LOOKS__
+let lookIndex=0,copyClock=0
+const lightingActive=()=>lookIndex!==0||+$('aperture').value>0||+$('flash').value>0
+const onlyLight=()=>$('opticsOnly').checked&&lightingActive()
+function setPanel(light){
+ show('retouchPanel',!light);show('lookSettings',light)
+ pressed($('retouchTab'),!light);pressed($('lightTab'),light)
+ $('controls').scrollTop=0
+}
+$('retouchTab').onclick=()=>setPanel(false)
+$('lightTab').onclick=()=>setPanel(true)
+function refreshControls(){
+ const look=looks[lookIndex],a=+$('aperture').value,f=+$('flash').value
+ const active=lightingActive(),only=onlyLight()
+ $('apertureValue').textContent=a;$('flashValue').textContent=f
+ $('opticsOnly').disabled=!active
+ if(!active)$('opticsOnly').checked=false
+ $('settings').disabled=busy||only
+ $('lookSettings').disabled=busy
+ $('enableRetouch').disabled=busy
+ $('pen').disabled=busy||only
+ $('pen').title=only?'关闭「只调光效」后可用画笔选择重绘范围':'选择重绘范围'
+ if(only&&painting)pen(false)
+ if(!painting&&!result)$('hint').textContent=only?'只调光效 · 原尺寸另存为 PNG':lines.length?($('mode').value==='only'?'已设置局部精修范围':'已设置手动保护范围'):'精修会另存为 PNG，保留原尺寸'
+ show('retouchHint',only)
+ show('lookSummary',active&&!busy)
+ $('lookSummary').textContent=(lookIndex?look.title:'手动光效')+' · 虚化 '+a+' · 直闪 '+f+(only?'':' · 含精修')
+ $('goText').textContent=only?(result?'从原图重调光效':'应用光效'):active?'精修并应用光效':result?'从原图再修一次':'开始精修'
+}
+function chooseLook(i){
+ const look=looks[i];lookIndex=i;wasZero=i===0
+ for(const field of ['aperture','flash'])$(field).value=Number(look[field])||0
+ $('opticsOnly').checked=i!==0
+ $$('#lookChoices button').forEach((btn,k)=>pressed(btn,k===i))
+ $('lookDesc').textContent=look.desc||'只修改滑块也可以自由搭配光效。'
+ $('lookRefs').textContent=look.refs?'参考 '+look.refs:''
+ show('copyPrompt',!!look.prompt)
+ show('refRow',!!(look.refs||look.prompt))
+ clearTimeout(copyClock);$('copyLabel').textContent='复制提示词'
+ refreshControls()
+}
+for(const [i,look] of looks.entries()){
+ const button=document.createElement('button')
+ button.type='button';button.textContent=look.title
+ button.dataset.style=look.id;button.onclick=()=>chooseLook(i)
+ $('lookChoices').append(button)
+}
+let wasZero=true
+for(const id of ['aperture','flash'])$(id).oninput=()=>{
+ if(lookIndex===0&&wasZero&&lightingActive())$('opticsOnly').checked=true
+ clearTimeout(copyClock);$('copyLabel').textContent='复制提示词'
+ wasZero=!lightingActive();refreshControls()
+}
+$('opticsOnly').onchange=refreshControls
+$('enableRetouch').onclick=()=>{$('opticsOnly').checked=false;refreshControls()}
+$('copyPrompt').onclick=async()=>{
+ const i=lookIndex,look=looks[i],a=+$('aperture').value,f=+$('flash').value
+ let text=look.prompt
+ if(a!==look.aperture||f!==look.flash){
+  const tone=['延续原图环境光色。','保留现场的主光方向和色温。','沿用室内灯光和自然发丝反光。','顺着原有光线保留柔和暖色窗光，阴影中性。','保留日间自然光色。','保留暗室现场的光线和阴影。','远处环境稍偏冷，保留暖色灯光，肤色中性。','暗部有层次，远处现有暖灯与周围环境分离。'][i]
+  const lens=a===0?'保持原有景深，不增加虚化。':(a<24?'轻微柔化远景，环境保持可辨。':a<60?'近眼清晰，背景随着距离逐渐变柔和。':'大光圈拍摄感，近眼对焦，远处真实灯点形成圆形焦外光斑，不凭空加灯。')
+  const light=f===0?'不增加闪光。':(f<35?'镜头正上方有一丝很轻的正面补光。':f<68?'用适中的机顶补闪提亮脸和衣物，保留现场光。':'近轴直闪，人物明显亮于背景，近墙出现短影，高光不过曝。')
+  text='以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。'+tone+lens+light+'保留皮肤纹理和发丝细缝，避免磨皮、锐化白边和抠图轮廓。'
+ }
+ if(!text)return
+ try{
+  await navigator.clipboard.writeText(text)
+  if(i!==lookIndex)return
+  $('copyLabel').textContent='已复制'
+  clearTimeout(copyClock);copyClock=setTimeout(()=>$('copyLabel').textContent='复制提示词',1800)
+ }catch{
+  $('promptText').value=text;$('promptDialog').showModal();$('promptText').select()
+ }
+}
+$('promptClose').onclick=()=>$('promptDialog').close()
+chooseLook(0)
+function say(text='',err=false){$('notice').textContent=text;$('notice').classList.toggle('error',err);show('notice',!!text)}
+async function api(path,opts={}){
+ const res=await fetch(path,{...opts,headers:{'X-Studio':key,...opts.headers}})
+ if(!res.ok)throw Error((await res.json()).error||'工作台暂时不可用')
+ return path.startsWith('/image/')?res.blob():res.json()
+}
+function select(i){level=i;$$('.preset').forEach((el,n)=>pressed(el,n===i))}
+$$('.preset').forEach((el,i)=>el.onclick=()=>select(i))
+$('face').onchange=()=>show('featureLine',$('face').checked)
+$('help').onclick=()=>$('guide').showModal()
+$('ok').onclick=()=>$('guide').close()
+$('open').onclick=()=>api('/open',{method:'POST'}).catch(()=>say('工作台已关闭，请重新启动',true))
+$('exit').onclick=async()=>{if(busy)return;try{await api('/exit',{method:'POST'});document.querySelector('main').innerHTML='<p>工作台已关闭，可以关闭本页。再次使用请双击「映室 · 一键精修」。</p>';document.querySelector('header').remove();document.querySelector('footer').remove()}catch{say('工作台已关闭',true)}}
+function fit(){
+ if(!pic.naturalWidth)return
+ const ratio=Math.min($('drop').clientWidth/pic.naturalWidth,$('drop').clientHeight/pic.naturalHeight)
+ frame.style.width=pic.naturalWidth*ratio+'px';frame.style.height=pic.naturalHeight*ratio+'px'
+}
+new ResizeObserver(fit).observe($('drop'))
+function mode(name){
+ const split=name==='split'
+ for(const id of ['orig','split','edited'])pressed($(id),id===name)
+ for(const id of ['divider','compare'])show(id,split)
+ $$('.side').forEach(e=>e.hidden=!split)
+ show('after',name!=='orig')
+ $('compare').value=50
+ processed.style.clipPath=split?'inset(0 0 0 50%)':'none'
+ $('divider').style.left='50%'
+}
+for(const id of ['orig','split','edited'])$(id).onclick=()=>mode(id)
+$('compare').oninput=()=>{let v=$('compare').value+'%';$('divider').style.left=v;processed.style.clipPath='inset(0 0 0 '+v+')'}
+function pen(on){
+ show('cursor',false);painting=on;pressed($('pen'),on);show('paint',on);show('brush',on);show('hint',!on&&!result);show('view',!on&&result)
+ mode(result&&!on?'split':'orig')
+ $('hint').textContent=lines.length?($('mode').value==='only'?'已设置局部精修范围':'已设置手动保护范围'):'精修会另存为 PNG，保留原尺寸'
+}
+$('pen').onclick=()=>pen(!painting)
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+ ctx.strokeStyle=$('mode').value==='protect'?'#ffb04c':'#6ce7e2';ctx.lineCap='round';ctx.lineJoin='round'
+ for(const l of lines){ctx.beginPath();ctx.lineWidth=l.width;ctx.moveTo(...l.pts[0]);for(const p of l.pts)ctx.lineTo(...p);ctx.stroke()}
+ $('undo').disabled=$('clear').disabled=!lines.length
+}
+function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]}
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary||busy||e.button!==0)return
+ drawing=true;canvas.setPointerCapture(e.pointerId)
+ const p=point(e);lines.push({width:+$('radius').value*canvas.width/canvas.getBoundingClientRect().width,pts:[p,[p[0]+.01,p[1]]]});draw()
+}
+canvas.onpointerleave=()=>show('cursor',false)
+canvas.onpointermove=e=>{
+ if(e.pointerType==='mouse'){
+  const r=canvas.getBoundingClientRect();show('cursor')
+  Object.assign($('cursor').style,{left:e.clientX-r.left+'px',top:e.clientY-r.top+'px',width:$('radius').value+'px',height:$('radius').value+'px'})
+ }
+ if(drawing&&e.isPrimary){lines.at(-1).pts.push(point(e));draw()}}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drawing=false
+$('undo').onclick=()=>{lines.pop();draw()};$('clear').onclick=()=>{lines=[];draw()}
+$('mode').onchange=draw
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='z'&&painting){e.preventDefault();$('undo').click()}})
+$('reset').onclick=()=>{select(1);$('face').checked=true;$('features').checked=false;show('featureLine');$('tile').checked=false;$('mode').value='protect';$('radius').value=42;lines=[];draw();pen(false);say();chooseLook(0);setPanel(false)}
+async function load(f){
+ if(!f||busy)return
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>50*1024*1024)return say('请选择 50 MB 以内的 JPG、PNG 或 WebP 照片。',true)
+ const id=++pending,el=new Image(),url=URL.createObjectURL(f);el.src=url
+ try{await el.decode()}catch{URL.revokeObjectURL(url);return say('照片无法读取，请检查文件。',true)}
+ if(id!==pending||busy){URL.revokeObjectURL(url);return}
+ const w=el.naturalWidth,h=el.naturalHeight
+ if(w*h>24000000||Math.min(w,h)<128||Math.max(w,h)>6*Math.min(w,h)){URL.revokeObjectURL(url);return say('请使用 2400 万像素以内、短边至少 128 像素、长宽比不超过 6 的照片。',true)}
+ session='';URL.revokeObjectURL(fileUrl);URL.revokeObjectURL(resultUrl)
+ fileUrl=url;pic.src=url;await pic.decode();source=f;result=false;lines=[]
+ const ratio=Math.min(1,2048/Math.max(w,h));canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+ $('mode').value='protect';draw();pen(false);show('frame');show('tools');show('empty',false);fit()
+ $('filename').textContent=f.name||'剪贴板照片';$('size').textContent=w+' × '+h
+ $('go').disabled=false;$('goText').textContent='开始精修';$('tip').textContent='自动保存到成品文件夹';say();refreshControls()
+}
+$('choose').onclick=$('change').onclick=()=>$('file').click()
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''}
+window.addEventListener('paste',e=>{if(e.clipboardData.files.length)load(e.clipboardData.files[0])})
+window.ondragover=e=>{e.preventDefault();if(!busy)$('drop').classList.add('drag')}
+window.ondragleave=e=>{if(!e.relatedTarget)$('drop').classList.remove('drag')}
+window.ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');load(e.dataTransfer.files[0])}
+function waiting(on){
+ busy=on;show('go',!on);show('running',on);$('go').disabled=on||!source
+ for(const i of ['change','reset','choose','exit'])$(i).disabled=on;refreshControls()
+ $('stop').disabled=false
+ $('tip').textContent=on?'处理期间请勿关机或休眠':source?'自动保存到成品文件夹':'请先选择一张照片'
+}
+function faceNote(s){
+ if(onlyLight()||!s.face||s.faces===undefined)return ''
+ return s.faces>0?'已保护 '+s.faces+' 张人脸':'未检出人脸。若有侧脸或小脸，请用画笔手动保护。'
+}
+async function watch(s){
+ if(s.id!==session)return
+ if(s.phase==='busy'){
+  $('message').textContent=s.message;$('percent').textContent=s.percent+'%';$('running').querySelector('progress').value=s.percent
+  say(faceNote(s))
+  setTimeout(async()=>{try{await watch(await api('/status'))}catch{waiting(false);say('暂时无法读取进度，请刷新页面或检查成品文件夹。',true)}},700)
+  return
+ }
+ if(s.phase==='done'){
+  if(source){
+   const blob=await api('/image/'+s.id)
+   URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);processed.src=resultUrl;await processed.decode()
+   result=true;pen(false);$('goText').textContent='从原图再修一次'
+  }
+  waiting(false);say('已保存 · '+s.elapsed+' 秒　'+faceNote(s));$('tip').textContent=s.name
+ }else{waiting(false);say(s.message,s.phase==='error')}
+}
+$('go').onclick=async()=>{
+ if(busy||!source)return
+ if(!onlyLight()&&!lines.length&&$('mode').value==='only'){pen(true);return say('请先涂出需要精修的范围，或改回保护模式。',true)}
+ pen(false);waiting(true);say();$('message').textContent='正在准备照片';$('percent').textContent='0%';$('running').querySelector('progress').value=0
+ try{
+  const options={level,face:!onlyLight()&&$('face').checked,features:!onlyLight()&&$('features').checked,tile:!onlyLight()&&$('tile').checked,mode:onlyLight()?'protect':$('mode').value,style:looks[lookIndex].id,aperture:+$('aperture').value,flash:+$('flash').value,opticsOnly:onlyLight()}
+  const mask=!onlyLight()&&lines.length?await new Promise(y=>canvas.toBlob(y,'image/png')):null
+  const data=mask?new Blob([source,mask]):source
+  const s=await api('/run',{method:'POST',body:data,headers:{'X-Size':String(source.size),'X-Options':JSON.stringify(options)}})
+  session=s.id;await watch(s)
+ }catch(e){waiting(false);say(e.message,true)}
+}
+$('stop').onclick=async()=>{$('stop').disabled=true;try{await api('/stop',{method:'POST'})}catch{say('请检查本地工作台是否仍在运行。',true)}}
+api('/status').then(s=>{if(!source&&s.phase==='busy'){session=s.id;waiting(true);watch(s)}}).catch(()=>say('工作台已关闭，请双击启动入口。',true))
+</script></body></html>

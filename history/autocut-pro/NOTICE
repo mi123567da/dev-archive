@@ -1,0 +1,12 @@
+AutoCut Pro
+Copyright 2026 AutoCut Pro contributors
+
+Based on AutoCut by Mu Li and the AutoCut contributors.
+https://github.com/mli/autocut
+Reference commit 40be93bc00bcaf108d3740200809bf224dc750a4
+Distributed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes include a new audio and VAD pipeline, Faster-Whisper transcription,
+rough cut analysis, FFmpeg export, a browser editor and CLI, and revised tests.
+This is an independent derivative. The upstream project does not maintain it.
+External dependencies, model weights and media are not distributed here.

@@ -1,0 +1,6 @@
+'use strict';
+const path=require('node:path'),{execFile}=require('node:child_process'),{promisify}=require('node:util');const run=promisify(execFile);
+const powershell=()=>path.join(process.env.WINDIR|| process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe');
+async function isAdministrator(){try{const code='([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)';const r=await run(powershell(),['-NoLogo','-NoProfile','-NonInteractive','-Command',code],{windowsHide:true,timeout:12000});return r.stdout.trim()==='True';}catch{return false;}}
+async function elevate(executable,args=[]){const script=path.join(__dirname,'elevate.ps1').replace('app.asar','app.asar.unpacked'),encoded=Buffer.from(JSON.stringify(args)).toString('base64');const result=await run(powershell(),['-NoLogo','-NoProfile','-ExecutionPolicy','Bypass','-File',script,'-Executable',executable,'-ArgsBase64',encoded],{windowsHide:true,timeout:120000});if(!/^\d+$/.test(result.stdout.trim()))throw Error('管理员启动未成功，请在 Windows 授权窗口中确认');return Number(result.stdout.trim());}
+module.exports={isAdministrator,elevate};

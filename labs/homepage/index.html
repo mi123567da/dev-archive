@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>响应式单页示例</title>
+
+
+
+
+<style>
+  :root {
+    --bg: #0a0b0c;
+    --bg-elev: #101112;
+    --surface: #151719;
+    --surface-2: #1a1c1f;
+    --text: #f7f8f8;
+    --text-2: #b6bcc4;
+    --text-3: #8a8f98;
+    --text-4: #62666d;
+    --accent: #34d399;
+    --accent-strong: #10b981;
+    --accent-hover: #6ee7b7;
+    --accent-dim: rgba(52, 211, 153, 0.12);
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.11);
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+    --maxw: 1120px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* ---- 背景质感 ---- */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(52,211,153,0.10), transparent 60%),
+      radial-gradient(900px 500px at 90% 10%, rgba(16,185,129,0.06), transparent 55%),
+      var(--bg);
+  }
+  .bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 75%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---- 导航 ---- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    transition: background .25s, border-color .25s;
+    border-bottom: 1px solid transparent;
+  }
+  header.scrolled {
+    background: rgba(10,11,12,0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 600; font-size: 16px; letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    display: grid; place-items: center;
+    color: #06110c; font-weight: 700; font-size: 13px;
+    font-family: var(--mono);
+    box-shadow: 0 0 0 1px rgba(52,211,153,0.35), 0 4px 16px rgba(52,211,153,0.25);
+  }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a {
+    padding: 7px 13px; border-radius: 7px;
+    font-size: 14px; font-weight: 500; color: var(--text-3);
+    transition: color .18s, background .18s;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .nav-cta {
+    margin-left: 8px;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    background: var(--accent); color: #06110c;
+    transition: background .18s, transform .18s, box-shadow .18s;
+  }
+  .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(52,211,153,0.3); }
+
+  /* ---- Hero ---- */
+  .hero { padding: 172px 0 96px; position: relative; }
+  .hero-status {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 6px 14px; border-radius: 999px;
+    font-family: var(--mono); font-size: 12.5px; color: var(--text-2);
+    border: 1px solid var(--border-strong);
+    background: rgba(255,255,255,0.03);
+    margin-bottom: 30px;
+  }
+  .hero-status .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(52,211,153,0.5);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.45); }
+    70% { box-shadow: 0 0 0 8px rgba(52,211,153,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+  .hero h1 {
+    font-size: clamp(44px, 7vw, 76px);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    max-width: 14em;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--accent-hover), var(--accent) 45%, var(--accent-strong));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.sub {
+    margin-top: 26px;
+    font-size: 18px;
+    color: var(--text-3);
+    max-width: 34em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .hero-actions { margin-top: 40px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 22px; border-radius: 9px;
+    font-size: 15px; font-weight: 500;
+    transition: transform .18s, background .18s, border-color .18s, box-shadow .18s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent); color: #06110c;
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(52,211,153,0.28); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.03); color: var(--text-2);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+  .socials { margin-top: 36px; display: flex; gap: 10px; }
+  .social {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: grid; place-items: center;
+    border: 1px solid var(--border-strong);
+    background: rgba(255,255,255,0.02);
+    color: var(--text-3);
+    transition: all .18s;
+  }
+  .social:hover { color: var(--accent-hover); border-color: rgba(52,211,153,0.4); transform: translateY(-2px); }
+  .social svg { width: 18px; height: 18px; }
+
+  /* ---- 技术栈跑马灯 ---- */
+  .marquee {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    overflow: hidden;
+    position: relative;
+    background: rgba(255,255,255,0.012);
+  }
+  .marquee-track {
+    display: flex; gap: 48px; width: max-content;
+    animation: scroll 32s linear infinite;
+  }
+  .marquee span {
+    font-family: var(--mono); font-size: 13px; color: var(--text-4);
+    display: flex; align-items: center; gap: 48px; white-space: nowrap;
+  }
+  .marquee span::after { content: "·"; color: var(--accent); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---- 通用 section ---- */
+  section { padding: 96px 0; }
+  .sec-label {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    letter-spacing: 0.06em; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-label::before { content: ""; width: 24px; height: 1px; background: var(--accent); opacity: .6; }
+  .sec-title {
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600; letter-spacing: -0.03em; line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .sec-desc { color: var(--text-3); max-width: 44em; font-size: 16.5px; }
+
+  /* ---- About ---- */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; margin-top: 48px; }
+  .about-text p { color: var(--text-2); font-size: 16px; margin-bottom: 16px; }
+  .about-text p b { color: var(--text); font-weight: 600; }
+  .fact-list { display: flex; flex-direction: column; gap: 14px; }
+  .fact {
+    display: flex; align-items: center; gap: 14px;
+    padding: 15px 18px; border-radius: 11px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    transition: border-color .18s, background .18s;
+  }
+  .fact:hover { border-color: rgba(52,211,153,0.3); background: rgba(255,255,255,0.03); }
+  .fact .ico { flex: none; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-dim); color: var(--accent); }
+  .fact .ico svg { width: 17px; height: 17px; }
+  .fact .k { font-size: 12px; color: var(--text-4); font-family: var(--mono); }
+  .fact .v { font-size: 15px; color: var(--text); font-weight: 500; }
+
+  /* ---- Skills ---- */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
+  .skill-card {
+    padding: 26px 26px 24px; border-radius: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    transition: transform .22s, border-color .22s, background .22s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(52,211,153,0.32); background: rgba(255,255,255,0.03); }
+  .skill-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .skill-head .ic {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: grid; place-items: center; flex: none;
+    background: var(--accent-dim); color: var(--accent);
+  }
+  .skill-head .ic svg { width: 20px; height: 20px; }
+  .skill-head h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .skill-head .sub { font-size: 13px; color: var(--text-4); font-family: var(--mono); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; color: var(--text-2);
+    padding: 5px 11px; border-radius: 7px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    transition: color .15s, border-color .15s;
+  }
+  .tag:hover { color: var(--accent-hover); border-color: rgba(52,211,153,0.35); }
+
+  /* ---- Projects ---- */
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+  .proj {
+    display: flex; flex-direction: column;
+    padding: 26px; border-radius: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    transition: transform .22s, border-color .22s, background .22s;
+  }
+  .proj:hover { transform: translateY(-5px); border-color: rgba(52,211,153,0.32); background: rgba(255,255,255,0.03); }
+  .proj-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .proj-ico { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-dim); color: var(--accent); }
+  .proj-ico svg { width: 22px; height: 22px; }
+  .proj-status { font-family: var(--mono); font-size: 11px; color: var(--accent); background: var(--accent-dim); padding: 4px 9px; border-radius: 999px; }
+  .proj h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .proj p { font-size: 14.5px; color: var(--text-3); flex: 1; }
+  .proj-foot { margin-top: 20px; display: flex; gap: 16px; }
+  .proj-foot a { font-size: 13px; font-family: var(--mono); color: var(--text-4); display: flex; align-items: center; gap: 6px; transition: color .15s; }
+  .proj-foot a:hover { color: var(--accent-hover); }
+
+  /* ---- Contact ---- */
+  .contact {
+    margin: 0 24px 96px;
+    max-width: var(--maxw);
+    margin-left: auto; margin-right: auto;
+    border-radius: 20px;
+    padding: 72px 48px;
+    text-align: center;
+    background:
+      radial-gradient(700px 320px at 50% 0%, rgba(52,211,153,0.10), transparent 70%),
+      rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact h2 { font-size: clamp(30px, 4.5vw, 46px); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .contact p { color: var(--text-3); margin-bottom: 34px; font-size: 17px; }
+  .contact .mail {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 15px; color: var(--accent-hover);
+    padding: 12px 22px; border-radius: 10px;
+    border: 1px solid rgba(52,211,153,0.3);
+    background: var(--accent-dim);
+    transition: all .18s;
+  }
+  .contact .mail:hover { background: rgba(52,211,153,0.18); transform: translateY(-2px); }
+
+  /* ---- Footer ---- */
+  footer { border-top: 1px solid var(--border); padding: 40px 0; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot .copy { font-size: 13.5px; color: var(--text-4); }
+  .foot .links { display: flex; gap: 20px; }
+  .foot .links a { font-size: 13.5px; color: var(--text-4); transition: color .15s; }
+  .foot .links a:hover { color: var(--text-2); }
+
+  /* ---- 进场动画 ---- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---- 响应式 ---- */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero { padding: 140px 0 72px; }
+    section { padding: 72px 0; }
+    .contact { padding: 56px 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark">D</span>
+      <span>Demo</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#skills">功能</a>
+      <a href="#projects">示例</a>
+      <a href="#contact" class="nav-cta">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  
+  <section class="hero" style="padding-bottom:0">
+    <div class="container">
+      <div class="hero-status"><span class="dot"></span>公开模板</div>
+      <h1>欢迎浏览 <span class="grad">示例页</span><br>前端布局演示</h1>
+      <p class="sub">页面展示导航、卡片和响应式布局。</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">查看示例<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#top" class="btn btn-ghost">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>了解更多</a>
+      </div>
+      <div class="socials">
+        <a class="social" href="#top" aria-label="回到顶部">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
+        </a>
+        <a class="social" href="#top" aria-label="回到顶部">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="marquee" style="margin-top:96px">
+    <div class="marquee-track">
+      <span>HTML · CSS · JavaScript</span>
+    </div>
+  </div>
+
+  
+  <section id="about">
+    <div class="container">
+      <div class="sec-label reveal">01 · 关于</div>
+      <h2 class="sec-title reveal">页面结构</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>这份模板提供<b>可编辑的内容区域</b>，支持<b>多种屏幕尺寸</b>。</p>
+          <p>可以按需更新<b>配色和文字</b>，也可以替换示例卡片。</p>
+        </div>
+        <div class="fact-list reveal">
+          <div class="fact">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+            <div><div class="k">类型</div><div class="v">单页模板</div></div>
+          </div>
+          <div class="fact">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <div><div class="k">实现</div><div class="v">HTML 和 CSS</div></div>
+          </div>
+          <div class="fact">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="k">布局</div><div class="v">响应式</div></div>
+          </div>
+          <div class="fact">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <div><div class="k">状态</div><div class="v">示例</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="skills">
+    <div class="container">
+      <div class="sec-label reveal">02 · 功能</div>
+      <h2 class="sec-title reveal">界面组件</h2>
+      <p class="sec-desc reveal">每个组件都可单独调整。</p>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+            <div><h3>页面导航</h3><div class="sub">按章节浏览</div></div>
+          </div>
+          <div class="tags">
+            <span class="tag">导航栏</span><span class="tag">锚点</span><span class="tag">跳转</span><span class="tag">滚动</span><span class="tag">菜单</span><span class="tag">链接</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14 4l-4 16"/></svg></span>
+            <div><h3>文字样式</h3><div class="sub">清晰的阅读层次</div></div>
+          </div>
+          <div class="tags">
+            <span class="tag">标题</span><span class="tag">正文</span><span class="tag">强调</span><span class="tag">字号</span><span class="tag">间距</span><span class="tag">颜色</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></span>
+            <div><h3>卡片布局</h3><div class="sub">随窗口宽度调整</div></div>
+          </div>
+          <div class="tags">
+            <span class="tag">网格</span><span class="tag">分栏</span><span class="tag">圆角</span><span class="tag">边框</span><span class="tag">图标</span><span class="tag">留白</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7M12 17v4"/></svg></span>
+            <div><h3>交互效果</h3><div class="sub">轻量页面动效</div></div>
+          </div>
+          <div class="tags">
+            <span class="tag">滚动</span><span class="tag">悬停</span><span class="tag">高亮</span><span class="tag">过渡</span><span class="tag">焦点</span><span class="tag">渐入</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="projects">
+    <div class="container">
+      <div class="sec-label reveal">03 · 示例</div>
+      <h2 class="sec-title reveal">布局示例</h2>
+      <p class="sec-desc reveal">以下卡片用于演示。</p>
+      <div class="projects-grid">
+        <div class="proj reveal">
+          <div class="proj-top">
+            <span class="proj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+            <span class="proj-status">示例</span>
+          </div>
+          <h3>导航示例</h3>
+          <p>使用页内链接切换章节。</p>
+          <div class="proj-foot">
+            <a href="#top">回到顶部</a>
+          </div>
+        </div>
+        <div class="proj reveal">
+          <div class="proj-top">
+            <span class="proj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></span>
+            <span class="proj-status">示例</span>
+          </div>
+          <h3>列表样式</h3>
+          <p>为短文本和图标设置统一间距。</p>
+          <div class="proj-foot">
+            <a href="#top">回到顶部</a>
+          </div>
+        </div>
+        <div class="proj reveal">
+          <div class="proj-top">
+            <span class="proj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 7-9-5-9 5v10l9 5 9-5V7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span>
+            <span class="proj-status">示例</span>
+          </div>
+          <h3>响应式网格</h3>
+          <p>在较小的窗口中切换为单列。</p>
+          <div class="proj-foot">
+            <a href="#top">回到顶部</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact" style="padding-top:0">
+    <div class="contact reveal">
+      <div class="sec-label" style="justify-content:center">04 · 联系</div>
+      <h2>示例联系区</h2>
+      <p>此模板未配置外部链接。</p>
+      <a class="mail" href="#top">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>回到顶部</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <div class="copy">演示页面</div>
+    <div class="links">
+      <a href="#top">首页</a>
+      <a href="#top">关于</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 导航滚动背景
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 进场动画
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

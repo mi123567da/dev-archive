@@ -1,0 +1,2083 @@
+//! 按键映射引擎：语义边沿 → 手势识别 → 动作注入。
+//!
+//! 输入双源（见 key_gate.rs 与
+//! docs/investigations/2026-09-05-ll-swallow-vs-raw-input.md 的实证）：
+//! 1. Raw Input 监听线程：HID 报文（usage 集合，绝对状态）与未被吞的键盘事件；
+//! 2. key_gate 钩子线程：被吞键盘事件的边沿。
+//! 两源汇入本引擎线程的 `ButtonStateMerger`（键盘/ HID 双源并集去重），
+//! 输出语义边沿驱动 [`GestureRecognizer`]。
+//!
+//! 动作语义对齐 Mac 原版：全部为 tap（DOWN+UP 连发），无按住保持；
+//! 按住 = 长按动作（一次 tap）或连发 tap。注入失败记录到快照，不中断引擎。
+//!
+//! 护栏：
+//! - 注入只在门控存活时进行（key_gate 钩子线程未运行 → 不吞键 → 原始键照常
+//!   进系统；此时注入会造成双输入，因此引擎保持观察模式）；
+//! - 监听器停止/设备移除 → 释放全部按住状态并取消计时（不触发动作）；
+//! - 语音键不参与映射（RemoteButton 无语音键条目，保持 ATVV 实时生命周期）。
+//!
+//! 泄漏对冲（2026-09-06 调查档案修复记录，结构性武装死锁的缓解）：常见
+//! 物理 VK（方向/Enter/Home/TV）不能直接归因（见 key_gate.rs），孤立首按
+//! 的原始键必泄漏进 OS。泄漏路径（[`EngineMessage::Keyboard`]，监听器按
+//! 设备路径过滤，只含遥控器事件）的按压会把该键标记为"原生已交付"：
+//! 若映射动作与原生动作相同（右→右 等，见 [`native_key`]），该次 Single
+//! 跳过注入——冷首按单响应；Long/Double 与按住连发始终注入（原生无法
+//! 交付组合语义/连发）。
+
+use std::collections::BTreeSet;
+use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::{Arc, Mutex, RwLock};
+use std::thread::JoinHandle;
+use std::time::Instant;
+
+use serde::Serialize;
+
+use crate::button_gestures::GestureRecognizer;
+use crate::key_gate;
+use crate::raw_input::{
+    ButtonEdge, ButtonStateMerger, RawInputSnapshot, RawKeyboardEvent, RemoteButton,
+};
+use crate::send_input::{
+    native_key, ButtonAction, ButtonMappings, ButtonTrigger, KeyChord, MouseClickKind,
+    MoveDirection, ScrollDirection,
+};
+use crate::UsageCounters;
+
+/// 引擎消息（监听器/门控/宿主 → 引擎线程）。
+#[derive(Debug)]
+pub enum EngineMessage {
+    /// 监听器观察到的遥控器键盘事件（未被吞的；被吞的走 [`Self::GateEdge`]）。
+    Keyboard(RawKeyboardEvent),
+    /// 监听器观察到的一份 HID 报文 usage 集合（绝对状态）。
+    HidUsages(BTreeSet<u16>),
+    /// 门控吞下的键盘边沿（已归因到遥控器）。
+    GateEdge(ButtonEdge),
+    /// Raw Input 监听器已停止：释放全部按住状态。
+    ListenerStopped,
+    /// 匹配的遥控器 HID 设备被移除（断连/睡眠）：释放全部按住状态。
+    DeviceRemoved,
+    /// 按键映射已更新：重建手势配置。
+    MappingsChanged,
+    Shutdown,
+}
+
+/// 动作注入器抽象（生产实现包装 `SendInputRuntime`，测试实现记录调用）。
+pub trait MappingInjector: Send + Sync {
+    fn tap(&self, chord: &KeyChord) -> Result<(), String>;
+    fn scroll(&self, direction: ScrollDirection, steps: u16) -> Result<(), String>;
+    fn mouse_click(&self, kind: MouseClickKind) -> Result<(), String>;
+    fn mouse_move(&self, direction: MoveDirection, distance: u16) -> Result<(), String>;
+    /// 打开/激活预设应用（生产实现调用 app_launcher）。
+    fn launch_app(&self, target: &str) -> Result<(), String>;
+    fn toggle_app(&self, _target: &str) -> Result<(), String> {
+        Err("当前环境不支持窗口切换".to_owned())
+    }
+    fn desktop_mute(&self) -> Result<(), String> {
+        crate::desktop_actions::toggle()
+    }
+    fn close_taskbar_windows(&self) -> Result<(), String> {
+        crate::desktop_actions::close_taskbar_windows()
+    }
+    /// 聚焦当前前台应用的可编辑输入框。
+    ///
+    /// **异步受理**：返回 `Ok` 只表示请求已交给聚焦服务（它会按时间表重试并
+    /// 独立汇报结果），不代表已经聚焦成功——聚焦结果见 [`Self::focus_report`]。
+    fn focus_frontmost(&self) -> Result<(), String>;
+    /// 打开/激活应用后按聚焦档案聚焦（`None` 或 `open_only` 等同只打开）。
+    fn launch_app_and_focus(
+        &self,
+        target: &str,
+        profile: Option<&crate::focus::AppFocusProfile>,
+    ) -> Result<(), String>;
+    /// 最近一次聚焦结果（供 UI 状态与诊断）；无该能力的实现返回 `None`。
+    fn focus_report(&self) -> Option<crate::focus_service::FocusReport> {
+        None
+    }
+    /// 「学习输入框」：在 3 秒窗口内轮询系统焦点，返回稳定命中的可编辑目标。
+    ///
+    /// 同步阻塞（窗口期内），调用方必须放在后台任务里。
+    fn learn_focus_target(&self) -> Result<crate::focus::RecordedFocusTarget, String>;
+}
+
+/// 生产注入器：批量 SendInput tap（DOWN+UP），部分交付时由 send_input 层回滚。
+pub struct SendInputInjector {
+    runtime: Arc<crate::send_input_windows::SendInputRuntime>,
+    /// 聚焦服务：单线程串行执行 UIA 聚焦（不阻塞按键/手势线程）。
+    focus: Mutex<Option<crate::focus_service::FocusRunner>>,
+    focus_policy: crate::focus_service::FocusRetryPolicy,
+}
+
+impl SendInputInjector {
+    #[cfg(windows)]
+    pub fn new(runtime: Arc<crate::send_input_windows::SendInputRuntime>) -> Self {
+        Self {
+            runtime,
+            focus: Mutex::new(None),
+            focus_policy: crate::focus_service::FocusRetryPolicy::default(),
+        }
+    }
+
+    /// 惰性启动聚焦服务（首次用到时才创建线程）。
+    #[cfg(windows)]
+    fn with_focus_runner<T>(
+        &self,
+        task: impl FnOnce(&crate::focus_service::FocusRunner) -> T,
+    ) -> Option<T> {
+        let mut slot = self
+            .focus
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        if slot.is_none() {
+            let backend: Arc<dyn crate::focus_service::FocusBackend> =
+                Arc::new(crate::focus_windows::WindowsFocusBackend::new());
+            *slot = Some(crate::focus_service::FocusRunner::spawn(
+                backend,
+                self.focus_policy,
+            ));
+        }
+        slot.as_ref().map(task)
+    }
+
+    /// 非 Windows 平台没有 UIA 后端：聚焦服务不可用。
+    #[cfg(not(windows))]
+    fn with_focus_runner<T>(
+        &self,
+        _task: impl FnOnce(&crate::focus_service::FocusRunner) -> T,
+    ) -> Option<T> {
+        None
+    }
+}
+
+impl MappingInjector for SendInputInjector {
+    fn scroll(&self, direction: ScrollDirection, steps: u16) -> Result<(), String> {
+        self.runtime
+            .scroll(direction, steps)
+            .map(|_| ())
+            .map_err(|error| error.to_string())
+    }
+
+    fn mouse_click(&self, kind: MouseClickKind) -> Result<(), String> {
+        self.runtime
+            .mouse_click(kind)
+            .map(|_| ())
+            .map_err(|error| error.to_string())
+    }
+
+    fn mouse_move(&self, direction: MoveDirection, distance: u16) -> Result<(), String> {
+        self.runtime
+            .mouse_move(direction, distance)
+            .map(|_| ())
+            .map_err(|error| error.to_string())
+    }
+
+    fn tap(&self, chord: &KeyChord) -> Result<(), String> {
+        self.runtime
+            .tap(chord.clone())
+            .map(|_| ())
+            .map_err(|error| error.to_string())
+    }
+
+    fn launch_app(&self, target: &str) -> Result<(), String> {
+        crate::app_launcher::activate_or_launch(target)
+    }
+
+    fn toggle_app(&self, target: &str) -> Result<(), String> {
+        crate::app_launcher::toggle_or_launch(target)
+    }
+
+    fn focus_frontmost(&self) -> Result<(), String> {
+        self.with_focus_runner(|runner| runner.submit(crate::focus_service::FocusTask::Frontmost))
+            .flatten()
+            .map(|_| ())
+            .ok_or_else(|| "聚焦服务不可用".to_owned())
+    }
+
+    fn launch_app_and_focus(
+        &self,
+        target: &str,
+        profile: Option<&crate::focus::AppFocusProfile>,
+    ) -> Result<(), String> {
+        self.launch_app(target)?;
+        let strategy = profile
+            .map(|profile| profile.strategy)
+            .unwrap_or(crate::focus::FocusStrategy::OpenOnly);
+        match strategy {
+            crate::focus::FocusStrategy::OpenOnly => Ok(()),
+            crate::focus::FocusStrategy::AppShortcut => {
+                let chord = profile
+                    .and_then(|profile| profile.shortcut.clone())
+                    .ok_or_else(|| "该应用未录入聚焦快捷键".to_owned())?;
+                self.tap(&chord)
+            }
+            crate::focus::FocusStrategy::RecordedElement => {
+                let recorded = profile
+                    .and_then(|profile| profile.recorded.clone())
+                    .ok_or_else(|| "该应用还没有学习过输入框".to_owned())?;
+                self.with_focus_runner(|runner| {
+                    runner.submit(crate::focus_service::FocusTask::LaunchThenFocus(
+                        crate::focus::FocusChoice::Recorded(recorded),
+                    ))
+                })
+                .flatten()
+                .map(|_| ())
+                .ok_or_else(|| "聚焦服务不可用".to_owned())
+            }
+        }
+    }
+
+    fn focus_report(&self) -> Option<crate::focus_service::FocusReport> {
+        let slot = self
+            .focus
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        slot.as_ref().and_then(|runner| runner.last_report())
+    }
+
+    fn learn_focus_target(&self) -> Result<crate::focus::RecordedFocusTarget, String> {
+        self.with_focus_runner(|runner| runner.learn_target())
+            .unwrap_or(Err(crate::focus_service::FocusFailure::Cancelled))
+            .map_err(|reason| reason.as_str().to_owned())
+    }
+}
+
+pub type ButtonEdgeCallback = Arc<dyn Fn(ButtonEdge) + Send + Sync>;
+pub type ButtonGestureCallback = Arc<dyn Fn(FiredGesture) + Send + Sync>;
+
+/// 一次触发的手势（用于 UI 反馈与事件推送）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FiredGesture {
+    pub button: RemoteButton,
+    pub trigger: ButtonTrigger,
+}
+
+/// 按键映射运行时快照（UI 状态与诊断）。
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ButtonMappingSnapshot {
+    pub enabled: bool,
+    pub gate_active: bool,
+    pub listener_active: bool,
+    pub swallowed_edges: u64,
+    pub leaked_downs: u64,
+    pub fired_gestures: u64,
+    pub last_fired: Option<FiredGesture>,
+    pub last_error: Option<String>,
+    /// 最近一次「聚焦输入框」的结果（未使用过该功能时为 `None`）。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_focus: Option<crate::focus_service::FocusReport>,
+}
+
+#[derive(Debug, Default)]
+struct EngineState {
+    fired_gestures: u64,
+    last_fired: Option<FiredGesture>,
+    last_error: Option<String>,
+}
+
+/// 常驻抑制（"遥控器优先"）掩码：已映射按键中需要接管原生输入的键位。
+///
+/// 2026-09-07 用户选定方案 C 落地（见 2026-09-06 调查档案"竞品佐证"与
+/// "方案空间"节）：仅 Home/TV——物理键盘 Home/` 低频，遥控器在线期间的
+/// 接管代价可接受，换取这两键孤立冷首按也严格单响应（无需武装直接吞，
+/// 跳过 60ms 有界等待，零额外延迟）。方向/Enter 等物理高频键不纳入
+///（接管=劫持物理键盘；左键与其他方向键使用逐键武装机制）。
+pub(crate) fn persistent_suppress_mask(mapped_mask: u64) -> u64 {
+    mapped_mask & ((1u64 << RemoteButton::Home.ordinal()) | (1u64 << RemoteButton::Tv.ordinal()))
+}
+
+/// 按键映射引擎运行时。持有句柄即运行；线程在 `Shutdown` 或通道关闭时退出。
+pub struct ButtonMappingRuntime {
+    mappings: Arc<RwLock<ButtonMappings>>,
+    sender: Sender<EngineMessage>,
+    receiver: Mutex<Option<Receiver<EngineMessage>>>,
+    state: Arc<Mutex<EngineState>>,
+    edge_callbacks: Arc<RwLock<Vec<ButtonEdgeCallback>>>,
+    gesture_callbacks: Arc<RwLock<Vec<ButtonGestureCallback>>>,
+    /// 与引擎工作线程共享的注入器句柄（用于读取最近一次聚焦结果、触发测试聚焦）。
+    injector: Arc<dyn MappingInjector>,
+    worker: Option<JoinHandle<()>>,
+}
+
+impl ButtonMappingRuntime {
+    pub fn new(
+        injector: Arc<dyn MappingInjector>,
+        usage: Arc<UsageCounters>,
+        snapshot: Arc<Mutex<RawInputSnapshot>>,
+    ) -> Self {
+        let (sender, receiver) = mpsc::channel();
+        // 门控把被吞键盘边沿直接投递到引擎通道（钩子线程闭包投递，无阻塞）。
+        key_gate::set_edge_sink(Arc::new({
+            let sender = sender.clone();
+            move |edge| {
+                let _ = sender.send(EngineMessage::GateEdge(edge));
+            }
+        }));
+        let mappings = Arc::new(RwLock::new(ButtonMappings::default()));
+        let state = Arc::new(Mutex::new(EngineState::default()));
+        let edge_callbacks = Arc::new(RwLock::new(Vec::new()));
+        let gesture_callbacks = Arc::new(RwLock::new(Vec::new()));
+
+        let runtime = Self {
+            mappings: Arc::clone(&mappings),
+            sender,
+            receiver: Mutex::new(Some(receiver)),
+            state: Arc::clone(&state),
+            edge_callbacks: Arc::clone(&edge_callbacks),
+            gesture_callbacks: Arc::clone(&gesture_callbacks),
+            injector: Arc::clone(&injector),
+            worker: None,
+        };
+
+        let worker = std::thread::Builder::new()
+            .name("sayall-button-mapping".to_owned())
+            .spawn({
+                let mappings = Arc::clone(&mappings);
+                let state = Arc::clone(&state);
+                let snapshot = Arc::clone(&snapshot);
+                let edge_callbacks = Arc::clone(&edge_callbacks);
+                let gesture_callbacks = Arc::clone(&gesture_callbacks);
+                let receiver = runtime
+                    .receiver
+                    .lock()
+                    .unwrap()
+                    .take()
+                    .expect("engine receiver is taken exactly once");
+                move || {
+                    engine_worker(
+                        receiver,
+                        mappings,
+                        state,
+                        snapshot,
+                        edge_callbacks,
+                        gesture_callbacks,
+                        injector,
+                        usage,
+                    )
+                }
+            })
+            .ok();
+        let mut runtime = runtime;
+        runtime.worker = worker;
+        runtime
+    }
+
+    /// 监听器与门控向引擎投递消息的通道端点。
+    pub fn sender(&self) -> Sender<EngineMessage> {
+        self.sender.clone()
+    }
+
+    /// 更新按键映射：热加载到引擎 + 同步门控吞键配置。
+    pub fn set_mappings(&self, mappings: ButtonMappings) {
+        *self
+            .mappings
+            .write()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = mappings.clone();
+        let mapped_mask = mappings.mapped_mask();
+        key_gate::configure(mappings.enabled, mapped_mask);
+        key_gate::set_persistent_mask(persistent_suppress_mask(mapped_mask));
+        let _ = self.sender.send(EngineMessage::MappingsChanged);
+    }
+
+    pub fn mappings(&self) -> ButtonMappings {
+        read_lock(&self.mappings).clone()
+    }
+
+    pub fn snapshot(&self) -> ButtonMappingSnapshot {
+        let state = lock_state(&self.state);
+        ButtonMappingSnapshot {
+            enabled: read_lock(&self.mappings).enabled,
+            gate_active: key_gate::is_gate_thread_alive(),
+            listener_active: key_gate::listener_active(),
+            swallowed_edges: key_gate::swallowed_edge_count(),
+            leaked_downs: key_gate::leaked_down_count(),
+            fired_gestures: state.fired_gestures,
+            last_fired: state.last_fired,
+            last_error: state.last_error.clone(),
+            last_focus: self.injector.focus_report(),
+        }
+    }
+
+    /// UI「测试」按钮：走与手势分发相同的注入器路径（异步受理，结果见快照）。
+    pub fn focus_frontmost_now(&self) -> Result<(), String> {
+        self.injector.focus_frontmost()
+    }
+
+    /// UI「测试打开与聚焦」：先打开/激活目标应用，再按其聚焦档案聚焦。
+    pub fn launch_app_and_focus_now(&self, target: &str) -> Result<(), String> {
+        let profile = self.mappings().focus_profiles.get(target).cloned();
+        self.injector.launch_app_and_focus(target, profile.as_ref())
+    }
+
+    /// UI「开始学习输入框」：阻塞至多 3 秒，返回捕获到的输入框特征。
+    pub fn learn_focus_target(&self) -> Result<crate::focus::RecordedFocusTarget, String> {
+        self.injector.learn_focus_target()
+    }
+
+    /// 订阅语义按键边沿（Tauri 层转发为前端事件；画布高亮数据源）。
+    pub fn subscribe_button_edges(&self, callback: ButtonEdgeCallback) {
+        self.edge_callbacks
+            .write()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .push(callback);
+    }
+
+    /// 订阅已触发手势（前端"单击/双击/长按"反馈）。
+    pub fn subscribe_button_gestures(&self, callback: ButtonGestureCallback) {
+        self.gesture_callbacks
+            .write()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .push(callback);
+    }
+}
+
+impl Drop for ButtonMappingRuntime {
+    fn drop(&mut self) {
+        let _ = self.sender.send(EngineMessage::Shutdown);
+        if let Some(worker) = self.worker.take() {
+            let _ = worker.join();
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn engine_worker(
+    receiver: Receiver<EngineMessage>,
+    mappings: Arc<RwLock<ButtonMappings>>,
+    state: Arc<Mutex<EngineState>>,
+    snapshot: Arc<Mutex<RawInputSnapshot>>,
+    edge_callbacks: Arc<RwLock<Vec<ButtonEdgeCallback>>>,
+    gesture_callbacks: Arc<RwLock<Vec<ButtonGestureCallback>>>,
+    injector: Arc<dyn MappingInjector>,
+    usage: Arc<UsageCounters>,
+) {
+    let mut merger = ButtonStateMerger::default();
+    let mut recognizer = GestureRecognizer::new();
+    recognizer.configure(&read_lock(&mappings).clone());
+    // 泄漏对冲标记：本次按住的原始键已泄漏进 OS（原生动作已交付）的按键。
+    // 由 [`EngineMessage::Keyboard`]（泄漏路径）的按压边沿置位，Single 同键
+    // 映射触发时消费并跳过注入；门控吞下的按压（[`EngineMessage::GateEdge`]）
+    // 置位前清除。见模块文档"泄漏对冲"。
+    let mut native_pending: BTreeSet<RemoteButton> = BTreeSet::new();
+
+    loop {
+        let timeout = recognizer
+            .next_deadline()
+            .map(|deadline| deadline.saturating_duration_since(Instant::now()));
+        let message = match timeout {
+            Some(timeout) => match receiver.recv_timeout(timeout) {
+                Ok(message) => message,
+                Err(mpsc::RecvTimeoutError::Timeout) => {
+                    let now = Instant::now();
+                    for (button, trigger) in recognizer.advance(now) {
+                        if fire_gesture(
+                            button,
+                            trigger,
+                            &mappings,
+                            &state,
+                            &gesture_callbacks,
+                            &injector,
+                            &mut native_pending,
+                        ) {
+                            reset_after_terminal_action(
+                                "lock_workstation",
+                                &mut merger,
+                                &mut recognizer,
+                                &snapshot,
+                                &edge_callbacks,
+                                &mut native_pending,
+                            );
+                            break;
+                        }
+                    }
+                    continue;
+                }
+                Err(mpsc::RecvTimeoutError::Disconnected) => break,
+            },
+            None => match receiver.recv() {
+                Ok(message) => message,
+                Err(_) => break,
+            },
+        };
+
+        match message {
+            EngineMessage::Keyboard(event) => {
+                let now = Instant::now();
+                let edges = merger.update_keyboard(event);
+                // 泄漏路径的按压边沿：原生动作已进 OS，标记待对冲。
+                for edge in &edges {
+                    if edge.is_pressed {
+                        native_pending.insert(edge.button);
+                    }
+                }
+                handle_edges(
+                    edges,
+                    now,
+                    &mut merger,
+                    &mut recognizer,
+                    &mappings,
+                    &state,
+                    &snapshot,
+                    &edge_callbacks,
+                    &gesture_callbacks,
+                    &injector,
+                    &usage,
+                    &mut native_pending,
+                );
+            }
+            EngineMessage::HidUsages(usages) => {
+                let now = Instant::now();
+                let edges = merger.update_hid_usages(usages);
+                handle_edges(
+                    edges,
+                    now,
+                    &mut merger,
+                    &mut recognizer,
+                    &mappings,
+                    &state,
+                    &snapshot,
+                    &edge_callbacks,
+                    &gesture_callbacks,
+                    &injector,
+                    &usage,
+                    &mut native_pending,
+                );
+            }
+            EngineMessage::GateEdge(edge) => {
+                let now = Instant::now();
+                let edges = merger.apply_keyboard_button_edge(edge.button, edge.is_pressed);
+                // 门控吞下的按压：原生动作未进 OS，清除待对冲标记。
+                if edge.is_pressed {
+                    native_pending.remove(&edge.button);
+                }
+                handle_edges(
+                    edges,
+                    now,
+                    &mut merger,
+                    &mut recognizer,
+                    &mappings,
+                    &state,
+                    &snapshot,
+                    &edge_callbacks,
+                    &gesture_callbacks,
+                    &injector,
+                    &usage,
+                    &mut native_pending,
+                );
+            }
+            EngineMessage::ListenerStopped | EngineMessage::DeviceRemoved => {
+                crate::ble::gatt_note(format!(
+                    "map_reset source={}",
+                    match message {
+                        EngineMessage::ListenerStopped => "listener_stopped",
+                        _ => "device_removed",
+                    }
+                ));
+                // 释放全部按住状态：取消所有手势计时，不触发动作。
+                recognizer.release_all();
+                let edges = merger.release_all();
+                native_pending.clear();
+                let now = Instant::now();
+                handle_edges(
+                    edges,
+                    now,
+                    &mut merger,
+                    &mut recognizer,
+                    &mappings,
+                    &state,
+                    &snapshot,
+                    &edge_callbacks,
+                    &gesture_callbacks,
+                    &injector,
+                    &usage,
+                    &mut native_pending,
+                );
+            }
+            EngineMessage::MappingsChanged => {
+                let mappings = read_lock(&mappings).clone();
+                recognizer.configure(&mappings);
+                // 配置变化重置全部手势状态：挂起的泄漏对冲标记一并失效。
+                native_pending.clear();
+                let configured = crate::raw_input::ALL_BUTTONS
+                    .iter()
+                    .filter(|button| {
+                        crate::button_gestures::GestureConfig::for_button(&mappings, **button)
+                            .is_some()
+                    })
+                    .count();
+                crate::ble::gatt_note(format!(
+                    "map_reconfig enabled={} buttons_configured={}",
+                    mappings.enabled, configured
+                ));
+            }
+            EngineMessage::Shutdown => break,
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn handle_edges(
+    edges: Vec<ButtonEdge>,
+    now: Instant,
+    merger: &mut ButtonStateMerger,
+    recognizer: &mut GestureRecognizer,
+    mappings: &Arc<RwLock<ButtonMappings>>,
+    state: &Arc<Mutex<EngineState>>,
+    snapshot: &Arc<Mutex<RawInputSnapshot>>,
+    edge_callbacks: &Arc<RwLock<Vec<ButtonEdgeCallback>>>,
+    gesture_callbacks: &Arc<RwLock<Vec<ButtonGestureCallback>>>,
+    injector: &Arc<dyn MappingInjector>,
+    usage: &Arc<UsageCounters>,
+    native_pending: &mut BTreeSet<RemoteButton>,
+) {
+    if edges.is_empty() {
+        return;
+    }
+    crate::ble::gatt_note(format!(
+        "map_edges count={} detail={} gate(sw={} lk={})",
+        edges.len(),
+        edges
+            .iter()
+            .map(|edge| format!("{:?}={}", edge.button, edge.is_pressed))
+            .collect::<Vec<_>>()
+            .join(","),
+        key_gate::swallowed_edge_count(),
+        key_gate::leaked_down_count()
+    ));
+    let press_count = edges.iter().filter(|edge| edge.is_pressed).count() as u64;
+    usage.record_button_presses(press_count);
+    {
+        let mut snapshot = lock_snapshot(snapshot);
+        snapshot.semantic_edge_count = snapshot
+            .semantic_edge_count
+            .saturating_add(edges.len() as u64);
+        snapshot.active_buttons = merger.active_button_set().into_iter().collect();
+        if let Some(last) = edges.last() {
+            snapshot.last_button = Some(last.button);
+            snapshot.last_is_pressed = Some(last.is_pressed);
+        }
+    }
+    for callback in read_callbacks(edge_callbacks).iter() {
+        for edge in &edges {
+            callback(*edge);
+        }
+    }
+
+    for edge in edges {
+        #[cfg(windows)]
+        if edge.button == RemoteButton::Tv && edge.is_pressed {
+            crate::lock_open_with_guard::note_tv_press();
+        }
+        if edge.is_pressed && recognizer.defers_single_until_release(edge.button) {
+            crate::ble::gatt_note(format!(
+                "map_terminal_wait button={:?} action=lock_workstation phase=armed release_required=true",
+                edge.button
+            ));
+        }
+        let fired = if edge.is_pressed {
+            recognizer.press(edge.button, now)
+        } else {
+            recognizer.release(edge.button, now)
+        };
+        for trigger in fired {
+            if fire_gesture(
+                edge.button,
+                trigger,
+                mappings,
+                state,
+                gesture_callbacks,
+                injector,
+                native_pending,
+            ) {
+                reset_after_terminal_action(
+                    "lock_workstation",
+                    merger,
+                    recognizer,
+                    snapshot,
+                    edge_callbacks,
+                    native_pending,
+                );
+                return;
+            }
+        }
+    }
+}
+
+/// 会切换 Windows 会话的动作可能让遥控器释放沿延迟到解锁之后。动作已被系统
+/// 接受时立即结束本轮按住状态；迟到的 UP 随后只会成为幂等输入，下一次真实 DOWN
+/// 可立刻开始新一轮手势。
+fn reset_after_terminal_action(
+    reason: &str,
+    merger: &mut ButtonStateMerger,
+    recognizer: &mut GestureRecognizer,
+    snapshot: &Arc<Mutex<RawInputSnapshot>>,
+    edge_callbacks: &Arc<RwLock<Vec<ButtonEdgeCallback>>>,
+    native_pending: &mut BTreeSet<RemoteButton>,
+) {
+    recognizer.release_all();
+    let releases = merger.release_all();
+    native_pending.clear();
+    crate::ble::gatt_note(format!(
+        "map_reset source=terminal_action reason={reason} synthetic_releases={}",
+        releases.len()
+    ));
+    if releases.is_empty() {
+        return;
+    }
+    {
+        let mut snapshot = lock_snapshot(snapshot);
+        snapshot.semantic_edge_count = snapshot
+            .semantic_edge_count
+            .saturating_add(releases.len() as u64);
+        snapshot.active_buttons.clear();
+        if let Some(last) = releases.last() {
+            snapshot.last_button = Some(last.button);
+            snapshot.last_is_pressed = Some(false);
+        }
+    }
+    for callback in read_callbacks(edge_callbacks).iter() {
+        for edge in &releases {
+            callback(*edge);
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn fire_gesture(
+    button: RemoteButton,
+    trigger: ButtonTrigger,
+    mappings: &Arc<RwLock<ButtonMappings>>,
+    state: &Arc<Mutex<EngineState>>,
+    gesture_callbacks: &Arc<RwLock<Vec<ButtonGestureCallback>>>,
+    injector: &Arc<dyn MappingInjector>,
+    native_pending: &mut BTreeSet<RemoteButton>,
+) -> bool {
+    let fired = FiredGesture { button, trigger };
+    {
+        let mut state = lock_state(state);
+        state.fired_gestures = state.fired_gestures.saturating_add(1);
+        state.last_fired = Some(fired);
+    }
+    for callback in read_callbacks(gesture_callbacks).iter() {
+        callback(fired);
+    }
+
+    let mappings = read_lock(mappings).clone();
+    // 门控未运行时不注入：原始键未被吞（或无法归因），注入会造成双输入。
+    if !mappings.enabled || !key_gate::is_gate_thread_alive() {
+        if mappings.enabled {
+            crate::ble::gatt_note(format!(
+                "map_skip_inject reason=gate_not_alive enabled={} gate_alive=false button={:?} trigger={:?}",
+                mappings.enabled, button, trigger
+            ));
+            let mut state = lock_state(state);
+            state.last_error =
+                Some("按键映射门控未运行，已保持观察模式（不注入，避免双输入）".to_owned());
+        }
+        return false;
+    }
+    let action = mappings.action_for(button, trigger);
+    if action == ButtonAction::Disabled {
+        // 吞键缝隙（2026-09-27 真机，见 Bugs/2026-09-27-fullkey-swallowed-keys.md）：
+        // 整键因任一触发列有动作而进 mapped_mask，门控/报告层按整键吞原始键；
+        // 当前触发列却是 Disabled 时，不回注则按键凭空消失（真机：Tv 配置长按
+        // 动作后，单击 ~ 打不出字符，退出无线麦才恢复输入）。判据沿用泄漏对冲
+        // 的标记：native_pending 不含该键 = 原始键未进 OS（门控吞下或报告层
+        // 接管），回注一次原生完整按压（tap = DOWN+UP 成对；key_gate 对
+        // LLKHF_INJECTED 放行，不会被二次拦截）。泄漏路径（native_pending 含
+        // 该键）原生已交付，保持跳过防双输入。厂商键（Back/Power）无原生
+        // 对应，维持既有「无动作即无输出」语义。已知边界：Double 触发被吞时
+        // 只回注一次按压；gate 线程死亡且报告层仍接管的异常窗口不在此补。
+        if !native_pending.contains(&button) {
+            match native_key(button) {
+                Some(native) => {
+                    let chord = KeyChord {
+                        keys: vec![native],
+                    };
+                    match injector.tap(&chord) {
+                        Ok(()) => crate::ble::gatt_note(format!(
+                            "map_native_replay result=ok button={button:?} trigger={trigger:?} key={native:?}"
+                        )),
+                        Err(error) => {
+                            crate::ble::gatt_note(format!(
+                                "map_native_replay result=err button={button:?} error_domain=send_input reason=backend_rejected error={error}"
+                            ));
+                            lock_state(state).last_error =
+                                Some(format!("回注原生键失败：{error}"));
+                        }
+                    }
+                }
+                None => crate::ble::gatt_note(format!(
+                    "map_skip_inject reason=action_disabled button={button:?} trigger={trigger:?} note=vendor_key_no_native"
+                )),
+            }
+        } else {
+            crate::ble::gatt_note(format!(
+                "map_skip_inject reason=action_disabled button={button:?} trigger={trigger:?} note=native_already_delivered"
+            ));
+        }
+        return false;
+    }
+    // 泄漏对冲：该按住的原始键已泄漏进 OS（原生动作已交付）。Single 且映射
+    // 动作与原生动作相同（右→右 等）时跳过注入（原生已交付，注入即双响应）；
+    // 其余触发（Long/Double/连发/不同动作）始终注入——原生无法交付组合
+    // 语义与连发。标记在此消费，对冲只作用于本次按住的首个 Single。
+    if native_pending.remove(&button) {
+        if trigger == ButtonTrigger::Single {
+            let native_covers = matches!(&action, ButtonAction::Shortcut { chord }
+                if chord.keys.len() == 1
+                    && native_key(button).is_some_and(|native| chord.keys[0] == native));
+            if native_covers {
+                crate::ble::gatt_note(format!(
+                    "map_skip_inject reason=native_covers_action button={:?} trigger=single",
+                    button
+                ));
+                return false;
+            }
+        }
+    }
+    match action {
+        ButtonAction::Disabled => {}
+        ButtonAction::Scroll { direction, steps } => {
+            crate::ble::gatt_note(format!(
+                "map_fire button={button:?} trigger={trigger:?} action=scroll direction={direction:?} steps={steps}"
+            ));
+            if let Err(error) = injector.scroll(direction, steps) {
+                lock_state(state).last_error = Some(format!("滚轮事件发送失败：{error}"));
+            }
+        }
+        ButtonAction::MouseClick { kind } => {
+            crate::ble::gatt_note(format!(
+                "map_fire button={button:?} trigger={trigger:?} action=mouse_click kind={kind:?}"
+            ));
+            if let Err(error) = injector.mouse_click(kind) {
+                lock_state(state).last_error = Some(format!("鼠标点击失败：{error}"));
+            }
+        }
+        ButtonAction::MouseMove {
+            direction,
+            distance,
+        } => {
+            crate::ble::gatt_note(format!(
+                "map_fire button={button:?} trigger={trigger:?} action=mouse_move direction={direction:?} distance={distance}"
+            ));
+            if let Err(error) = injector.mouse_move(direction, distance) {
+                lock_state(state).last_error = Some(format!("鼠标移动失败：{error}"));
+            }
+        }
+        ButtonAction::Shortcut { chord } => {
+            let terminal_action = chord.is_lock_workstation();
+            crate::ble::gatt_note(format!(
+                "map_fire button={:?} trigger={:?} action=shortcut chord={}",
+                button,
+                trigger,
+                chord
+                    .keys
+                    .iter()
+                    .map(|key| format!("{key:?}"))
+                    .collect::<Vec<_>>()
+                    .join("+")
+            ));
+            match injector.tap(&chord) {
+                Ok(()) => {
+                    crate::ble::gatt_note("map_inject result=ok".to_owned());
+                    return terminal_action;
+                }
+                Err(error) => {
+                    crate::ble::gatt_note("map_inject result=err error_domain=send_input error_code=injection_failed reason=backend_rejected retryable=true".to_owned());
+                    lock_state(state).last_error = Some(format!("注入快捷键失败：{error}"));
+                }
+            }
+        }
+        ButtonAction::OpenApp { target, toggle } => {
+            let target_kind = if target.contains('\\') || target.contains('/') {
+                "custom"
+            } else {
+                "preset"
+            };
+            let profile = mappings.focus_profiles.get(&target).cloned();
+            let strategy = profile
+                .as_ref()
+                .map(|profile| profile.strategy.as_str())
+                .unwrap_or("none");
+            crate::ble::gatt_note(format!(
+                "map_fire button={:?} trigger={:?} action=open_app target_kind={target_kind} focus_strategy={strategy} toggle={toggle}",
+                button, trigger,
+            ));
+            let result = if toggle {
+                injector.toggle_app(&target)
+            } else {
+                injector.launch_app_and_focus(&target, profile.as_ref())
+            };
+            match result {
+                Ok(()) => crate::ble::gatt_note(format!(
+                    "map_launch result=ok target_kind={} focus_strategy={}",
+                    target_kind, strategy
+                )),
+                Err(error) => {
+                    crate::ble::gatt_note(format!(
+                        "map_launch result=err target_kind={} focus_strategy={} error_domain=shell error_code=launch_failed reason=target_unavailable retryable=true",
+                        target_kind, strategy
+                    ));
+                    lock_state(state).last_error = Some(format!("打开应用失败：{error}"));
+                }
+            }
+        }
+        ButtonAction::CloseTaskbarWindows => {
+            if let Err(error) = injector.close_taskbar_windows() {
+                lock_state(state).last_error = Some(error);
+            }
+        }
+        ButtonAction::DesktopMute => {
+            if let Err(error) = injector.desktop_mute() {
+                lock_state(state).last_error = Some(error);
+            }
+        }
+        ButtonAction::FocusInput => {
+            crate::ble::gatt_note(format!(
+                "map_fire button={:?} trigger={:?} action=focus_input",
+                button, trigger
+            ));
+            // 异步受理：聚焦要重试并读回，结果由聚焦服务经 focus_report 汇报，
+            // 这里只记录「已受理/无法受理」。
+            match injector.focus_frontmost() {
+                Ok(()) => crate::ble::gatt_note(
+                    "map_focus_input phase=accepted terminal_result=deferred".to_owned(),
+                ),
+                Err(error) => {
+                    crate::ble::gatt_note(
+                        "map_focus_input phase=requested terminal_result=failed reason=service_unavailable"
+                            .to_owned(),
+                    );
+                    lock_state(state).last_error = Some(format!("聚焦输入框失败：{error}"));
+                }
+            }
+        }
+    }
+    false
+}
+
+fn read_lock<T>(mutex: &RwLock<T>) -> std::sync::RwLockReadGuard<'_, T> {
+    mutex
+        .read()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+fn read_callbacks<T>(mutex: &RwLock<Vec<T>>) -> std::sync::RwLockReadGuard<'_, Vec<T>> {
+    read_lock(mutex)
+}
+
+fn lock_state(state: &Mutex<EngineState>) -> std::sync::MutexGuard<'_, EngineState> {
+    state
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+fn lock_snapshot(
+    snapshot: &Mutex<RawInputSnapshot>,
+) -> std::sync::MutexGuard<'_, RawInputSnapshot> {
+    snapshot
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::raw_input::RemoteButton;
+    use crate::send_input::{ButtonAction, ButtonActions, KeyCode};
+    use std::sync::Mutex as StdMutex;
+    use std::time::{Duration, Instant};
+
+    /// 测试注入器：记录 tap 的和弦与打开应用的目标。
+    #[derive(Debug, Default)]
+    struct RecordingInjector {
+        taps: StdMutex<Vec<KeyChord>>,
+        launches: StdMutex<Vec<String>>,
+        toggles: StdMutex<Vec<String>>,
+        scrolls: StdMutex<Vec<(ScrollDirection, u16)>>,
+        clicks: StdMutex<Vec<MouseClickKind>>,
+        moves: StdMutex<Vec<(MoveDirection, u16)>>,
+        focus_requests: StdMutex<Vec<FocusCall>>,
+        learn_results: StdMutex<Vec<Result<crate::focus::RecordedFocusTarget, String>>>,
+        fail: bool,
+    }
+
+    /// 测试注入器收到的聚焦类调用（区分「只聚焦」与「打开+聚焦」）。
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    enum FocusCall {
+        Frontmost,
+        LaunchThenFocus {
+            target: String,
+            strategy: &'static str,
+        },
+    }
+
+    impl MappingInjector for RecordingInjector {
+        fn toggle_app(&self, target: &str) -> Result<(), String> {
+            if self.fail {
+                return Err("窗口切换失败（测试）".to_owned());
+            }
+            self.toggles.lock().unwrap().push(target.to_owned());
+            Ok(())
+        }
+        fn scroll(&self, direction: ScrollDirection, steps: u16) -> Result<(), String> {
+            if self.fail {
+                return Err("wheel injection failed (test)".to_owned());
+            }
+            self.scrolls.lock().unwrap().push((direction, steps));
+            Ok(())
+        }
+
+        fn mouse_click(&self, kind: MouseClickKind) -> Result<(), String> {
+            if self.fail {
+                return Err("mouse click failed (test)".to_owned());
+            }
+            self.clicks.lock().unwrap().push(kind);
+            Ok(())
+        }
+
+        fn mouse_move(&self, direction: MoveDirection, distance: u16) -> Result<(), String> {
+            if self.fail {
+                return Err("mouse move failed (test)".to_owned());
+            }
+            self.moves.lock().unwrap().push((direction, distance));
+            Ok(())
+        }
+
+        fn tap(&self, chord: &KeyChord) -> Result<(), String> {
+            if self.fail {
+                return Err("注入失败（测试）".to_owned());
+            }
+            self.taps.lock().unwrap().push(chord.clone());
+            Ok(())
+        }
+
+        fn launch_app(&self, target: &str) -> Result<(), String> {
+            if self.fail {
+                return Err("打开应用失败（测试）".to_owned());
+            }
+            self.launches.lock().unwrap().push(target.to_owned());
+            Ok(())
+        }
+
+        fn focus_frontmost(&self) -> Result<(), String> {
+            if self.fail {
+                return Err("聚焦服务不可用（测试）".to_owned());
+            }
+            self.focus_requests
+                .lock()
+                .unwrap()
+                .push(FocusCall::Frontmost);
+            Ok(())
+        }
+
+        fn launch_app_and_focus(
+            &self,
+            target: &str,
+            profile: Option<&crate::focus::AppFocusProfile>,
+        ) -> Result<(), String> {
+            if self.fail {
+                return Err("打开应用失败（测试）".to_owned());
+            }
+            let strategy = profile
+                .map(|profile| profile.strategy.as_str())
+                .unwrap_or("none");
+            self.launches.lock().unwrap().push(target.to_owned());
+            self.focus_requests
+                .lock()
+                .unwrap()
+                .push(FocusCall::LaunchThenFocus {
+                    target: target.to_owned(),
+                    strategy,
+                });
+            Ok(())
+        }
+        fn learn_focus_target(&self) -> Result<crate::focus::RecordedFocusTarget, String> {
+            if self.fail {
+                return Err("学习输入框失败（测试）".to_owned());
+            }
+            self.learn_results.lock().unwrap().pop().unwrap_or_else(|| {
+                Ok(crate::focus::RecordedFocusTarget {
+                    control_type: "Edit".to_owned(),
+                    automation_id: "chat-input".to_owned(),
+                    ..Default::default()
+                })
+            })
+        }
+    }
+
+    fn mappings_with_single(button: RemoteButton, key: KeyCode) -> ButtonMappings {
+        let mut mappings = ButtonMappings::default();
+        mappings.actions.insert(
+            button,
+            ButtonActions {
+                single: ButtonAction::Shortcut {
+                    chord: KeyChord { keys: vec![key] },
+                },
+                ..ButtonActions::default()
+            },
+        );
+        mappings
+    }
+
+    fn hid_usages_of(button: RemoteButton) -> BTreeSet<u16> {
+        let usage = match button {
+            RemoteButton::Ok => 0x0028,
+            RemoteButton::Up => 0x0052,
+            RemoteButton::Back => 0x00F1,
+            _ => 0x0028,
+        };
+        BTreeSet::from([usage])
+    }
+
+    /// 泄漏路径的遥控器键盘事件（监听器按设备路径过滤后投递给引擎的形态）。
+    fn keyboard_event(virtual_key: u16, message: u32) -> RawKeyboardEvent {
+        RawKeyboardEvent {
+            make_code: 0,
+            flags: 0,
+            virtual_key,
+            message,
+        }
+    }
+
+    const KEYDOWN: u32 = 0x0100;
+    const KEYUP: u32 = 0x0101;
+
+    /// 轮询等待谓词成立（真时钟测试的统一等待原语），预算内不成立返回 false。
+    ///
+    /// 为什么不用固定 sleep：引擎是单线程循环，消息处理与连发/双击定时器共用
+    /// 一条队列，CI 慢机或全量并行下排队延迟可达本地的数倍——固定 sleep 是
+    /// 「本地刚好够、CI 必然压线」的 flaky 来源（2026-09-28 `leak_suppression_suite`
+    /// 实证：700ms 窗口断言 4 拍连发，负载下第 4 拍在窗口后才到）。轮询把
+    /// 「断言时机」换成「条件成立」，判据不变、余量放大；超时后由调用处的
+    /// assert 以实际状态给出可诊断的失败。
+    fn wait_until(mut pred: impl FnMut() -> bool, budget: Duration) -> bool {
+        let deadline = Instant::now() + budget;
+        while Instant::now() < deadline {
+            if pred() {
+                return true;
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        pred()
+    }
+
+    /// 泄漏对冲套件（2026-09-06 调查档案修复记录）：泄漏路径
+    /// （[`EngineMessage::Keyboard`]，监听器按设备路径过滤=遥控器专用）的
+    /// 按压边沿把该键标记为"原生已交付"——同键映射（上→上）的 Single
+    /// 跳过注入（原生动作已进 OS），连发/不同键映射/门控路径照常注入。
+    ///
+    /// GATE_ACTIVE 是进程级全局：本套件持 `key_gate::lock_gate_tests()` 串行锁
+    /// 启停门控，不再依赖 sleep 让位（2026-09-28），且每个场景前确保门控存活
+    /// （先完整退出旧门控再启动新门控，避免 Drop 的 GATE_ACTIVE=false 覆盖新值）。
+    ///
+    /// 时间余量原则（2026-09-28，CI flaky 修复）：引擎是单线程循环，消息与
+    /// 定时器共用一条队列，CI 慢机上排队延迟可达本地的数倍。所有「注入已
+    /// 发生」类断言一律用 [`wait_until`] 轮询 + 发送前基线的**相对增量**，
+    /// 不再用固定 sleep 后断绝对数量——绝对断言既会被上游场景的极端漏拍
+    /// 污染，又把断言时机压在固定窗口的边沿上。「未发生」类断言则拉长
+    /// 观察窗（越久越强）。判据本身没有放宽，放宽的只有时间余量。
+    #[test]
+    fn leak_suppression_suite() {
+        let _gate_lock = crate::key_gate::lock_gate_tests();
+        let mut gate: Option<crate::key_gate::KeyGate> = Some(crate::key_gate::KeyGate::start());
+        let ensure_gate = |gate: &mut Option<crate::key_gate::KeyGate>| {
+            if !crate::key_gate::is_gate_thread_alive() {
+                *gate = None;
+                std::thread::sleep(Duration::from_millis(50));
+                *gate = Some(crate::key_gate::KeyGate::start());
+                std::thread::sleep(Duration::from_millis(50));
+            }
+        };
+
+        let injector = Arc::new(RecordingInjector::default());
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            Arc::new(StdMutex::new(RawInputSnapshot::default())),
+        );
+        let single = |key: KeyCode| ButtonAction::Shortcut {
+            chord: KeyChord { keys: vec![key] },
+        };
+        let mut mappings = ButtonMappings::default();
+        // 上→上：同键映射（泄漏对冲目标）。
+        mappings.actions.insert(
+            RemoteButton::Up,
+            ButtonActions {
+                single: single(KeyCode::Up),
+                ..ButtonActions::default()
+            },
+        );
+        // 右→右：同键映射，作为门控路径的对照组。
+        mappings.actions.insert(
+            RemoteButton::Right,
+            ButtonActions {
+                single: single(KeyCode::Right),
+                ..ButtonActions::default()
+            },
+        );
+        // 左→退格：不同键映射（泄漏路径仍须注入配置动作）。
+        mappings.actions.insert(
+            RemoteButton::Left,
+            ButtonActions {
+                single: single(KeyCode::Backspace),
+                ..ButtonActions::default()
+            },
+        );
+        // 确定→Enter 单击 + 空格 双击：双击窗口补发单击的对冲场景。
+        mappings.actions.insert(
+            RemoteButton::Ok,
+            ButtonActions {
+                single: single(KeyCode::Enter),
+                double: single(KeyCode::Space),
+                long: ButtonAction::Disabled,
+            },
+        );
+        // 电源→Win+L：锁屏会让真实 UP 延迟到解锁后，引擎须在成功请求锁屏后
+        // 立即清理按住态，保证下一次 DOWN 不依赖旧 UP。
+        mappings.actions.insert(
+            RemoteButton::Power,
+            ButtonActions {
+                single: ButtonAction::Shortcut {
+                    chord: KeyChord {
+                        keys: vec![KeyCode::LeftWindows, KeyCode::L],
+                    },
+                },
+                ..ButtonActions::default()
+            },
+        );
+        runtime.set_mappings(mappings);
+
+        let sender = runtime.sender();
+        let taps = || injector.taps.lock().unwrap().clone();
+
+        // 场景 1：泄漏路径的同键映射（上→上）首击不注入（原生已交付）。
+        // 注意观察窗**不能**像场景 4/6 那样拉长：它受连发起始（350ms）的
+        // 上界约束——观察越久，KEYUP 的处理余量越小，引擎延迟处理 KEYUP
+        // 越过 350ms 就会补出连发拍。120ms 是"足以证明首击未注入"与
+        // "给 KEYUP 留 ~230ms 处理余量"的折中；即便极端负载下漏出连发拍，
+        // 场景 2/3 的相对基线断言也已把污染隔离在基线之前。
+        ensure_gate(&mut gate);
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x26, KEYDOWN)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(120));
+        assert!(
+            taps().is_empty(),
+            "泄漏路径同键映射的首击应由原生覆盖，不注入"
+        );
+        // 连发起始（350ms）前释放，避免连发干扰后续断言。
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x26, KEYUP)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(50));
+
+        // 场景 2（对照）：门控路径的同键映射（右→右）照常注入。
+        // 以发送前的 taps 长度为基线断言增量：上游场景若在极端负载下漏出
+        // 一拍连发，污染的是基线之前的历史，不进本场景的断言范围。
+        ensure_gate(&mut gate);
+        let base = taps().len();
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Right,
+                is_pressed: true,
+            }))
+            .unwrap();
+        wait_until(|| taps().len() > base, Duration::from_millis(600));
+        assert_eq!(
+            taps()[base..].to_vec(),
+            vec![KeyChord {
+                keys: vec![KeyCode::Right]
+            }],
+            "门控路径（已吞键）的同键映射必须注入"
+        );
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Right,
+                is_pressed: false,
+            }))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(50));
+
+        // 场景 3：泄漏路径的不同键映射（左→退格）照常注入。冷首按会
+        // 同时包含原生左移，这是与上/下/右/确定相同的结构性边界。
+        // 断言同样取相对基线（理由同场景 2）。
+        ensure_gate(&mut gate);
+        let base = taps().len();
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x25, KEYDOWN)))
+            .unwrap();
+        wait_until(|| taps().len() > base, Duration::from_millis(600));
+        assert_eq!(
+            taps()[base..].to_vec(),
+            vec![KeyChord {
+                keys: vec![KeyCode::Backspace]
+            }],
+            "泄漏路径的左键不同键映射必须注入"
+        );
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x25, KEYUP)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(50));
+
+        // 场景 4：泄漏路径的双击窗口补发单击（确定→Enter）由原生覆盖，不注入。
+        // 观察期从 450ms 放宽到 650ms：双击窗口超时补发本身由引擎定时器驱动，
+        // 负载下「超时到达」就晚，观察期必须宽于窗口时长再加处理余量。
+        ensure_gate(&mut gate);
+        let base = taps().len();
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x0D, KEYDOWN)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(80));
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x0D, KEYUP)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(650));
+        let after_window = &taps()[base..];
+        assert!(
+            after_window.is_empty(),
+            "双击窗口超时补发的同键单击应由原生覆盖：{after_window:?}"
+        );
+
+        // 场景 5：泄漏按住的连发照常注入（遥控器不自动重复，连发由引擎交付）。
+        // 期望 350/450/550/650ms 四拍。**为什么预算给到 2000ms**：引擎的
+        // `GestureRecognizer::advance` 每次到期只补一拍、下一拍从"当前时刻"
+        // 重新起排（不追赶积压），而引擎循环与全部测试线程共享 CPU——CI 慢机
+        // 上每次定时器唤醒可能延迟 100~300ms，四拍的到达时间 = 350ms 起步
+        // 每拍再叠加一次唤醒延迟，1200ms 的窗口实测仍会压线（2026-09-28
+        // 全量并行复现）。2000ms 覆盖每拍 ~400ms 延迟的最坏链；等待期间
+        // 连发持续进行，等到第 4 拍即刻 KEYUP，不引入多余拍数。
+        ensure_gate(&mut gate);
+        let base = taps().len();
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x26, KEYDOWN)))
+            .unwrap();
+        let got_four = wait_until(|| taps().len() >= base + 4, Duration::from_millis(2000));
+        let count = taps().len() - base;
+        assert!(
+            got_four,
+            "泄漏按住的连发应注入（350/450/550/650ms），实际 {count} 次"
+        );
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x26, KEYUP)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(50));
+
+        // 场景 6：Win+L 会切换交互桌面，必须在实体 UP 到达后才调用锁屏，
+        // 确保门控先成对消费 DOWN/UP；下一次完整按压仍可再次触发。
+        ensure_gate(&mut gate);
+        let before_lock = taps().len();
+        for _ in 0..2 {
+            let before_press = taps().len();
+            sender
+                .send(EngineMessage::GateEdge(ButtonEdge {
+                    button: RemoteButton::Power,
+                    is_pressed: true,
+                }))
+                .unwrap();
+            // 「按住期间不锁屏」是否定性断言：观察窗从 50ms 拉长到 150ms，
+            // 给引擎更充分的时间证明"没有发生"（越久越强，且仍远小于测试预算）。
+            std::thread::sleep(Duration::from_millis(150));
+            assert_eq!(
+                taps().len(),
+                before_press,
+                "Win+L 不得在实体按键仍按住时切换桌面"
+            );
+            sender
+                .send(EngineMessage::GateEdge(ButtonEdge {
+                    button: RemoteButton::Power,
+                    is_pressed: false,
+                }))
+                .unwrap();
+            wait_until(|| taps().len() > before_press, Duration::from_millis(600));
+            assert_eq!(
+                taps().len(),
+                before_press + 1,
+                "Win+L 应在本轮实体按键释放后执行一次"
+            );
+        }
+        let after_lock = taps();
+        assert_eq!(
+            after_lock.len(),
+            before_lock + 2,
+            "Win+L 终端动作成功后须立即释放引擎状态：{after_lock:?}"
+        );
+        assert!(after_lock[before_lock].is_lock_workstation());
+        assert!(after_lock[before_lock + 1].is_lock_workstation());
+
+        drop(runtime);
+        drop(gate);
+    }
+
+    /// 吞键缝隙回归（2026-09-27 真机，见 Bugs/2026-09-27-fullkey-swallowed-keys.md）：
+    /// 整键因任一触发列有动作而进 mapped_mask（门控/报告层按整键吞原始键），
+    /// 当前触发列却是 Disabled 时，被吞的边沿必须回注原生键——否则按键凭空
+    /// 消失。真机表现：Tv 配置长按动作后，单击 ~ 打不出字符，退出无线麦才
+    /// 恢复输入。泄漏路径（原生已进 OS）的 Disabled 触发必须保持跳过。
+    #[test]
+    fn gate_edge_disabled_trigger_replays_native_key_leak_path_skips() {
+        // 门控是进程级单例：本用例全程启停真实门控，必须持串行锁，防止与
+        // leak_suppression_suite 的连发注入窗口互相掐断（2026-09-28 全量并行
+        // flaky 的并发根因）。此前用 sleep(500ms) 让位，纯属时序赌博。
+        let _gate_lock = crate::key_gate::lock_gate_tests();
+        let mut gate: Option<crate::key_gate::KeyGate> = Some(crate::key_gate::KeyGate::start());
+        let ensure_gate = |gate: &mut Option<crate::key_gate::KeyGate>| {
+            if !crate::key_gate::is_gate_thread_alive() {
+                *gate = None;
+                std::thread::sleep(Duration::from_millis(50));
+                *gate = Some(crate::key_gate::KeyGate::start());
+                std::thread::sleep(Duration::from_millis(50));
+            }
+        };
+
+        let injector = Arc::new(RecordingInjector::default());
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            Arc::new(StdMutex::new(RawInputSnapshot::default())),
+        );
+        let long_scroll = || ButtonAction::Scroll {
+            direction: ScrollDirection::Up,
+            steps: 1,
+        };
+        let mut mappings = ButtonMappings::default();
+        // Tv / Up / Back 均为 2026-09-27 故障形态：只有 long 列有动作
+        // （整键进 mapped_mask → 会被吞键），single/double 保持 Disabled。
+        for button in [RemoteButton::Tv, RemoteButton::Up, RemoteButton::Back] {
+            mappings.actions.insert(
+                button,
+                ButtonActions {
+                    long: long_scroll(),
+                    ..ButtonActions::default()
+                },
+            );
+        }
+        runtime.set_mappings(mappings);
+
+        let sender = runtime.sender();
+        let taps = || injector.taps.lock().unwrap().clone();
+
+        // 场景 1：门控吞下的 Tv 单击 → 回注原生 ~ 键（Oem3）。
+        ensure_gate(&mut gate);
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Tv,
+                is_pressed: true,
+            }))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(100));
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Tv,
+                is_pressed: false,
+            }))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+        assert_eq!(
+            taps().as_slice(),
+            &[KeyChord {
+                keys: vec![KeyCode::Oem3]
+            }],
+            "门控吞下的 Disabled 单击必须回注原生 ~ 键，实际 {:?}",
+            taps()
+        );
+
+        // 场景 2：门控吞下的 Up 单击 → 按 native_key 回注原生 Up。
+        ensure_gate(&mut gate);
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Up,
+                is_pressed: true,
+            }))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(100));
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Up,
+                is_pressed: false,
+            }))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+        assert_eq!(
+            taps().as_slice(),
+            &[
+                KeyChord {
+                    keys: vec![KeyCode::Oem3]
+                },
+                KeyChord {
+                    keys: vec![KeyCode::Up]
+                },
+            ],
+            "被吞的 Disabled 单击按 native_key 取键回注，实际 {:?}",
+            taps()
+        );
+
+        // 场景 3（对照）：泄漏路径（Keyboard，原生 Up 已进 OS）的 Disabled
+        // 单击不得回注——注入即双输入。
+        ensure_gate(&mut gate);
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x26, KEYDOWN)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(100));
+        sender
+            .send(EngineMessage::Keyboard(keyboard_event(0x26, KEYUP)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+        assert_eq!(
+            taps().as_slice(),
+            &[
+                KeyChord {
+                    keys: vec![KeyCode::Oem3]
+                },
+                KeyChord {
+                    keys: vec![KeyCode::Up]
+                },
+            ],
+            "泄漏路径的 Disabled 单击不得回注（原生已交付），实际 {:?}",
+            taps()
+        );
+
+        // 场景 4：Back（厂商键，无原生对应）被吞的 Disabled 单击——不产生 tap。
+        ensure_gate(&mut gate);
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Back,
+                is_pressed: true,
+            }))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(100));
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Back,
+                is_pressed: false,
+            }))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+        assert_eq!(
+            taps().as_slice(),
+            &[
+                KeyChord {
+                    keys: vec![KeyCode::Oem3]
+                },
+                KeyChord {
+                    keys: vec![KeyCode::Up]
+                },
+            ],
+            "厂商键无原生键可回注，维持不注入，实际 {:?}",
+            taps()
+        );
+
+        drop(runtime);
+        drop(gate);
+    }
+
+    #[test]
+    fn hid_press_release_drives_single_action_tap() {
+        // 门控是进程级单例：持串行锁，保证本用例期间没有别的用例启停真实门控
+        // （否则会观察到别人的存活门控而注入，断言随机失败，2026-09-28）。
+        let _gate_lock = crate::key_gate::lock_gate_tests();
+        assert!(
+            !crate::key_gate::is_gate_thread_alive(),
+            "持锁后不应有存活门控：本用例的前提是门控未运行"
+        );
+        let injector = Arc::new(RecordingInjector::default());
+        let snapshot = Arc::new(StdMutex::new(RawInputSnapshot::default()));
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            Arc::clone(&snapshot),
+        );
+        // 注意：单元测试环境没有真实 key_gate 线程（is_gate_thread_alive=false），
+        // 引擎按设计保持观察模式（不注入）。此处先验证边沿→手势→回调链路。
+        runtime.set_mappings(mappings_with_single(RemoteButton::Ok, KeyCode::Enter));
+
+        let fired = Arc::new(StdMutex::new(Vec::new()));
+        let fired_sink = Arc::clone(&fired);
+        runtime.subscribe_button_gestures(Arc::new(move |gesture| {
+            fired_sink.lock().unwrap().push(gesture);
+        }));
+
+        let sender = runtime.sender();
+        sender
+            .send(EngineMessage::HidUsages(hid_usages_of(RemoteButton::Ok)))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(BTreeSet::new()))
+            .unwrap();
+        // 给引擎线程一点时间处理消息。
+        std::thread::sleep(Duration::from_millis(100));
+
+        let fired = fired.lock().unwrap();
+        assert_eq!(
+            fired.as_slice(),
+            &[FiredGesture {
+                button: RemoteButton::Ok,
+                trigger: ButtonTrigger::Single
+            }],
+            "OK 只配置单击：HID 按下/释放应触发一次单击手势"
+        );
+        assert!(
+            injector.taps.lock().unwrap().is_empty(),
+            "门控未运行（测试环境）时不得注入"
+        );
+        drop(fired);
+
+        let snapshot = snapshot.lock().unwrap();
+        assert_eq!(snapshot.active_buttons, Vec::new());
+        assert_eq!(snapshot.semantic_edge_count, 2);
+        assert_eq!(snapshot.last_button, Some(RemoteButton::Ok));
+    }
+
+    /// 打开应用动作：门控运行时，手势触发应调用 launch_app 而非 tap。
+    #[test]
+    fn open_app_action_launches_instead_of_tap() {
+        // 启停真实门控：持串行锁，避免与别的用例共享 GATE_ACTIVE 互相拉扯。
+        let _gate_lock = crate::key_gate::lock_gate_tests();
+        let gate = crate::key_gate::KeyGate::start();
+        let injector = Arc::new(RecordingInjector::default());
+        let snapshot = Arc::new(StdMutex::new(RawInputSnapshot::default()));
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            snapshot,
+        );
+        let mut mappings = ButtonMappings::default();
+        mappings.actions.insert(
+            RemoteButton::Ok,
+            ButtonActions {
+                single: ButtonAction::OpenApp {
+                    target: "notepad".to_owned(),
+                    toggle: false,
+                },
+                ..ButtonActions::default()
+            },
+        );
+        runtime.set_mappings(mappings);
+
+        let sender = runtime.sender();
+        sender
+            .send(EngineMessage::HidUsages(hid_usages_of(RemoteButton::Ok)))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(BTreeSet::new()))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+
+        assert_eq!(
+            injector.launches.lock().unwrap().as_slice(),
+            &["notepad".to_owned()],
+            "打开应用动作应调用 launch_app"
+        );
+        assert!(
+            injector.taps.lock().unwrap().is_empty(),
+            "打开应用动作不得注入按键"
+        );
+        drop(gate);
+    }
+
+    #[test]
+    fn toggle_action_uses_toggle_path_and_reports_backend_failure() {
+        let _gate_lock = crate::key_gate::lock_gate_tests();
+        let _gate = crate::key_gate::KeyGate::start();
+        let mut configured = ButtonMappings::default();
+        configured.actions.insert(
+            RemoteButton::Menu,
+            ButtonActions {
+                single: ButtonAction::OpenApp {
+                    target: "notepad".into(),
+                    toggle: true,
+                },
+                ..ButtonActions::default()
+            },
+        );
+        let mappings = Arc::new(RwLock::new(configured));
+        let state = Arc::new(StdMutex::new(EngineState::default()));
+        let callbacks = Arc::new(RwLock::new(Vec::new()));
+        let recorder = Arc::new(RecordingInjector::default());
+        let injector: Arc<dyn MappingInjector> = recorder.clone();
+        fire_gesture(
+            RemoteButton::Menu,
+            ButtonTrigger::Single,
+            &mappings,
+            &state,
+            &callbacks,
+            &injector,
+            &mut BTreeSet::new(),
+        );
+        assert_eq!(
+            *recorder.toggles.lock().unwrap(),
+            vec!["notepad".to_owned()]
+        );
+        assert!(recorder.launches.lock().unwrap().is_empty());
+        assert!(recorder.focus_requests.lock().unwrap().is_empty());
+        let failing: Arc<dyn MappingInjector> = Arc::new(RecordingInjector {
+            fail: true,
+            ..Default::default()
+        });
+        fire_gesture(
+            RemoteButton::Menu,
+            ButtonTrigger::Single,
+            &mappings,
+            &state,
+            &callbacks,
+            &failing,
+            &mut BTreeSet::new(),
+        );
+        assert!(state
+            .lock()
+            .unwrap()
+            .last_error
+            .as_deref()
+            .unwrap()
+            .contains("窗口切换失败"));
+    }
+
+    #[test]
+    fn focus_input_action_requests_frontmost_focus_without_tapping() {
+        let _gate_lock = crate::key_gate::lock_gate_tests();
+        let gate = crate::key_gate::KeyGate::start();
+        let injector = Arc::new(RecordingInjector::default());
+        let snapshot = Arc::new(StdMutex::new(RawInputSnapshot::default()));
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            snapshot,
+        );
+        let mut mappings = ButtonMappings::default();
+        mappings.actions.insert(
+            RemoteButton::Ok,
+            ButtonActions {
+                single: ButtonAction::FocusInput,
+                ..ButtonActions::default()
+            },
+        );
+        runtime.set_mappings(mappings);
+
+        let sender = runtime.sender();
+        sender
+            .send(EngineMessage::HidUsages(hid_usages_of(RemoteButton::Ok)))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(BTreeSet::new()))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+
+        assert_eq!(
+            injector.focus_requests.lock().unwrap().as_slice(),
+            &[FocusCall::Frontmost],
+            "聚焦输入框动作应请求聚焦当前前台应用"
+        );
+        assert!(injector.taps.lock().unwrap().is_empty());
+        assert!(injector.launches.lock().unwrap().is_empty());
+        drop(gate);
+    }
+
+    /// 打开应用带聚焦档案：分发侧必须把档案一起交给注入器（策略在档案里）。
+    #[test]
+    fn open_app_with_focus_profile_forwards_strategy() {
+        let _gate_lock = crate::key_gate::lock_gate_tests();
+        let gate = crate::key_gate::KeyGate::start();
+        let injector = Arc::new(RecordingInjector::default());
+        let snapshot = Arc::new(StdMutex::new(RawInputSnapshot::default()));
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            snapshot,
+        );
+        let mut mappings = ButtonMappings::default();
+        mappings.actions.insert(
+            RemoteButton::Ok,
+            ButtonActions {
+                single: ButtonAction::OpenApp {
+                    target: "notepad".to_owned(),
+                    toggle: false,
+                },
+                ..ButtonActions::default()
+            },
+        );
+        mappings.focus_profiles.insert(
+            "notepad".to_owned(),
+            crate::focus::AppFocusProfile {
+                strategy: crate::focus::FocusStrategy::RecordedElement,
+                shortcut: None,
+                recorded: Some(crate::focus::RecordedFocusTarget {
+                    control_type: "Edit".to_owned(),
+                    automation_id: "chat-input".to_owned(),
+                    ..Default::default()
+                }),
+            },
+        );
+        runtime.set_mappings(mappings);
+
+        let sender = runtime.sender();
+        sender
+            .send(EngineMessage::HidUsages(hid_usages_of(RemoteButton::Ok)))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(BTreeSet::new()))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+
+        assert_eq!(
+            injector.focus_requests.lock().unwrap().as_slice(),
+            &[FocusCall::LaunchThenFocus {
+                target: "notepad".to_owned(),
+                strategy: "recorded_element",
+            }],
+            "带档案的打开应用必须把策略交给注入器"
+        );
+        assert_eq!(
+            injector.launches.lock().unwrap().as_slice(),
+            &["notepad".to_owned()]
+        );
+        drop(gate);
+    }
+
+    #[test]
+    fn gate_edge_and_hid_report_merge_into_one_press() {
+        let injector = Arc::new(RecordingInjector::default());
+        let snapshot = Arc::new(StdMutex::new(RawInputSnapshot::default()));
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            snapshot,
+        );
+        runtime.set_mappings(mappings_with_single(RemoteButton::Ok, KeyCode::Enter));
+
+        let edges = Arc::new(StdMutex::new(Vec::new()));
+        let edge_sink = Arc::clone(&edges);
+        runtime.subscribe_button_edges(Arc::new(move |edge| {
+            edge_sink.lock().unwrap().push(edge);
+        }));
+
+        let sender = runtime.sender();
+        // 同一次物理按下：门控吞下的键盘边沿 + HID 报文（双源）。
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Ok,
+                is_pressed: true,
+            }))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(hid_usages_of(RemoteButton::Ok)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(100));
+        // 双源并集去重：只产出一次按下边沿。
+        assert_eq!(
+            edges.lock().unwrap().as_slice(),
+            &[ButtonEdge {
+                button: RemoteButton::Ok,
+                is_pressed: true
+            }]
+        );
+
+        // 双源释放：门控 UP + 空 HID 报文 → 一次释放边沿。
+        edges.lock().unwrap().clear();
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Ok,
+                is_pressed: false,
+            }))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(BTreeSet::new()))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(100));
+        assert_eq!(
+            edges.lock().unwrap().as_slice(),
+            &[ButtonEdge {
+                button: RemoteButton::Ok,
+                is_pressed: false
+            }]
+        );
+    }
+
+    #[test]
+    fn listener_stop_releases_held_buttons_without_firing() {
+        let injector = Arc::new(RecordingInjector::default());
+        let snapshot = Arc::new(StdMutex::new(RawInputSnapshot::default()));
+        let runtime = ButtonMappingRuntime::new(
+            Arc::clone(&injector) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            Arc::clone(&snapshot),
+        );
+        // 双击配置：释放后进入双击窗口（悬而未决），监听器停止必须取消它。
+        let mut mappings = ButtonMappings::default();
+        mappings.actions.insert(
+            RemoteButton::Ok,
+            ButtonActions {
+                single: ButtonAction::Shortcut {
+                    chord: KeyChord {
+                        keys: vec![KeyCode::Enter],
+                    },
+                },
+                double: ButtonAction::Shortcut {
+                    chord: KeyChord {
+                        keys: vec![KeyCode::Space],
+                    },
+                },
+                long: ButtonAction::Disabled,
+            },
+        );
+        runtime.set_mappings(mappings);
+
+        let fired = Arc::new(StdMutex::new(Vec::new()));
+        let fired_sink = Arc::clone(&fired);
+        runtime.subscribe_button_gestures(Arc::new(move |gesture| {
+            fired_sink.lock().unwrap().push(gesture);
+        }));
+
+        let sender = runtime.sender();
+        sender
+            .send(EngineMessage::HidUsages(hid_usages_of(RemoteButton::Ok)))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(BTreeSet::new()))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(50));
+        sender.send(EngineMessage::ListenerStopped).unwrap();
+        // 双击窗口（300ms）过后不应补发单击。
+        std::thread::sleep(Duration::from_millis(450));
+        assert!(
+            fired.lock().unwrap().is_empty(),
+            "监听器停止后挂起的双击窗口不得触发单击"
+        );
+        assert!(snapshot.lock().unwrap().active_buttons.is_empty());
+    }
+
+    #[test]
+    fn usage_counters_record_deduped_presses() {
+        let usage = Arc::new(UsageCounters::default());
+        let snapshot = Arc::new(StdMutex::new(RawInputSnapshot::default()));
+        let runtime = ButtonMappingRuntime::new(
+            Arc::new(RecordingInjector::default()) as Arc<dyn MappingInjector>,
+            Arc::clone(&usage),
+            snapshot,
+        );
+        let sender = runtime.sender();
+        // 双源同一次按下：语义按下只计一次。
+        sender
+            .send(EngineMessage::GateEdge(ButtonEdge {
+                button: RemoteButton::Up,
+                is_pressed: true,
+            }))
+            .unwrap();
+        sender
+            .send(EngineMessage::HidUsages(hid_usages_of(RemoteButton::Up)))
+            .unwrap();
+        std::thread::sleep(Duration::from_millis(100));
+        assert_eq!(usage.snapshot().button_presses, 1);
+    }
+
+    #[test]
+    fn persistent_suppress_mask_covers_only_home_and_tv() {
+        // 常驻抑制（"遥控器优先"）只覆盖 Home/TV：已映射时接管，未映射不吞；
+        // 方向/Enter 等物理高频键即使已映射也不纳入（接管=劫持物理键盘）。
+        let mapped = (1u64 << RemoteButton::Home.ordinal())
+            | (1u64 << RemoteButton::Tv.ordinal())
+            | (1u64 << RemoteButton::Ok.ordinal())
+            | (1u64 << RemoteButton::Up.ordinal());
+        assert_eq!(
+            persistent_suppress_mask(mapped),
+            (1u64 << RemoteButton::Home.ordinal()) | (1u64 << RemoteButton::Tv.ordinal()),
+        );
+        assert_eq!(
+            persistent_suppress_mask(1u64 << RemoteButton::Ok.ordinal()),
+            0,
+            "未纳入常驻抑制族的键位掩码必须为空"
+        );
+        assert_eq!(persistent_suppress_mask(0), 0);
+    }
+
+    #[test]
+    fn set_mappings_preserves_back_and_volume_buttons_and_sets_persistent_mask() {
+        // 返回/音量±现在属于可配置按键；左键映射也必须保留并进入普通逐键武装机制。
+        let runtime = ButtonMappingRuntime::new(
+            Arc::new(RecordingInjector::default()) as Arc<dyn MappingInjector>,
+            Arc::new(UsageCounters::default()),
+            Arc::new(StdMutex::new(RawInputSnapshot::default())),
+        );
+        let mut mappings = ButtonMappings::default();
+        mappings.actions.insert(
+            RemoteButton::Left,
+            ButtonActions {
+                single: ButtonAction::Shortcut {
+                    chord: KeyChord {
+                        keys: vec![KeyCode::Backspace],
+                    },
+                },
+                ..ButtonActions::default()
+            },
+        );
+        let escape_action = ButtonActions {
+            single: ButtonAction::Shortcut {
+                chord: KeyChord {
+                    keys: vec![KeyCode::Escape],
+                },
+            },
+            ..ButtonActions::default()
+        };
+        for button in [
+            RemoteButton::Back,
+            RemoteButton::VolumeUp,
+            RemoteButton::VolumeDown,
+        ] {
+            mappings.actions.insert(button, escape_action.clone());
+        }
+        mappings.actions.insert(
+            RemoteButton::Tv,
+            ButtonActions {
+                single: ButtonAction::Shortcut {
+                    chord: KeyChord {
+                        keys: vec![KeyCode::LeftWindows],
+                    },
+                },
+                ..ButtonActions::default()
+            },
+        );
+        runtime.set_mappings(mappings);
+        let effective = runtime.mappings();
+        assert!(
+            effective.actions.contains_key(&RemoteButton::Left),
+            "左键自定义必须保留"
+        );
+        for button in [
+            RemoteButton::Back,
+            RemoteButton::VolumeUp,
+            RemoteButton::VolumeDown,
+        ] {
+            assert!(
+                effective.actions.contains_key(&button),
+                "{button:?} 自定义必须保留"
+            );
+        }
+        assert_eq!(
+            effective
+                .actions
+                .get(&RemoteButton::Tv)
+                .map(|a| a.single.clone()),
+            Some(ButtonAction::Shortcut {
+                chord: KeyChord {
+                    keys: vec![KeyCode::LeftWindows],
+                },
+            }),
+        );
+        assert_eq!(
+            effective.action_for(RemoteButton::Left, ButtonTrigger::Single),
+            ButtonAction::Shortcut {
+                chord: KeyChord {
+                    keys: vec![KeyCode::Backspace],
+                },
+            },
+        );
+        assert_eq!(
+            effective.action_for(RemoteButton::Back, ButtonTrigger::Single),
+            ButtonAction::Shortcut {
+                chord: KeyChord {
+                    keys: vec![KeyCode::Escape],
+                },
+            },
+        );
+    }
+}

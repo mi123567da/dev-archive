@@ -1,0 +1,102 @@
+--- a/source/app/public/render-cache.js
++++ b/source/app/public/render-cache.js
+@@ -1,19 +1,50 @@
+-// Bounded Canvas tile cache. Tile allocation is lazy; only visible world areas are resident.
++// Bounded Canvas tile cache. Tile allocation is lazy; previous tiles can be reused when panning.
+ export class TerrainTiles {
+-  constructor({width,height,size=512,limit=24,createSurface,paint}) {
+-    Object.assign(this,{width,height,size,limit,createSurface,paint});this.tiles=new Map();this.builds=0;
++  constructor({width,height,size=512,limit=24,createSurface,paint,policy='legacy'}) {
++    Object.assign(this,{width,height,size,limit,createSurface,paint,policy});this.tiles=new Map();this.builds=0;
+   }
+   draw(ctx,view,budget=2) {
+-    const s=this.size,keys=new Set(),visible=[];
+-    for(let y=Math.max(0,Math.floor(view.top/s));y<=Math.min(Math.ceil(this.height/s)-1,Math.floor(view.bottom/s));y++)
+-      for(let x=Math.max(0,Math.floor(view.left/s));x<=Math.min(Math.ceil(this.width/s)-1,Math.floor(view.right/s));x++) {const key=`${x},${y}`;keys.add(key);visible.push({key,x:x*s,y:y*s});}
++    const s=this.size,keys=new Set(),visible=[],center=this.policy==='center';
++    // Half-open viewport in center mode. Avoid caching a zero-pixel edge.
++    if(center && (view.left>=view.right || view.top>=view.bottom))return;
++    const lastX=center?Math.ceil(view.right/s)-1:Math.floor(view.right/s);
++    const lastY=center?Math.ceil(view.bottom/s)-1:Math.floor(view.bottom/s);
++    for(let y=Math.max(0,Math.floor(view.top/s));y<=Math.min(Math.ceil(this.height/s)-1,lastY);y++)
++      for(let x=Math.max(0,Math.floor(view.left/s));x<=Math.min(Math.ceil(this.width/s)-1,lastX);x++) {const key=`${x},${y}`;keys.add(key);visible.push({key,x:x*s,y:y*s});}
+     const cx=(view.left+view.right)/2,cy=(view.top+view.bottom)/2;
+-    visible.sort((a,b)=>(a.x+s/2-cx)**2+(a.y+s/2-cy)**2-((b.x+s/2-cx)**2+(b.y+s/2-cy)**2));
++    let wanted=keys,tail=visible.length;
++    if(center && visible.length>this.limit){
++      // Protect the focal cell and 3x3 neighborhood. Beyond them, keep
++      // visible hits ahead of new work to avoid churn during a long pan.
++      // Measure clipped world-edge cells using their actual dimensions.
++      const gx=Math.floor(cx/s),gy=Math.floor(cy/s);
++      for(const v of visible){
++        v.band=Math.min(2,Math.max(Math.abs(v.x/s-gx),Math.abs(v.y/s-gy)));
++        const dx=v.x+Math.min(s,this.width-v.x)/2-cx;
++        const dy=v.y+Math.min(s,this.height-v.y)/2-cy;
++        v.distance=dx*dx+dy*dy;
++        v.retained=v.band===2&&this.tiles.has(v.key);
++      }
++      visible.sort((a,b)=>a.band-b.band||Number(b.retained)-Number(a.retained)||a.distance-b.distance||
++        Number(this.tiles.has(b.key))-Number(this.tiles.has(a.key)));
++      wanted=new Set(visible.slice(0,this.limit).map(v=>v.key));
++    }else visible.sort((a,b)=>(a.x+s/2-cx)**2+(a.y+s/2-cy)**2-((b.x+s/2-cx)**2+(b.y+s/2-cy)**2));
+     for(const v of visible) {
+       let tile=this.tiles.get(v.key);
+-      if(!tile&&budget>0) {
++      if(!tile&&budget>0&&wanted.has(v.key)) {
+         // A viewport larger than the cache is safe: unbuilt tiles retain the base terrain.
+-        while(this.tiles.size>=this.limit) {const victim=[...this.tiles.keys()].find(k=>!keys.has(k));if(!victim)break;this.release(victim);}
++        while(this.tiles.size>=this.limit) {
++          // Evict offscreen LRU first, then the least important visible
++          // tile outside the protected set. Keep all remaining hits drawable.
++          let victim;
++          for(const key of this.tiles.keys())if(!keys.has(key)){victim=key;break;}
++          while(!victim && wanted!==keys && tail>this.limit){
++            const key=visible[--tail].key;
++            if(this.tiles.has(key))victim=key;
++          }
++          if(!victim)break;
++          this.release(victim);
++        }
+         if(this.tiles.size>=this.limit)continue;
+         const width=Math.min(s,this.width-v.x),height=Math.min(s,this.height-v.y),surface=this.createSurface(width,height);
+         this.paint(surface,{x:v.x,y:v.y,width,height});tile={surface,...v};this.tiles.set(v.key,tile);this.builds++;budget--;
+@@ -22,7 +53,7 @@
+     }
+   }
+   release(key){const tile=this.tiles.get(key);if(tile){tile.surface.width=0;tile.surface.height=0;this.tiles.delete(key);}}
+-  clear(){for(const key of this.tiles.keys())this.release(key);}
++  clear(){for(const key of this.tiles.keys())this.release(key);this.builds=0;}
+   stats(){return {tiles:this.tiles.size,builds:this.builds,bytes:[...this.tiles.values()].reduce((sum,t)=>sum+t.surface.width*t.surface.height*4,0)};}
+ }
+ 
+--- a/source/app/public/app.js
++++ b/source/app/public/app.js
+@@ -44,7 +44,9 @@
+ const DEMO_DEFAULT_NAME='旅人甲';
+ const isDemoBuild=()=>buildMode==='demo'||shellBuildMode==='demo';
+ const defaultCompanionFor=ch=>ch==='bloom'?'shade':'bloom';
+-const startupParams=new URLSearchParams(location.search);
++const startupParams=new URLSearchParams(location.search);
++// Opt in per tab; unrecognized values retain the previous selection policy.
++const terrainPolicy=startupParams.get('terrainCache')==='center'?'center':'legacy';
+ let pendingIntent=startupParams.get('intent')||'';
+ const startupMode=startupParams.get('mode')||'';
+ const startupCompanion=startupParams.get('companion');
+@@ -85,7 +87,7 @@
+   artReady=true;
+   if(!$('bestiary-modal').classList.contains('hidden')&&catalog.bestiary?.length)renderBestiary();
+ });
+-Object.defineProperty(globalThis,'seasonsPerformance',{value:{snapshot:()=>({...frameStats.snapshot(),terrain:terrainTiles?.stats(),entities:state?{enemies:state.enemies.length,projectiles:state.projectiles.length,pets:state.pets?.length||0}:null,quality:performanceMode?'performance':'full',music:music?.trackId})}});
++Object.defineProperty(globalThis,'seasonsPerformance',{value:{snapshot:()=>({...frameStats.snapshot(),terrain:terrainTiles?.stats(),terrainPolicy,entities:state?{enemies:state.enemies.length,projectiles:state.projectiles.length,pets:state.pets?.length||0}:null,quality:performanceMode?'performance':'full',music:music?.trackId})}});
+ let qualityMode=storage.get('seasons-quality')||'auto';if(!['auto','full','performance'].includes(qualityMode))qualityMode='auto';performanceMode=qualityMode==='performance';
+ // Performance / reduced-motion users skip postfx entirely (fxSurface stays null,
+ // ctx keeps drawing straight to the visible canvas — zero behaviour change).
+@@ -1595,7 +1597,7 @@
+ function getGroundTexture(){if(groundTexture)return groundTexture;groundTexture=canvasSurface(300,200);const c=groundTexture.getContext('2d'),pixels=c.createImageData(300,200),colors=REGIONS.map(r=>r.color);
+  for(let y=0;y<200;y++)for(let x=0;x<300;x++){const hex=mixColor(x/299*WORLD.width,y/199*WORLD.height,colors),i=(y*300+x)*4;for(let k=0;k<3;k++)pixels.data[i+k]=parseInt(hex.slice(1+k*2,3+k*2),16);pixels.data[i+3]=255;}c.putImageData(pixels,0,0);return groundTexture;}
+ function drawCachedWorld(){
+- if(!terrainTiles){terrainCache=canvasSurface(300,200);terrainCache.getContext('2d').drawImage(getGroundTexture(),0,0,300,200);terrainTiles=new TerrainTiles({width:WORLD.width,height:WORLD.height,createSurface:canvasSurface,paint:(tileSurface,bounds)=>{
++ if(!terrainTiles){terrainCache=canvasSurface(300,200);terrainCache.getContext('2d').drawImage(getGroundTexture(),0,0,300,200);terrainTiles=new TerrainTiles({policy:terrainPolicy,width:WORLD.width,height:WORLD.height,createSurface:canvasSurface,paint:(tileSurface,bounds)=>{
+   const saved=ctx;try{ctx=tileSurface.getContext('2d');ctx.translate(-bounds.x,-bounds.y);buildingTerrain=true;terrainBounds=bounds;terrainDecorationView=decorationsForTile(bounds);drawTerrain(0);drawScenery(0);if(terrainVisible(CAMP.x,CAMP.y,250))drawCamp();}finally{ctx=saved;buildingTerrain=false;terrainBounds=null;terrainDecorationView=null;}
+  }});}
+  ctx.drawImage(getGroundTexture(),0,0,WORLD.width,WORLD.height);

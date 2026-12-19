@@ -1,0 +1,16 @@
+# ============================================================================
+# dsh-session-title-every-n —— DSH bundle patch
+# ============================================================================
+# 把「每 N 轮自动审视并改名」挂到 profile 的配置树上。
+#
+# 本地安装：
+#   dsh plugin --profile desktop add link:./plugin
+# ============================================================================
+
+- insert:
+    - id: session-title-every-n
+      name: dsh-session-title-every-n
+      config:
+        enabled: true
+        everyTurns: 3
+        targetCjkCharacters: 15

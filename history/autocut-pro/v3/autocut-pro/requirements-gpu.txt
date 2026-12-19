@@ -1,0 +1,5 @@
+# NVIDIA CUDA 12 运行时依赖（需配合已安装的 CUDA 版 PyTorch 使用）
+-r requirements.txt
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+nvidia-cuda-nvrtc-cu12

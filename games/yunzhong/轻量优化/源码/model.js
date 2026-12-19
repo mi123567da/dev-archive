@@ -1,0 +1,1 @@
+export const STATUE=window.MODEL_DATA; delete window.MODEL_DATA;

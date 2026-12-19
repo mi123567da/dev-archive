@@ -1,0 +1,48 @@
+--- a/source/app/public/sprite-art.js
++++ b/source/app/public/sprite-art.js
+@@ -43,16 +43,22 @@
+   const [response,sheet]=await Promise.all([fetch('/assets/animations/manifest.json'),combatSheet(layout)]);
+   if(!response.ok)return;
+   const manifest=await response.json(),base=new URL('/assets/animations/',location.href);
++  const frameDuration=frame=>Math.max(1,Number(frame?.durationMs)||100);
+   const loadFrame=async(frame,{keepCanvas=false}={})=>{
+    if(!frame?.src)return null;
+    const frameAnchor=frame.anchor&&Number.isFinite(frame.anchor.x)&&Number.isFinite(frame.anchor.y)?{x:frame.anchor.x,y:frame.anchor.y}:null;
+-   const durationMs=Math.max(1,Number(frame.durationMs)||100),clip=sheet?.clips?.[frame.src];
++   const durationMs=frameDuration(frame),clip=sheet?.clips?.[frame.src];
+    if(sheet&&validClip(sheet.image,clip))return {image:sheet.image,crop:clip,frameAnchor,durationMs};
+    const image=await decodeImage(new URL(frame.src,base).href);
+-   if(keepCanvas)return {image,crop:[0,0,image.width,image.height],durationMs,frameAnchor};
+    const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0);
+-   const crop=alphaBounds(context.getImageData(0,0,image.width,image.height).data,image.width,image.height);canvas.width=canvas.height=0;
+-   return crop?{image,crop:[crop.x,crop.y,crop.width,crop.height],durationMs:Math.max(1,Number(frame.durationMs)||100)}:null;
++   const pixels=context.getImageData(0,0,image.width,image.height).data;canvas.width=canvas.height=0;
++   // Actions use full-canvas anchors. Reject only completely blank loose frames, even for faint effects.
++   if(keepCanvas){
++    for(let i=3;i<pixels.length;i+=4)if(pixels[i])return {image,crop:[0,0,image.width,image.height],durationMs,frameAnchor};
++    return null;
++   }
++   const crop=alphaBounds(pixels,image.width,image.height);
++   return crop?{image,crop:[crop.x,crop.y,crop.width,crop.height],durationMs,frameAnchor}:null;
+   };
+   // Populate the four selected idle masters before the long action-frame batch.
+   // The old hero atlases are intentionally not inserted into `heroes`; otherwise
+@@ -65,8 +71,16 @@
+    }catch(error){console.error(`选定角色底图加载失败：${id} (${definition?.src||'missing src'})`,error);}
+   }));
+   const entries=Object.entries(manifest.animations||{}),actionResults=await Promise.allSettled(entries.map(async([key,definition])=>{
+-   const frames=await Promise.all((definition?.frames||[]).map(frame=>loadFrame(frame,{keepCanvas:true})));
+-   if(!frames.length||!frames.every(Boolean))throw new Error('one or more action frames failed to decode');
++   const slots=definition?.frames||[];
++   const loaded=await Promise.allSettled(slots.map(frame=>loadFrame(frame,{keepCanvas:true})));
++   // Hold the last good pose (first available for a missing start), never compress the timeline.
++   let donor=loaded.findIndex(result=>result.status==='fulfilled'&&result.value);
++   if(donor<0){heroAnimations.delete(key);throw new Error('no usable action frames');}
++   const frames=loaded.map((result,i)=>{
++    if(result.status==='fulfilled'&&result.value){donor=i;return result.value;}
++    console.warn(`角色动作帧回退：${key} [${i}] -> [${donor}]`);
++    return {...loaded[donor].value,durationMs:frameDuration(slots[i])};
++   });
+    heroAnimations.set(key,{frames,loop:definition.loop===true,anchor:definition.anchor||{point:'bottom-center',x:64,y:112},facing:definition.facing||'left',height:Math.max(1,Number(definition.height)||82),releaseFrameIndex:definition.releaseFrameIndex??null,durationMs:frames.reduce((sum,frame)=>sum+frame.durationMs,0)});
+   }));
+   actionResults.forEach((result,index)=>{if(result.status==='rejected')console.error(`角色动作素材加载失败：${entries[index]?.[0]||'unknown'}`,result.reason);});

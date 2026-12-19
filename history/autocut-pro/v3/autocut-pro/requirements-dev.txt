@@ -1,0 +1,8 @@
+# 测试与基准绘图开发依赖
+-r requirements.txt
+pytest>=8.0
+httpx>=0.27.0
+matplotlib>=3.8
+pandas>=2.0
+psutil>=5.9
+nvidia-ml-py>=12.0

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCut Pro — 口播视频智能粗剪与可视化工作台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">Pro</div>
+      <div>
+        <h1>AutoCut Pro</h1>
+        <p class="subtitle">口播视频智能粗剪与可视化工作台</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-group">
+        <select id="historySelect" title="恢复工作台历史项目">
+          <option value="">历史项目...</option>
+        </select>
+        <button id="deleteProjectBtn" class="btn btn-xs" disabled title="删除当前历史项目">删除项目</button>
+      </div>
+
+      <div class="tool-group">
+        <select id="sampleSelect" title="选择本地测试样本">
+          <option value="">正在加载本地样本...</option>
+        </select>
+        <button id="loadSampleBtn" class="btn btn-primary">加载样本</button>
+      </div>
+
+      <div class="tool-group">
+        <label class="file-label" for="fileInput">选择本地视频/音频</label>
+        <input id="fileInput" type="file" accept="video/*,audio/*" />
+        <button id="uploadBtn" class="btn btn-secondary">上传分析</button>
+      </div>
+
+      <div class="tool-group">
+        <select id="computeSelect" title="Whisper 推理精度">
+          <option value="float16" selected>FP16 (CUDA)</option>
+          <option value="int8_float16">INT8_FP16 (低显存)</option>
+        </select>
+        <label class="inline-check" title="长视频启用 Batched 批量推理（零重复 VAD）">
+          <input type="checkbox" id="batchedCheck" checked />
+          <span>Batched</span>
+        </label>
+      </div>
+
+      <button id="openBenchmarkBtn" class="btn btn-outline">性能对比数据</button>
+      <div id="gpuBadge" class="status-pill">检测硬件中...</div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="left-pane">
+      <div class="panel player-panel">
+        <div class="panel-header">
+          <div class="player-tabs">
+            <button id="viewOriginalBtn" class="tab-btn active">原片预览</button>
+            <button id="viewExportedBtn" class="tab-btn" disabled>粗剪成片预览</button>
+          </div>
+          <div class="player-toggles">
+            <label class="toggle-pill">
+              <input type="checkbox" id="liveSubCheck" checked />
+              <span>实时字幕预览</span>
+            </label>
+            <label class="toggle-pill">
+              <input type="checkbox" id="skipDeletedCheck" checked />
+              <span>预览时自动跳过已删片段</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="videoPlayer" controls preload="metadata"></video>
+          <div id="subtitleOverlay" class="subtitle-overlay hidden"></div>
+          <div id="emptyOverlay" class="empty-overlay">
+            <p>请选择顶部测试样本或上传口播视频开始智能粗剪</p>
+          </div>
+          <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="loadingText">正在执行单次解码、Silero VAD 与 Faster-Whisper 转录...</p>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="timeline-legend">
+            <span><i class="dot dot-keep"></i>保留语音</span>
+            <span><i class="dot dot-silence"></i>长静音</span>
+            <span><i class="dot dot-filler"></i>口癖填充词</span>
+            <span><i class="dot dot-repeat"></i>口误重录</span>
+            <span id="timeReadout" class="time-readout">00:00.0 / 00:00.0</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="timelineCanvas" width="900" height="110"></canvas>
+            <div id="timelineTooltip" class="timeline-tooltip hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">视频时长精简</span>
+          <strong id="kpiDuration" class="kpi-value">-- → --</strong>
+          <span id="kpiSaved" class="kpi-sub">等待分析</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">转录与检测耗时</span>
+          <strong id="kpiSpeed" class="kpi-value">--</strong>
+          <span id="kpiEngine" class="kpi-sub">Faster-Whisper + Silero VAD</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">智能粗剪剔除分布</span>
+          <strong id="kpiCutCounts" class="kpi-value">0 段</strong>
+          <span id="kpiCutDetail" class="kpi-sub">静音 0 · 口癖 0 · 重录 0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">交互操作步数对比</span>
+          <strong id="kpiClicks" class="kpi-value">--</strong>
+          <span id="kpiClickSub" class="kpi-sub">原版逐句勾选 vs Pro 一键</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-pane">
+      <div class="panel rules-panel">
+        <div class="panel-header">
+          <h2>智能粗剪检测规则（实时重算）</h2>
+          <button id="resetRulesBtn" class="btn btn-xs">重置默认建议</button>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-row">
+            <label class="inline-check">
+              <input type="checkbox" id="enableSilenceCheck" checked />
+              <span>剔除超长静音</span>
+            </label>
+            <div class="slider-wrap">
+              <span>阈值 <b id="silenceVal">0.8s</b></span>
+              <input type="range" id="silenceSlider" min="0.3" max="3.0" step="0.1" value="0.8" />
+            </div>
+          </div>
+
+          <div class="rule-row">
+            <label class="inline-check">
+              <input type="checkbox" id="enableFillerCheck" checked />
+              <span>剔除口癖/填充词（嗯/啊/那个/就是说…）</span>
+            </label>
+            <input id="customFillersInput" class="custom-fillers-input" type="text" placeholder="自定义口癖词，如：然后,对吧,其实" />
+          </div>
+
+          <div class="rule-row">
+            <label class="inline-check">
+              <input type="checkbox" id="enableRepeatCheck" checked />
+              <span>剔除口误重录/半句重说</span>
+            </label>
+            <div class="slider-wrap">
+              <span>相似度 <b id="repeatVal">65%</b></span>
+              <input type="range" id="repeatSlider" min="0.50" max="0.90" step="0.05" value="0.65" />
+            </div>
+          </div>
+
+          <div class="quick-actions-row">
+            <button id="undoBtn" class="btn btn-xs" disabled title="Ctrl+Z">撤销</button>
+            <button id="redoBtn" class="btn btn-xs" disabled title="Ctrl+Y">重做</button>
+            <button id="keepAllBtn" class="btn btn-xs">全部保留</button>
+            <button id="applyAutoBtn" class="btn btn-xs">应用自动建议</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel segments-panel">
+        <div class="panel-header">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="keep">保留</button>
+            <button class="filter-btn" data-filter="silence">静音</button>
+            <button class="filter-btn" data-filter="filler">口癖</button>
+            <button class="filter-btn" data-filter="repeat">重录</button>
+          </div>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜索台词..." />
+        </div>
+
+        <div id="segmentList" class="segment-list">
+          <div class="empty-list">暂无字幕片段</div>
+        </div>
+        <div class="hotkey-hint">快捷键：Space 播放/暂停 · ↑/↓ 切换片段 · X 切换保留/剔除 · Ctrl+Z/Y 撤销/重做</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="export-bar">
+    <div class="export-options">
+      <label class="inline-check">
+        <input type="checkbox" id="nvencCheck" checked />
+        <span id="hwEncodeLabel">硬件加速导出</span>
+      </label>
+      <label class="inline-check">
+        <input type="checkbox" id="normalizeAudioCheck" checked />
+        <span>响度均衡 (-16 LUFS)</span>
+      </label>
+      <label class="inline-check">
+        <input type="checkbox" id="audioFadeCheck" checked />
+        <span>防爆音微淡出 (12ms)</span>
+      </label>
+      <label class="inline-check">
+        <input type="checkbox" id="burnSubCheck" />
+        <span>烧录中文字幕 (ASS)</span>
+      </label>
+      <label class="inline-check" title="去除句末逗号/句号，保留问号感叹号，超18字自动换行">
+        <input type="checkbox" id="stripPunctCheck" checked />
+        <span>字幕去句末标点</span>
+      </label>
+      <select id="subtitleStyleSelect" title="烧录/导出 ASS 字幕样式">
+        <option value="classic" selected>样式：影视白字</option>
+        <option value="highlight">样式：爆款黄字</option>
+        <option value="minimal">样式：极简黑底</option>
+      </select>
+    </div>
+
+    <div class="export-actions">
+      <div id="exportResult" class="export-result hidden"></div>
+      <button id="exportBtn" class="btn btn-accent" disabled>一键导出粗剪视频与工程文件</button>
+    </div>
+  </footer>
+
+  <div id="benchmarkModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>原版 AutoCut vs AutoCut Pro 全链路基准对比</h2>
+        <button id="closeBenchmarkBtn" class="btn btn-xs">关闭</button>
+      </div>
+      <div id="benchmarkBody" class="modal-body">
+        <p>加载中...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

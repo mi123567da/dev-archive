@@ -1,0 +1,15 @@
+[package]
+name = "campus_guide"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
+earcutr = "0.4"
+rfd = "0.15"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "z"

@@ -1,0 +1,9 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),view=require('../ui/record-view.js');
+const single={id:'single01',kind:'cpuz-only',status:'complete',startedAt:'2026-10-13T20:27:51+08:00',standard:{single:791.35,multi:13451.26}},failed={id:'failed01',kind:'before',status:'failed',startedAt:'2026-10-13T20:57:19+08:00',error:'传感器日志过期',runs:[]};
+test('saved single scores are displayed by default instead of a later empty failure',()=>{assert.equal(view.choose([failed,single],null,null),single);assert.equal(view.choose([single,failed],null,null),single);});
+test('explicit failure selection retains its identity and never borrows another score',()=>{const result=view.choose([failed,single],failed.id,null);assert.equal(result,failed);assert.equal(result.standard,undefined);assert.match(view.note(result),/传感器日志过期/);});
+test('single round data never implies ten rounds or a full before-after baseline',()=>{assert.match(view.note(single),/十轮测试和 GPU 烤机未执行/);assert.match(view.note(single),/不能作为完整清灰前后对比/);assert.equal(single.runs,undefined);});
+test('current in-progress before record takes priority and after records remain on the right',()=>{const current={...failed,id:'new-test',status:'running'};assert.equal(view.choose([single,current],null,current.id),current);assert.equal(view.choose([{...single,kind:'after'}],null,null),null);});
+test('missing selected record falls back to actual available data and empty archives show a reason',()=>{assert.equal(view.choose([failed,single],'removed',null),single);assert.equal(view.choose([],null,null),null);assert.match(view.note(null),/暂无已保存的数据/);});
+test('an incomplete GPU fragment does not hide a completed CPU score on startup',()=>{const partial={...failed,fps:[{fps:100}]};assert.equal(view.choose([partial,single],null,null),single);assert.equal(view.choose([partial,single],partial.id,null),partial);});

@@ -1,0 +1,13 @@
+{
+  "id": "local.neon-routing-rules",
+  "name": "Neon 主代理路由规则",
+  "version": "3.0.0",
+  "description": "工作方式已统一到本机 USER.md 与 Agent统一规则.md。保留扩展入口兼容性，不再改写聊天消息。",
+  "author": "local",
+  "main": "main.js",
+  "engines": {
+    "alma": "*"
+  },
+  "type": "integration",
+  "contributes": {}
+}

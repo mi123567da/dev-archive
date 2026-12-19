@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data:; connect-src 'none'">
+<title>四季同行 · 逐帧动作台</title>
+<link rel="stylesheet" href="动作台.css">
+</head>
+<body>
+<main>
+<header>
+ <div class="title"><span class="flower">✥</span><h1>四季同行 <i>/</i> 动作台</h1><small>骨骼样板 · 2.1.0 实测</small></div>
+ <nav id="roles" aria-label="职业"></nav>
+</header>
+<div class="work">
+ <aside aria-label="动作列表"><div class="section">动作 <small id="total"></small></div><div id="clips"></div></aside>
+ <section class="center">
+  <div class="stage">
+    <canvas id="screen" width="1520" height="820" aria-label="动作回放及事件轨迹"></canvas>
+    <div class="overlay"><div><div id="shot"></div><div id="subtitle"></div></div><select id="direction" aria-label="起始朝向"></select></div>
+    <div class="legend"><span id="position"></span><span id="contact"></span></div>
+  </div>
+  <div class="transport">
+    <div class="track"><input aria-label="逐帧进度" type="range" id="seek" step="1" min="0" max="63" value="12"><div id="ticks"></div></div>
+    <div class="row">
+      <button id="go" type="button">▶ 播放</button>
+      <button id="prev" aria-label="上一帧" title="上一帧，左方向键">‹</button>
+      <button id="next" aria-label="下一帧" title="下一帧，右方向键">›</button>
+      <div id="time"></div>
+      <select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option><option value=".1">0.1 ×</option></select>
+    </div>
+    <div class="row toggles">
+      <label><input id="fx" type="checkbox" checked>特效</label>
+      <label><input id="pin" type="checkbox">锚点</label>
+      <label><input id="trace" type="checkbox" checked>轨迹</label>
+      <label><input id="loop" type="checkbox" checked>循环</label>
+      <button id="impact" type="button">跳到事件 ↗</button>
+    </div>
+  </div>
+ </section>
+ <aside class="data">
+  <div class="old">
+   <canvas width="184" height="216" id="old" aria-label="按旧清单选取的原始帧"></canvas>
+   <div><div class="section">旧帧对照</div><strong id="oldkey"></strong><small id="oldinfo"></small></div>
+  </div>
+  <dl>
+    <dt>姿势</dt><dd id="phase"></dd>
+    <dt>承重脚</dt><dd id="foot"></dd>
+    <dt>身向 / 出手</dt><dd id="angles"></dd>
+    <dt>动作剩余</dt><dd id="left"></dd>
+    <dt>换槽</dt><dd id="cancel"></dd>
+  </dl>
+  <div class="section">事件定位 <small>第 0 帧起</small></div>
+  <div id="events"></div>
+  <div class="note" id="notice"></div>
+ </aside>
+</div>
+<footer><span>空格播放或暂停　← → 逐帧　·　预备姿势仅供审看，技能在事件帧即时生效。</span><a id="csv" href="#">逐帧表</a><a id="test" href="#">打断实测</a><a id="report" href="#">岗位验收</a></footer>
+</main>
+<script src="实测.js"></script>
+<script src="骨骼.js"></script>
+<script src="绘制.js"></script>
+<script src="回放.js"></script>
+</body></html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafbf9"><title>小栖 · 个人会员</title>
+<link rel="icon" href="/mark.png"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/polish.css"><script defer src="/vendor/index.js"></script><script defer src="/app.js"></script><script defer src="/attachments.js"></script></head>
+<body>
+<section id="gate" hidden>
+ <a class="backHome" href="https://home.example.invalid/" hidden>← 站点首页</a>
+ <div class="login">
+ <img src="/mark.png" width="65" alt="">
+ <h1>小栖 · 个人会员</h1>
+ <div id="pending" hidden>
+ <p>把配对码私下告诉站长，确认后自动进入。</p>
+ <div class="pairTile">
+ <span>本机配对码</span>
+ <strong id="code"></strong>
+ <div><small id="clock"></small><button id="copyPin">复制配对码</button></div>
+ </div>
+ <form id="nicknameForm"><label for="nickname">我的昵称</label>
+ <div class="nickLine"><input id="nickname" autocomplete="off" maxlength="20" required><button id="saveNick">保存</button></div></form>
+ <p id="nickHint" role="status">可直接使用默认昵称，随时能改。</p>
+ <div class="pairWait"><i></i>等待站长确认</div>
+ </div>
+ <p id="error" role="alert"></p>
+ <button id="retry" class="solid" hidden>重新配对</button>
+ </div>
+ <footer>仅在信任的设备上配对 · 无需密码</footer>
+</section>
+<div id="shell" hidden>
+ <button id="veil" aria-label="关闭侧栏"></button>
+ <aside>
+  <div class="brand"><img src="/mark.png" width="37" alt="">小栖<button id="fold" data-icon="panel" aria-label="收起侧栏"></button></div>
+  <button id="new" data-icon="edit">新对话</button>
+  <label class="search"><span data-icon="search"></span><input id="find" placeholder="搜索对话" aria-label="搜索对话"></label>
+  <div class="caption">最近对话</div>
+  <nav id="history"></nav>
+  <button id="manage" data-icon="people">成员管理<span id="badge"></span></button>
+  <button id="account"><b id="avatar"></b><span><strong id="who"></strong><small id="usage"></small></span><span data-icon="more"></span></button>
+ </aside>
+ <main>
+  <header><button id="expand" data-icon="panel" aria-label="打开侧栏"></button><button id="model"><span id="modelName">Magpie</span><span class="tag" id="mode">云端</span><span data-icon="down"></span></button><button id="profile"><span>个人会员</span><small id="balance"></small></button><button id="fresh" data-icon="edit" aria-label="新对话"></button></header>
+  <div id="thread" hidden><div id="messages" aria-live="polite"></div></div>
+  <div id="center">
+   <div id="welcome">
+    <div class="motif"><img alt="" src="/mark.png" width="78"></div>
+    <h1 id="greeting">今天想聊点什么？</h1>
+   </div>
+   <form id="composer">
+    <div id="tray" aria-live="polite"></div>
+    <small id="fileHint" hidden>临时对话 · 仅发送预览内容，新一批会替换此前的附件</small>
+    <textarea id="input" rows="1" aria-label="消息" placeholder="有问题，问小栖…" maxlength="2500"></textarea>
+    <div class="tools"><button type="button" id="attach" data-icon="plus" title="添加图片或文档" aria-label="添加图片或文档"></button><input type="file" id="file" multiple accept=".jpg,.jpeg,.png,.webp,.avif,.bmp,.heic,.heif,.pdf,.docx,.xlsx,.pptx,.txt,.md,.csv,.json,.log,.tsv" hidden><span id="count"></span><button id="send" aria-label="发送消息" disabled></button></div>
+   </form>
+   <div id="ideas">
+    <button data-icon="pen" data-prompt="帮我写一段温暖自然的生日祝福，送给">帮我写作</button>
+    <button data-icon="map" data-prompt="请帮我安排一次家庭周末出游，出发地是">规划出行</button>
+    <button data-icon="bulb" data-prompt="给我想三个全家人都能参与的趣味活动。">找点灵感</button>
+    <button data-icon="book" data-prompt="请用一个生活中的例子，简单解释一下">学习新知</button>
+   </div>
+  </div>
+  <footer>通过 Magpie 发送至云端模型，请勿输入敏感信息。</footer>
+ </main>
+</div>
+<dialog id="modal"><div class="top"><h2 id="heading"></h2><button data-icon="close" id="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

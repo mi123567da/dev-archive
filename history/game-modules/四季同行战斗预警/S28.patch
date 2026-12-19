@@ -1,0 +1,851 @@
+diff --git a/game.js b/game.js
+--- a/game.js
++++ b/game.js
+@@ -116,7 +116,9 @@
+     if(expendable>=0)g.effects.splice(expendable,1);
+     else if(!['telegraph','slamWarning','waveWarning','enemyLink','signal','decoy'].includes(kind))return;
+   }
+-  g.effects.push({ id: id(g, 'v'), kind, x, y, radius, ttl, maxTtl: ttl, ...extra });
++  const fx = { id: id(g, 'v'), kind, x, y, radius, ttl, maxTtl: ttl, ...extra };
++  g.effects.push(fx);
++  return fx;
+ }
+ function humans(g) {
+   const list = g.players.filter(p => !p.isBot);
+@@ -927,6 +929,32 @@
+   }
+ }
+ // Lock the footprint at cast time. Ordinary walking can clear it without a dash.
++// A new hazard can advance on its creation tick, while the cosmetic effect
++// first ages on the next tick. Bind only the outgoing view to the hazard clock.
++// Keep raw effects, including their nominal radii and timers, intact for AI.
++const warningClocks = new WeakMap();
++function warnHazard(g, hazard, kind, { radius = hazard.radius, ttl = hazard.ttl, ...detail }) {
++  g.hazards.push(hazard);
++  const fx = effect(g, kind, hazard.x, hazard.y, radius, ttl, detail);
++  warningClocks.set(fx, hazard);
++}
++function warningView(g, fx) {
++  const h = warningClocks.get(fx);
++  if (h) {
++    if (h.cancelled || h.ttl <= 0) return null;
++    return { ...fx, ttl: h.ttl, attack: h.kind, double: h.double };
++  }
++  // A moving bomber or a queued charge may be pushed by another body.
++  if (fx.kind === 'telegraph' && fx.enemy && fx.sourceId) {
++    const actor = g.enemies.find(e => e.id === fx.sourceId && e.hp > 0);
++    if (!actor) return null;
++    const c = actor.charge;
++    if (c) return { ...fx, attack: 'charge', ttl: Math.max(0, c.wait), x: actor.x, y: actor.y,
++      x2: actor.x + c.vx * c.ttl, y2: actor.y + c.vy * c.ttl, radius: actor.radius };
++    if (actor.fuse !== undefined) return { ...fx, attack: 'fuse', ttl: actor.fuse, x: actor.x, y: actor.y };
++  }
++  return { ...fx };
++}
+ function warnAftershock(g, boss, point, dt) {
+   if (g.preset !== 'standard' || g.difficulty === 'beginner' || g.time < 450 || boss.kind !== 'boss' || boss.isShowcaseBoss) return;
+   const radius = 96, ttl = 1.4;
+@@ -935,8 +963,7 @@
+   if (!exposed) return;
+   const { x, y } = point, sourceId = boss.id, season = boss.season;
+   // updateAreas visits newly appended hazards this frame. Keep impact in sync with the warning.
+-  g.hazards.push({ kind: 'blast', sourceId, season, x, y, radius, ttl: ttl + dt, damage: boss.damage * .9 });
+-  effect(g, 'telegraph', x, y, radius, ttl, { enemy: true, sourceId, season });
++  warnHazard(g, { kind: 'blast', sourceId, season, x, y, radius, ttl: ttl + dt, damage: boss.damage * .9 }, 'telegraph', {ttl,  enemy: true, sourceId, season });
+ }
+ function bossAttack(g, e, target, dt) {
+   const big = e.kind === 'boss', angry = e.hp < e.maxHp * .5;
+@@ -954,12 +981,10 @@
+   if(e.phase%5===4){
+     const ttl=1.4,radius=big?180:140;
+     e.airborneUntil=g.elapsed+ttl;e.castingUntil=e.airborneUntil;e.charge=null;
+-    g.hazards.push({kind:'bossSlam',sourceId:e.id,season:e.season,x:target.x,y:target.y,radius,ttl,damage:e.damage*1.3});
+-    effect(g,'slamWarning',target.x,target.y,radius,ttl,{sourceId:e.id,enemy:true,season:e.season});
++    warnHazard(g, {kind:'bossSlam',sourceId:e.id,season:e.season,x:target.x,y:target.y,radius,ttl,damage:e.damage*1.3}, 'slamWarning', {sourceId:e.id,enemy:true,season:e.season});
+   }else if(e.phase%5===0){
+     const ttl=1.4;e.castingUntil=g.elapsed+ttl;
+-    g.hazards.push({kind:'bossWave',sourceId:e.id,season:e.season,x:e.x,y:e.y,radius:0,ttl,damage:e.damage*.85});
+-    effect(g,'waveWarning',e.x,e.y,240,ttl,{sourceId:e.id,enemy:true});
++    warnHazard(g, {kind:'bossWave',sourceId:e.id,season:e.season,x:e.x,y:e.y,radius:0,ttl,damage:e.damage*.85}, 'waveWarning', {radius:240, sourceId:e.id,enemy:true});
+   } else if (e.phase % 5 === 1) {
+     warnAftershock(g, e, target, dt);
+     const summer = e.season === 'summer', winter = e.season === 'winter';
+@@ -978,8 +1003,7 @@
+       const radius = (big ? 125 : 85) * (spring ? .7 : winter ? 1.25 : 1), ttl = winter ? 1.5 : 1.15;
+       const spots = spring ? [{ x: p.x - 90, y: p.y }, { x: p.x + 90, y: p.y }, { x: p.x, y: p.y + 110 }] : summer ? [{ x: p.x, y: p.y }, { x: p.x + p.facingX * 145, y: p.y + p.facingY * 145 }] : [p];
+       for (const spot of spots) {
+-        g.hazards.push({ kind: 'blast', sourceId:e.id, season:e.season, x: spot.x, y: spot.y, radius, ttl, damage: e.damage * 1.1, slow: winter ? 1.8 : spring ? .9 : 0 });
+-        effect(g, 'telegraph', spot.x, spot.y, radius, ttl, { enemy: true, sourceId:e.id, season: e.season });
++        warnHazard(g, { kind: 'blast', sourceId:e.id, season:e.season, x: spot.x, y: spot.y, radius, ttl, damage: e.damage * 1.1, slow: winter ? 1.8 : spring ? .9 : 0 }, 'telegraph', { enemy: true, sourceId:e.id, season: e.season });
+       }
+     }
+   } else {
+@@ -995,13 +1019,11 @@
+     const count=e.style==='trap'?2:1;
+     for(let i=0;i<count;i++){
+       const x=clamp(target.x+(i?80:0),35,WORLD.width-35),y=clamp(target.y+(i?-60:0),35,WORLD.height-35),radius=e.style==='trap'?65:55;
+-      g.hazards.push({kind:e.style==='leaper'?'leap':'blast',x,y,radius,ttl:1.1,damage:e.damage,slow:winter?1:0,season:e.season,sourceId:e.id});
+-      effect(g,'telegraph',x,y,radius,1.1,{enemy:true,season:e.season,sourceId:e.id,snare:winter});
++      warnHazard(g, {kind:e.style==='leaper'?'leap':'blast',x,y,radius,ttl:1.1,damage:e.damage,slow:winter?1:0,season:e.season,sourceId:e.id}, 'telegraph', {enemy:true,season:e.season,sourceId:e.id,snare:winter});
+     }
+     e.castingUntil=g.elapsed+1.1;
+   }else if(e.style==='sniper'){
+-    g.hazards.push({kind:'snipe',x:e.x,y:e.y,angle,radius:5,ttl:1,damage:e.damage,season:e.season,sourceId:e.id,double:e.season==='autumn'});
+-    effect(g,'telegraph',e.x,e.y,9,1,{enemy:true,season:e.season,sourceId:e.id,x2:e.x+Math.cos(angle)*700,y2:e.y+Math.sin(angle)*700});e.castingUntil=g.elapsed+1;
++    warnHazard(g, {kind:'snipe',x:e.x,y:e.y,angle,radius:5,ttl:1,damage:e.damage,season:e.season,sourceId:e.id,double:e.season==='autumn'}, 'telegraph', {radius:9, enemy:true,season:e.season,sourceId:e.id,x2:e.x+Math.cos(angle)*700,y2:e.y+Math.sin(angle)*700});e.castingUntil=g.elapsed+1;
+   }else if(e.style==='healer'){
+     for(const other of g.enemies)if(other.hp>0&&other.kind!=='boss'&&other.kind!=='mini'&&dist2(e,other)<190**2)other.hp=Math.min(other.maxHp,other.hp+12);
+     effect(g,'enemyHeal',e.x,e.y,190,.7);e.castingUntil=g.elapsed+.5;e.attackCd=cooldown(7);
+@@ -1071,18 +1093,15 @@
+       if (boss) {if(distance<700&&!inCamp(target))bossAttack(g, e, target, dt);}
+       else if(e.kind==='laser'){
+         const x2=e.x+Math.cos(e.angle)*700,y2=e.y+Math.sin(e.angle)*700;
+-        g.hazards.push({kind:'laser',x:e.x,y:e.y,x2,y2,radius:15,ttl:1.2,damage:e.damage,season:e.season,sourceId:e.id});
+-        effect(g,'telegraph',e.x,e.y,15,1.2,{enemy:true,season:e.season,sourceId:e.id,x2,y2});e.attackCd=cooldown(5.5);e.castingUntil=g.elapsed+2.6;
++        warnHazard(g, {kind:'laser',x:e.x,y:e.y,x2,y2,radius:15,ttl:1.2,damage:e.damage,season:e.season,sourceId:e.id}, 'telegraph', {enemy:true,season:e.season,sourceId:e.id,x2,y2});e.attackCd=cooldown(5.5);e.castingUntil=g.elapsed+2.6;
+       }else if(e.kind==='venom'){
+-        g.hazards.push({kind:'poison',season:e.season,x:target.x,y:target.y,radius:72,ttl:1,damage:e.damage*.5});
+-        effect(g,'telegraph',target.x,target.y,72,1,{enemy:true,poison:true});effect(g,'venomToss',e.x,e.y,12,1,{x2:target.x,y2:target.y});e.attackCd=cooldown(3.6);
++        warnHazard(g, {kind:'poison',season:e.season,x:target.x,y:target.y,radius:72,ttl:1,damage:e.damage*.5}, 'telegraph', {enemy:true,poison:true});effect(g,'venomToss',e.x,e.y,12,1,{x2:target.x,y2:target.y});e.attackCd=cooldown(3.6);
+       }
+       else if(e.kind==='special')specialAttack(g,e,target);
+       else if (e.kind === 'hexer') {
+         const charger=g.enemies.find(other=>other.kind==='charger'&&other.hp>0&&!other.charge&&other.frozen<=0&&dist2(e,other)<440**2&&dist2(other,target)<600**2);
+         const delay=charger?1.15:1.25;
+-        g.hazards.push({kind:'snare',x:target.x,y:target.y,radius:82,ttl:delay,damage:0,slow:1.5,season:e.season,sourceId:e.id,partnerId:charger?.id});
+-        effect(g,'telegraph',target.x,target.y,82,delay,{enemy:true,season:e.season,sourceId:e.id,partnerId:charger?.id,snare:true});
++        warnHazard(g, {kind:'snare',x:target.x,y:target.y,radius:82,ttl:delay,damage:0,slow:1.5,season:e.season,sourceId:e.id,partnerId:charger?.id}, 'telegraph', {enemy:true,season:e.season,sourceId:e.id,partnerId:charger?.id,snare:true});
+         e.attackCd=cooldown(8);e.castingUntil=g.elapsed+delay;
+         if(charger){
+           const angle=Math.atan2(target.y-charger.y,target.x-charger.x);
+@@ -1095,9 +1114,8 @@
+         for (const offset of spread) projectile(g, e, e.angle + offset, e.damage, { enemy: true, kind: 'enemy', speed: e.season === 'winter' ? 155 : 205, radius: 6, ttl: 3.8, slow: e.season === 'winter' ? .7 : 0 });
+         const warden=g.enemies.find(other=>other.kind==='warden'&&other.hp>0&&other.frozen<=0&&(other.guardBrokenUntil||0)<=g.elapsed&&dist2(e,other)<140**2);
+         if(warden){
+-          const angle=e.angle;g.hazards.push({kind:'volley',x:e.x,y:e.y,angle,ttl:1,damage:e.damage,season:e.season,sourceId:e.id,partnerId:warden.id});
+-          effect(g,'enemyLink',warden.x,warden.y,25,1,{x2:e.x,y2:e.y,label:'护阵齐射',season:e.season,sourceId:e.id});
+-          effect(g,'telegraph',e.x,e.y,14,1,{enemy:true,season:e.season,sourceId:e.id,x2:e.x+Math.cos(angle)*430,y2:e.y+Math.sin(angle)*430});
++          const angle=e.angle;effect(g,'enemyLink',warden.x,warden.y,25,1,{x2:e.x,y2:e.y,label:'护阵齐射',season:e.season,sourceId:e.id});
++          warnHazard(g, {kind:'volley',x:e.x,y:e.y,angle,ttl:1,damage:e.damage,season:e.season,sourceId:e.id,partnerId:warden.id}, 'telegraph', {radius:14, enemy:true,season:e.season,sourceId:e.id,x2:e.x+Math.cos(angle)*430,y2:e.y+Math.sin(angle)*430});
+         }
+         e.attackCd = cooldown(3.8);
+       } else if (e.kind === 'charger' && !e.charge && distance < 540) {
+@@ -1195,7 +1213,7 @@
+     if(z.ttl<=0)continue;
+     if(z.kind==='shockwave'){
+       if(!g.enemies.some(e=>e.id===z.sourceId&&e.hp>0)){z.ttl=0;continue;}
+-      const previous=z.radius;z.radius+=900*dt;
++      const previous=z.radius;z.sweepFrom=previous;z.radius+=900*dt;
+       for(const p of g.players){const distance=Math.hypot(p.x-z.x,p.y-z.y);if(!p.dead&&!z.hit.has(p.id)&&distance>=previous-46&&distance<=z.radius+46){z.hit.add(p.id);hurtPlayer(g,p,z.damage,0,z.season);}}
+       continue;
+     }
+@@ -1295,8 +1313,7 @@
+     g.kills++;
+     if(e.scheduledBoss){g.bossKills++;const entry=g.bossLog.find(b=>b.id===e.id);if(entry)entry.defeated=true;g.finalKilled=g.bossKills>=(g.rules?.bossCount||RUN_RULES.bossCount);}
+     if(e.kind==='venom'){
+-      g.hazards.push({kind:'venomDeath',season:e.season,x:e.x,y:e.y,radius:110,ttl:.9,damage:e.damage*1.6});
+-      effect(g,'telegraph',e.x,e.y,110,.9,{enemy:true,poison:true});
++      warnHazard(g, {kind:'venomDeath',season:e.season,x:e.x,y:e.y,radius:110,ttl:.9,damage:e.damage*1.6}, 'telegraph', {enemy:true,poison:true});
+     }
+     if(e.style==='splitter'&&!e.summonerId)for(let i=0;i<3;i++){const child=spawnEnemy(g,'fast');if(child){child.x=e.x+Math.cos(i*TAU/3)*30;child.y=e.y+Math.sin(i*TAU/3)*30;constrainActor(child,gameArena(g),child.radius);child.homeX=child.x;child.homeY=child.y;child.summonerId=e.id;child.xp=0;effect(g,'spawn',child.x,child.y,22,.5);}}
+     if(e.monumentSiteId){
+@@ -2047,7 +2064,7 @@
+     enemies: g.enemies.map(e => ({ id: e.id, airborne: (e.airborneUntil || 0) > g.elapsed, airTime: Math.max(0, (e.airborneUntil || 0) - g.elapsed), x: round(e.x), y: round(e.y), hp: Math.max(0, round(e.hp)), maxHp: e.maxHp, radius: e.radius, kind: e.kind, tier: e.tier ?? 0, fieldBoss: !!e.fieldBoss, isShowcaseBoss: !!e.isShowcaseBoss, style: e.style, featuredId: e.featuredId, variant: e.variant, season: e.season, name: e.name, bossName: e.bossName, encounterId: e.encounterId, dormant: e.dormant, slow: e.slow > 0, frozen: e.frozen > 0, angle: e.angle, charging: !!e.charge, chargePhase: e.charge && e.charge.waitTotal > 0 ? Math.max(0, Math.min(1, 1 - e.charge.wait / e.charge.waitTotal)) : 1, fuse: e.fuse !== undefined, attacking: (e.spriteAttackUntil || 0) > g.elapsed, marked: (e.shadowUntil || 0) > g.elapsed, guardBroken: (e.guardBrokenUntil || 0) > g.elapsed, casting: (e.castingUntil || 0) > g.elapsed })),
+     projectiles: g.projectiles.map(b => ({ id: b.id, x: round(b.x), y: round(b.y), vx: round(b.vx), vy: round(b.vy), angle: b.angle, radius: b.radius, kind: b.kind, source: b.source, name: b.name, gilded: !!b.gilded, enemy: b.enemy, ownerId: b.ownerId })),
+     pickups: g.pickups.map(i => ({ id: i.id, x: round(i.x), y: round(i.y), kind: i.kind, value: i.value })),
+-    effects: [...g.effects.map(e => ({ ...e })), ...g.zones.map(z => ({ id: z.id, kind: z.kind, x: z.x, y: z.y, x2: z.x2, y2: z.y2, radius: z.radius, ttl: z.ttl, maxTtl: z.maxTtl ?? (z.kind === 'garden' ? 5 : z.branch === 'glacier' ? 5 : 3.2), branch: z.branch, ownerId: z.ownerId }))],
++    effects: [...g.effects.map(e => warningView(g,e)).filter(Boolean), ...g.zones.map(z => ({ id: z.id, kind: z.kind, sweepFrom: z.sweepFrom, x: z.x, y: z.y, x2: z.x2, y2: z.y2, radius: z.radius, ttl: z.ttl, maxTtl: z.maxTtl ?? (z.kind === 'garden' ? 5 : z.branch === 'glacier' ? 5 : 3.2), branch: z.branch, ownerId: z.ownerId }))],
+     kills: g.kills, coins: money(g.coins), reward: g.reward, paused: humanList.some(p => p.choices.length > 0), notice: g.notice,
+     choiceDeadlines: Object.fromEntries(g.players.map(p => [p.id, p.choices.length ? p.choicesReadyAt : 0])),
+     teamCue: g.teamCue && g.teamCue.until > g.elapsed ? g.teamCue.label : '',
+diff --git a/public/app.js b/public/app.js
+--- a/public/app.js
++++ b/public/app.js
+@@ -1,5 +1,5 @@
+ import {TerrainTiles,AdaptiveQuality,FrameStats} from './render-cache.js';
+-import {drawHeroSprite as drawHeroSpriteBase,drawEnemyGround,drawDangerTelegraph,drawCampAtmosphere,heroPose,createHeroAnimationState,createHeroDashAnimationState,heroAttackFxKey} from './presentation.js';
++import {drawHeroSprite as drawHeroSpriteBase,drawEnemyGround,drawDangerTelegraph,drawDangerTimer,isDanger,drawCampAtmosphere,heroPose,createHeroAnimationState,createHeroDashAnimationState,heroAttackFxKey} from './presentation.js';
+ import {loadRedrawnArt,heroArt,heroActionArt,explorationArt,drawMonsterArt,drawPetArt,campArt,uiArt,petArt,horizontalFacingScale} from './sprite-art.js';
+ import {createPostFX} from './postfx.js';
+ import {drawHeroRig} from './hero-rig.js';
+@@ -13,7 +13,7 @@
+ const enemyBorn=new Map(),deathGhosts=[],stepPhase=new Map();
+ import {createPlayerHud,createAbilityBar,hpState,bossProgress,createSeasonHint,createVisibleTimer,multiplier,mitigation} from './hud.js';
+ import {HIT_TIERS,hitTier,createDamageNumbers,createHitReactions,createShake,createBursts,sparkVelocity} from './hit-feedback.js';
+-import {spawnInkMotes,spawnDust,drawTaperedSlash,drawChargeGlow,drawImpactRing,drawCritFlare,drawCounterResonance,addProjectileTrail,drawProjectileTrails,addInkStain,drawInkStains,spawnChargeInk,setFxOptions,spawnShards,drawShards,clearShards,addAfterglow,drawAfterglows} from './fx.js';
++import {spawnInkMotes,spawnDust,drawTaperedSlash,drawChargeGlow,drawCritFlare,addProjectileTrail,drawProjectileTrails,addInkStain,drawInkStains,spawnChargeInk,setFxOptions,spawnShards,drawShards,clearShards,addAfterglow,drawAfterglows} from './fx.js';
+ const damageNumbers=createDamageNumbers(),hitReactions=createHitReactions(),cameraShake=createShake(),bursts=createBursts();
+ import {createMusic} from './music.js';
+ import {SEASON_PALETTES,forgeTierLabel,gearDisplayName,weaponEffectStyle,gearIconSvg} from './gear-icons.js';
+@@ -80,7 +80,7 @@
+ const adaptiveQuality=new AdaptiveQuality(),frameStats=new FrameStats(),renderEntities=[];
+ let frameInput={x:0,y:0};
+ let reducedMotion=storage.get('seasons-reduced-motion')==='on'||(storage.get('seasons-reduced-motion')===null&&matchMedia('(prefers-reduced-motion: reduce)').matches),screenShake=storage.get('seasons-screen-shake')!=='off';
+-const presentationOptions={reducedMotion,performanceMode:false};
++const presentationOptions={reducedMotion,performanceMode:false,reserve:reserveCombatText};
+ loadRedrawnArt().then(()=>{
+   artReady=true;
+   if(!$('bestiary-modal').classList.contains('hidden')&&catalog.bestiary?.length)renderBestiary();
+@@ -121,7 +121,7 @@
+   const overrideFacingX=attackAngle!==null&&Math.abs(Math.cos(attackAngle))>.05?Math.cos(attackAngle):undefined;
+   drawHeroSpriteBase(ctx,image,crop,player,motion,time,{...options,actionFrame:attackFrame||walkCandidate,overrideFacingX});
+   const fxKey=attackFrame?.image?heroAttackFxKey(attack):null,fxFrame=fxKey?heroActionArt(fxKey,attack.elapsedMs,options):null;
+-  if(fxFrame?.image){
++  if(fxFrame?.image&&!options.reducedMotion){
+     const fxAngle=attackAngle??Math.atan2(finiteNumber(player.facingY),finiteNumber(player.facingX,1));
+     const fxScale=82/Math.max(1,fxFrame.height||82),ax=fxFrame.anchor?.x??64,ay=fxFrame.anchor?.y??64;
+     // 刀光与程序刀弧 bladeSlash 同侧：朝左时先转 π 再纵向翻转，等价于左右镜像，弯月开口不会倒翻。
+@@ -135,7 +135,7 @@
+     ctx.restore();
+   }
+   // 风伴召唤：gale_cast 播放期间在头顶叠一层 gale_summon_fx（同一 elapsedMs），只做位置+缩放，不旋转、不翻转。
+-  if(attack?.key==='gale_cast'&&attackFrame?.image&&!options.performanceMode){
++  if(attack?.key==='gale_cast'&&attackFrame?.image&&!options.performanceMode&&!options.reducedMotion){
+     const summon=heroActionArt('gale_summon_fx',attack.elapsedMs,options);
+     if(summon?.image&&summon.crop){
+       const s=60/Math.max(1,finiteNumber(summon.height,60)),ax=finiteNumber(summon.anchor?.x,64),ay=finiteNumber(summon.anchor?.y,64);
+@@ -165,7 +165,7 @@
+ const projectileTrailColor=p=>p.enemy?null:weaponStyleById(p.ownerId)?.palette.trail||null;
+ // 角色脚下的元素光晕：很轻的椭圆环 + 环绕光点，强度随锻造等级；性能模式下整个关闭。
+ function drawWeaponAura(player,t){
+-  if(performanceMode)return;
++  if(performanceMode||reducedMotion)return;
+   const style=weaponStyleOf(player);if(!style)return;
+   const {palette,glowAlpha,widthScale}=style,spin=reducedMotion?0:t*1.4;
+   ctx.save();
+@@ -799,9 +799,10 @@
+         if(sampleCue)combatAudio?.play(sampleCue,sampleCue==='enemyDeath' ? .24 : .32);
+         else if(['hit','petFlame','petBite','petWind'].includes(effect.kind))combatAudio?.play(effect.kind,.35);
+       }
+-      if(effect.amount)damageNumbers.add({x:effect.x,y:effect.y-15,amount:effect.amount,critical:!!effect.critical,kind:effect.kind==='heal'?'heal':'normal'},{limit:performanceMode?10:28});
++      if(effect.amount&&inView(effect.x,effect.y))damageNumbers.add({x:effect.x,y:effect.y-15,amount:effect.amount,critical:!!effect.critical,kind:effect.kind==='heal'?'heal':'normal'},{limit:reducedMotion?4:performanceMode?6:10});
+       if(state&&!next.paused&&effect.kind==='hit'&&effect.critical)critFeedback(effect,next);
+-      if(['combo','guardBreak','signal'].includes(effect.kind)){spawnParticles(effect.x,effect.y,effect.ice?'#b9e7ec':'#e9dca3',effect.kind==='combo'?18:6);if(effect.kind==='combo'){cameraShake.kick(HIT_TIERS.skill.shake);bursts.add('ring',effect.x,effect.y,effect.radius||30);tone(620,.14,'sine',.035);}}
++      if(['guardBreak','signal'].includes(effect.kind))spawnParticles(effect.x,effect.y,'#e9dca3',6);
++      if(effect.kind==='combo'){if(!reducedMotion)cameraShake.kick(HIT_TIERS.skill.shake);tone(620,.14,'sine',.035);}
+       if(effect.kind==='explore'){spawnParticles(effect.x,effect.y,effect.color||'#e9dca3',18);tone(740,.28,'sine',.055);}
+     }
+     const activeEffects=new Set((next.effects||[]).map(e=>e.id));for(const id of seenEffects)if(!activeEffects.has(id))seenEffects.delete(id);
+@@ -1296,7 +1297,7 @@
+ canvas.addEventListener('click',event=>{if(!state||state.status!=='playing')return;const w=screenToWorld(event);const enemy=[...state.enemies,...state.players.filter(p=>p.dead&&p.id!==playerId)].reverse().find(e=>(e.hp>0||e.dead)&&Math.hypot(e.x-w.x,e.y-w.y)<(e.radius||15)+8);send({type:'target',targetId:enemy?enemy.id:null});});
+ $('quality-mode').onchange=event=>{qualityMode=event.target.value;storage.set('seasons-quality',qualityMode);performanceMode=qualityMode==='performance';lowFrames=0;highFrames=0;adaptiveQuality.reset();resize();};
+ $('reduced-motion').checked=reducedMotion;$('screen-shake').checked=screenShake;document.documentElement.dataset.reducedMotion=String(reducedMotion);
+-$('reduced-motion').onchange=e=>{reducedMotion=e.target.checked;presentationOptions.reducedMotion=reducedMotion;document.documentElement.dataset.reducedMotion=String(reducedMotion);storage.set('seasons-reduced-motion',reducedMotion?'on':'off');};
++$('reduced-motion').onchange=e=>{reducedMotion=e.target.checked;presentationOptions.reducedMotion=reducedMotion;postfx?.setPassthrough(performanceMode||reducedMotion);document.documentElement.dataset.reducedMotion=String(reducedMotion);storage.set('seasons-reduced-motion',reducedMotion?'on':'off');};
+ $('screen-shake').onchange=e=>{screenShake=e.target.checked;storage.set('seasons-screen-shake',screenShake?'on':'off');};
+ $('controls-btn').onclick=openControls;$('rest-controls-btn').onclick=openControls;
+ $('key-bindings').onclick=event=>{const button=event.target.closest('[data-bind]');if(button){listeningFor=button.dataset.bind;renderBindings();}};
+@@ -1529,6 +1530,7 @@
+ // (used to bisect whether a black screen comes from the WebGL compositor or the 2D drawing itself).
+ try{postfx=new URLSearchParams(location.search).has('nopostfx')?null:createPostFX(canvas);}catch(e){postfxFailed=true;}
+ if(postfx){
++  postfx.setPassthrough(performanceMode||reducedMotion);
+   // WebGL2 owns the visible canvas now; all 2D drawing goes to the offscreen
+   // surface, which postfx uploads and composites back each frame.
+   fxSurface=document.createElement('canvas');
+@@ -1556,7 +1558,7 @@
+ function position(entity,dt){const local=entity.id===playerId;return motion.sample(entity,previousFrame,dt,{local,input:local?frameInput:{x:0,y:0},paused:!online||state.paused&&state.pauseReason!=='camp'});}
+ 
+ function inView(x,y,padding=120){const s=effectiveScale();return Math.abs(x-camera.x)<viewport.w/s/2+padding&&Math.abs(y-camera.y)<viewport.h/s/2+padding;}
+-function spawnParticles(x,y,color,count){for(let i=0;i<count&&particles.length<(performanceMode?140:350);i++){const angle=Math.random()*TAU,speed=20+Math.random()*65;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-12,life:.35+Math.random()*.35,max:.7,color,r:1.5+Math.random()*3});}}
++function spawnParticles(x,y,color,count){if(reducedMotion)return;for(let i=0;i<count&&particles.length<(performanceMode?140:350);i++){const angle=Math.random()*TAU,speed=20+Math.random()*65;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-12,life:.35+Math.random()*.35,max:.7,color,r:1.5+Math.random()*3});}}
+ function spawnSparks(x,y,dirX,dirY,color,count){if(performanceMode||reducedMotion)return;for(let i=0;i<count&&particles.length<350;i++){const v=sparkVelocity(dirX,dirY),life=.16+Math.random()*.16;particles.push({x,y,vx:v.vx,vy:v.vy,life,max:life,color,r:1.2+Math.random()*1.4,streak:true});}}
+ function hitDirection(target,players){let best=null,bestD=Infinity;for(const p of players||[]){if(p.dead)continue;const d=(p.x-target.x)**2+(p.y-target.y)**2;if(d<bestD){bestD=d;best=p;}}if(!best||bestD<1)return {x:0,y:0};const l=Math.sqrt(bestD);return {x:(target.x-best.x)/l,y:(target.y-best.y)/l};}
+ // Every enemy that lost hp since the last snapshot flinches; the sampled server 'hit' effects only carry numbers.
+@@ -1731,7 +1733,7 @@
+   }
+   ctx.scale(1/scale,1/scale);ctx.fillStyle='#254a3c';ctx.fillRect(-20,-30*scale,40,4);ctx.fillStyle='#bef1ab';ctx.fillRect(-20,-30*scale,40*clamp(p.hp/p.maxHp,0,1),4);ctx.restore();
+ }
+-function drawPlayer(p,t,dt){const pos=position(p,dt),self=p.id===playerId,floral=p.character==='bloom',color=floral?'#e5c5ab':'#dce3bd';const heroColor={shade:'#d9c8ec',bloom:'#e8ddb0',gale:'#c3e9db',blade:'#f0b3a2'}[p.character]||color;ctx.save();ctx.translate(pos.x,pos.y);ellipse(0,9,18,7,'#223d2e50');circle(0,4,21,null,self?heroColor+'aa':'#ead4b38a',1.4);if(p.dead){circle(0,0,29,'#1c382329','#e6d2b76b');ctx.font='25px Georgia';ctx.fillStyle='#ece4c5';ctx.textAlign='center';ctx.fillText('☾',0,7);if(p.reviveProgress){ctx.beginPath();ctx.arc(0,0,32,-Math.PI/2,-Math.PI/2+TAU*clamp(p.reviveProgress/(p.reviveRequired||200),0,1));ctx.strokeStyle='#def0b3';ctx.lineWidth=3;ctx.stroke();}ctx.font='9px sans-serif';worldText(self?'等待队友攻击救援':'点击锁定 · 攻击救援',0,-53);worldText(`${Math.floor(p.reviveProgress||0)}/${p.reviveRequired||200} · 难度${p.downCount||1}/10`,0,-39);ctx.restore();return;}
++function drawPlayer(p,t,dt){const pos=position(p,dt),self=p.id===playerId,floral=p.character==='bloom',color=floral?'#e5c5ab':'#dce3bd';const heroColor={shade:'#d9c8ec',bloom:'#e8ddb0',gale:'#c3e9db',blade:'#f0b3a2'}[p.character]||color;ctx.save();ctx.translate(pos.x,pos.y);ellipse(0,9,18,7,'#223d2e50');ctx.beginPath();ctx.ellipse(0,6,21,10,0,.12,Math.PI-.12);ctx.strokeStyle='#16272d';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=self?'#ffdc81':'#7be5fa';ctx.lineWidth=2.6;ctx.stroke();if(p.dead){circle(0,0,29,'#1c382329','#e6d2b76b');ctx.font='25px Georgia';ctx.fillStyle='#ece4c5';ctx.textAlign='center';ctx.fillText('☾',0,7);if(p.reviveProgress){ctx.beginPath();ctx.arc(0,0,32,-Math.PI/2,-Math.PI/2+TAU*clamp(p.reviveProgress/(p.reviveRequired||200),0,1));ctx.strokeStyle='#def0b3';ctx.lineWidth=3;ctx.stroke();}ctx.font='9px sans-serif';worldText(self?'等待队友攻击救援':'点击锁定 · 攻击救援',0,-53);worldText(`${Math.floor(p.reviveProgress||0)}/${p.reviveRequired||200} · 难度${p.downCount||1}/10`,0,-39);ctx.restore();return;}
+   if(p.shield>0){const color=floral?'#dfecb2':'#cdbfea',breathe=performanceMode||reducedMotion?0:Math.sin(t*1.2)*.02;circle(0,-20,34*(1+breathe),null,color+'aa',2);circle(0,-20,37*(1+breathe),null,color+'35',1);for(let i=0;i<3;i++){const angle=t*1.5+i*TAU/3;star(Math.cos(angle)*33,-20+Math.sin(angle)*33,4,heroColor,floral?5:4,angle);}if(!performanceMode&&!reducedMotion){const a=t*.3;ctx.globalAlpha=.5;diamond(Math.cos(a)*37,-20+Math.sin(a)*37*.9,2.4,color);ctx.globalAlpha=1;}}
+   if(p.invulnerable>0){ctx.globalAlpha=.6+Math.sin(t*40)*.25;circle(0,-15,30,'#e1e7bd19','#e3eec275');}
+   const moving=pos.blend>.05,phase=pos.phase;
+@@ -1756,11 +1758,11 @@
+   ctx.globalAlpha=1;ctx.font='600 11px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#17130dcc';ctx.fillStyle=self?'#f8e3a8':'#e6eef2';worldText(p.name,0,-97+bob);
+   {const ratio=clamp(p.hp/p.maxHp,0,1);ctx.fillStyle='#17130dd9';ctx.beginPath();ctx.roundRect(-27,-90+bob,54,6,3);ctx.fill();ctx.fillStyle=ratio<.3?'#e07e68':ratio<.6?'#e3b257':self?'#a5d28c':'#9cc6e6';ctx.beginPath();ctx.roundRect(-26,-89+bob,52*ratio,4,2);ctx.fill();}
+   if(p.shield>0&&p.shieldTime>0){ctx.fillStyle='#17130dd9';ctx.beginPath();ctx.roundRect(-27,-83+bob,54,4,2);ctx.fill();ctx.fillStyle='#cfe8ee';ctx.beginPath();ctx.roundRect(-26,-82+bob,52*clamp(p.shield/(p.shieldMax||p.shield),0,1),2,1);ctx.fill();}
+-  if(self&&p.dashCd<=.05){circle(0,5,24,null,'#dae8b636',1);}
++  if(self&&p.dashCd<=.05)diamond(0,22,3,'#f6df9f');
+   const orbit=p.skills.find(s=>s.id==='orbit');if(orbit){const count=2+(orbit.level>=2?1:0)+(orbit.branch==='guardian'?2:0),rad=orbit.branch==='reaper'?105:75;for(let i=0;i<count;i++){const a=t*2.9+i*TAU/count;ctx.save();ctx.translate(Math.cos(a)*rad,Math.sin(a)*rad);ctx.rotate(a);star(0,0,8,'#e5e7b9');ctx.restore();}}
+   ctx.restore();
+ }
+-function drawProjectile(p,t,dt){const pos=position(p,dt);p={...p,x:pos.x,y:pos.y};if(!inView(p.x,p.y))return;const r=p.radius||4,a=p.angle??Math.atan2(p.vy||0,p.vx||1);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a);if(p.enemy||p.kind==='enemy'){circle(0,0,r+3,'#a4574422');circle(0,0,r,'#bd634d','#ecd196',1);circle(-1,-1,r*.4,'#eddba9');}
++function drawProjectile(p,t,dt){const pos=position(p,dt);p={...p,x:pos.x,y:pos.y};if(!inView(p.x,p.y))return;const r=p.radius||4,a=p.angle??Math.atan2(p.vy||0,p.vx||1);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a);if(p.enemy||p.kind==='enemy'){circle(0,0,r,'#fb5645','#491627',2);circle(1,0,r*.45,'#ffefba');}
+   else if(p.kind==='bat'){const flap=Math.sin(t*24+p.x*.035)*5;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(3,0);ctx.lineTo(-3,side*5);ctx.lineTo(-12,side*(14+flap));ctx.lineTo(-5,side*(13+flap));ctx.lineTo(-5,side*6);ctx.lineTo(4,side*7);ctx.closePath();ctx.fillStyle='#54416e';ctx.fill();ctx.strokeStyle='#b5a2d3';ctx.lineWidth=1;ctx.stroke();}ellipse(2,0,7,4,'#302a48');circle(6,-2,1.4,'#bcffde');circle(6,2,1.4,'#bcffde');}
+   else if(['shadowArrow','shadowOrb','shadowDart'].includes(p.kind)){
+     const arrowLength=Math.max(24,r*2.15),feather=clamp(r*.45,2.5,6);
+@@ -1785,7 +1787,7 @@
+ function drawArena(){const a=state.arena;if(!a||!a.progress)return;ctx.save();ctx.fillStyle='#432f5966';ctx.fillRect(0,0,state.world.width,a.top);ctx.fillRect(0,a.bottom,state.world.width,state.world.height-a.bottom);ctx.fillRect(0,a.top,a.left,a.bottom-a.top);ctx.fillRect(a.right,a.top,state.world.width-a.right,a.bottom-a.top);ctx.strokeStyle='#e9bcff';ctx.lineWidth=4;ctx.setLineDash([18,12]);ctx.strokeRect(a.left,a.top,a.right-a.left,a.bottom-a.top);ctx.restore();}
+ // 效果层手绘帧叠画：elapsed 取效果已存活时长；帧缺失/播完/性能模式静默跳过，reducedMotion 由 heroActionArt 固定在第 0 帧。
+ function drawEffectArt(key,e,x,y,size,windowMs=Infinity){
+-  if(performanceMode)return;
++  if(performanceMode||reducedMotion)return;
+   const maxTtl=finiteNumber(e.maxTtl,finiteNumber(e.ttl)),elapsedMs=Math.max(0,(maxTtl-finiteNumber(e.ttl))*1000);
+   if(elapsedMs>windowMs)return;
+   const frame=heroActionArt(key,elapsedMs,presentationOptions);
+@@ -1796,18 +1798,9 @@
+   ctx.restore();
+ }
+ function drawEffect(e,t){
+-  if(drawDangerTelegraph(ctx,e,t,presentationOptions))return;
+-  if(['slamWarning','waveWarning','shockwave'].includes(e.kind)){
+-    ctx.save();const q=clamp(1-e.ttl/(e.maxTtl||1.4),0,1);
+-    if(e.kind==='shockwave'){circle(e.x,e.y,e.radius,null,'#ffcc9677',48);circle(e.x,e.y,e.radius,null,'#fff0ce',4);}
+-    else{circle(e.x,e.y,e.radius,'#d54d3933','#ffb491',3);circle(e.x,e.y,e.radius*q,null,'#ffe4c2',4);ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff0d7';worldText(e.kind==='slamWarning'?'飞天下砸 · 离开红圈':'全屏波 · 波纹到达时闪避',e.x,e.y-25);}
+-    ctx.restore();return;
+-  }
+-  if(['poisonPool','laserBeam','venomToss','petFlame','petBite','petWind','windRecall'].includes(e.kind)){
++  if(['venomToss','petFlame','petBite','petWind','windRecall'].includes(e.kind)){
+     ctx.save();
+-    if(e.kind==='poisonPool'){circle(e.x,e.y,e.radius,'#7cb53b55','#c6e26b',2);for(let i=0;i<5;i++){const a=t+i*TAU/5;circle(e.x+Math.cos(a)*e.radius*.55,e.y+Math.sin(a)*e.radius*.55,4,'#d3ed80');}}
+-    else if(e.kind==='laserBeam'){line(e.x,e.y,e.x2,e.y2,'#63e8f855',e.radius*2);line(e.x,e.y,e.x2,e.y2,'#e3ffff',5);}
+-    else if(e.kind==='venomToss'){const q=clamp(1-e.ttl,0,1);circle(e.x+(e.x2-e.x)*q,e.y+(e.y2-e.y)*q-Math.sin(q*Math.PI)*50,8,'#b4d65a');}
++    if(e.kind==='venomToss'){const q=clamp(1-e.ttl,0,1);circle(e.x+(e.x2-e.x)*q,e.y+(e.y2-e.y)*q-Math.sin(q*Math.PI)*50,8,'#b4d65a');}
+     else if(e.kind==='windRecall'){
+       const duration=e.maxTtl>0?e.maxTtl:(e.slot==='primary'?.6:.64);
+       const progress=clamp(1-e.ttl/duration,0,1);
+@@ -1825,23 +1818,38 @@
+   else if(['seedBurst','thornPulse','thorns'].includes(e.kind)){const spread=e.kind==='thorns'?r:r*(1.3-ratio*.4);circle(e.x,e.y,spread,'#90b65c22','#c6dd9a88',1.5);for(let i=0;i<(performanceMode?7:12);i++){const a=i*TAU/(performanceMode?7:12)+e.x;const x=e.x+Math.cos(a)*spread*.7,y=e.y+Math.sin(a)*spread*.7;line(x,y,x+Math.cos(a+.6)*9,y-12,'#bed59b',2);star(x,y-12,4,'#e7e2af',e.kind==='seedBurst'?5:3,a);}}
+   else if(['enemyCast','enemyHeal','landing','gearFrost'].includes(e.kind)){
+     const color=e.kind==='gearFrost'?'#c3edf4':e.kind==='enemyHeal'?'#b6d57c':'#f0bc87';circle(e.x,e.y,r*(1.3-ratio*.5),null,color,2);for(let i=0;i<6;i++){const a=i*TAU/6;star(e.x+Math.cos(a)*r*(1-ratio),e.y+Math.sin(a)*r*(1-ratio),4*ratio,color,e.kind==='gearFrost'?6:4,t);}
+-  }else if(e.kind==='garden'||e.kind==='bloomCast'){
+-    const grow=e.kind==='bloomCast'?1-ratio*.55:1;circle(e.x,e.y,r*grow,'#d6de9b16','#d9e7b578',2);
+-    for(let i=0;i<(performanceMode?7:12);i++){const a=i*TAU/(performanceMode?7:12)+t*.15;star(e.x+Math.cos(a)*r*grow*.82,e.y+Math.sin(a)*r*grow*.82,6,'#e8dcab',5,a);}
+-    circle(e.x,e.y,r*.5,null,'#e5d9b53d',1);
+-    // 生成后前 560ms 叠画手绘绽放帧；尺寸随效果半径，最大约 6 倍避免糊图。
+-    drawEffectArt('bloom_garden_fx',e,e.x,e.y,clamp(r*1.1,40,200),560);
++  }else if(e.kind==='garden'){
++    // One broken mint perimeter with leaf pairs. No bright wash under the healer.
++    ctx.globalAlpha=clamp(e.ttl/.4,0,1);
++    ctx.setLineDash([14,8]);circle(e.x,e.y,r,'#55d4ad13','#89edd5bb',2);ctx.setLineDash([]);
++    for(let i=0;i<6;i++){
++      const a=TAU*(i+.5)/6;
++      ctx.save();ctx.translate(e.x+Math.cos(a)*r,e.y+Math.sin(a)*r);ctx.rotate(a);
++      for(const side of [-1,1]){
++        ctx.beginPath();ctx.ellipse(0,side*4,3,6,side*.55,0,TAU);
++        ctx.fillStyle='#baf3c7';ctx.fill();ctx.strokeStyle='#265644';ctx.lineWidth=1;ctx.stroke();
++      }
++      ctx.restore();
++    }
++  }else if(e.kind==='bloomCast'){
++    if(!reducedMotion){
++      ctx.globalAlpha=ratio*.58;
++      drawEffectArt('bloom_garden_fx',e,e.x+r*.68,e.y+20,Math.min(56,r*.4),560);
++    }
+   }else if(e.kind==='corridor'){
+-    ctx.lineCap='round';line(e.x,e.y,e.x2,e.y2,'#d3dda526',r*2);line(e.x,e.y,e.x2,e.y2,'#efe6b688',2);
+-    for(let i=0;i<7;i++){const fraction=(i/7+t*.18)%1;star(e.x+(e.x2-e.x)*fraction,e.y+(e.y2-e.y)*fraction,5,'#e1dab4',5,t);}
++    const dx=e.x2-e.x,dy=e.y2-e.y,len=Math.hypot(dx,dy);
++    ctx.globalAlpha=clamp(e.ttl/.4,0,1);
++    ctx.translate(e.x,e.y);ctx.rotate(Math.atan2(dy,dx));
++    ctx.beginPath();ctx.roundRect(-r,-r,len+r*2,2*r,r);
++    ctx.fillStyle='#7ee8d225';ctx.fill();
++    ctx.setLineDash([8,7]);ctx.strokeStyle='#9de9d9a6';ctx.lineWidth=1.7;ctx.stroke();
+   }else if(e.kind==='shadowStep'){
+     for(let i=0;i<5;i++){const f=i/5;circle(e.x+(e.x2-e.x)*f,e.y+(e.y2-e.y)*f,r*(1-f*.5),'#b9a7d522','#d8cbe544',1);}line(e.x,e.y,e.x2,e.y2,'#d9c4f488',3);
+   }else if(e.kind==='decoy'){
+     ellipse(e.x,e.y+4,20,7,'#b6a6cd33');ctx.fillStyle='#a899c955';ctx.beginPath();ctx.moveTo(e.x,e.y-57);ctx.quadraticCurveTo(e.x-24,e.y-30,e.x-15,e.y);ctx.lineTo(e.x+15,e.y);ctx.quadraticCurveTo(e.x+24,e.y-30,e.x,e.y-57);ctx.fill();star(e.x,e.y-36,5,'#e4d5ef');
+   }else if(e.kind==='combo'){
+-    const color=e.ice?'#c6f0f2':'#f0dfaf',spread=r*(1.5-ratio*.6);circle(e.x,e.y,spread,null,color,3*ratio);circle(e.x,e.y,spread*.7,null,color+'66',2);
+-    for(let i=0;i<(performanceMode?8:16);i++){const a=i*TAU/(performanceMode?8:16);star(e.x+Math.cos(a)*spread,e.y+Math.sin(a)*spread,6*ratio,color,e.ice?6:5,a+t);}
+-    ctx.font='600 16px "Microsoft YaHei"';ctx.textAlign='center';ctx.fillStyle=color;ctx.shadowColor='#243929';ctx.shadowBlur=5;worldText(e.label||'协作技',e.x,e.y-r*.6-(1-ratio)*22);
++    // The HUD already carries the move name. Let the beam carry its focus.
++    for(const side of [-1,1])diamond(e.x+side*Math.min(92,r*.84),e.y+10,6,e.ice?'#b9f0ed':'#ffe397');
+   }else if(e.kind==='enemyLink'){
+     ctx.setLineDash([6,6]);line(e.x,e.y,e.x2,e.y2,'#e8a78e',2);ctx.setLineDash([]);ctx.font='11px "Microsoft YaHei"';ctx.textAlign='center';ctx.fillStyle='#ffe0b3';worldText(e.label,(e.x+e.x2)/2,(e.y+e.y2)/2-15);
+   }else if(e.kind==='shieldBlock'||e.kind==='guardBreak'){
+@@ -1855,21 +1863,24 @@
+   }else if(e.kind==='muzzle'){
+     const x=e.x+Math.cos(e.angle)*24,y=e.y+Math.sin(e.angle)*24-10;star(x,y,r*ratio,e.floral?'#e6efd0':'#f6e6b2',e.floral?5:4,e.angle);
+   }else if(e.kind==='hit'){
+-    const color=e.enemy?'#e4a685':e.death?'#d8deb1':'#fff0bd';
+-    if(!performanceMode&&!reducedMotion)drawImpactRing(ctx,e.x,e.y,r,ratio);
+-    // 四季克制 ×2.00：金色共振细环脉冲，和普通暴击（放射光芒）一眼就能分开。
+-    if(e.counter)drawCounterResonance(ctx,e.x,e.y,r*1.5,ratio);
+-    // Keep simultaneous combo hits from washing out a boss or the edge of its warning circle.
+-    const spark=Math.min(r,30);
+-    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=ratio*(reducedMotion?.09:.23);circle(e.x,e.y,(spark*.55+3)*(1.15-ratio*.35),color);ctx.globalAlpha=ratio*.78;
+-    star(e.x,e.y,spark*.5*ratio+2,color,4,e.x);for(let i=0;i<(performanceMode?3:5);i++){const a=i*TAU/5+e.x,spread=(1-ratio)*r*1.4;line(e.x+Math.cos(a)*spread,e.y+Math.sin(a)*spread,e.x+Math.cos(a)*(spread+7*ratio),e.y+Math.sin(a)*(spread+7*ratio),color,1.5);}
+-  }else if(e.kind==='telegraph'&&e.x2!==undefined){ctx.strokeStyle='#ebad82';ctx.lineWidth=r*2;ctx.globalAlpha=ratio*.22;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x2,e.y2);ctx.stroke();ctx.globalAlpha=ratio;line(e.x,e.y,e.x2,e.y2,'#f2c099',2);star(e.x2,e.y2,10,'#f2c099');}
++    const color=e.enemy?'#ff9878':e.counter?'#ffd367':'#fff0bd',span=Math.min(90,r*1.45);
++    for(const side of [-1,1]){
++      const x=e.x+side*span,y=e.y-5;
++      line(x,y,x+side*(6+ratio*6),y-9,color,e.counter?3:2);
++      if(e.critical&&!reducedMotion)star(x,y,6*ratio,color);
++    }
++  }
+   else if(e.kind==='summon'){const spirit=petArt('spirit',3);if(spirit){const height=58*(1.15-ratio*.15),width=spirit.crop[2]/spirit.crop[3]*height;ctx.drawImage(spirit.image,...spirit.crop,e.x-width/2,e.y-height*.62,width,height);}else circle(e.x,e.y,r*(1.3-ratio*.3),null,'#e6d6a8',2);}
+-  else if(e.kind==='telegraph'){circle(e.x,e.y,r,'#b2473522','#eab591a8',2);ctx.setLineDash([8,7]);circle(e.x,e.y,r*.8,null,'#ebc7a861',1);ctx.setLineDash([]);star(e.x,e.y,10,'#dfab88');}
+   else if(e.kind==='frost'){circle(e.x,e.y,r,'#c4e9e332','#d0eee479',1);for(let i=0;i<6;i++){const a=i*TAU/6+t*.15;line(e.x,e.y,e.x+Math.cos(a)*r*.75,e.y+Math.sin(a)*r*.75,'#dbf1e885',1);}star(e.x,e.y,15,'#e2f3e799',6);}
+   else if(e.kind==='moon'){circle(e.x,e.y,r*(1.05-ratio*.05),'#e8dfaf1f','#efe7c692',2);star(e.x,e.y,r*.45,'#eee7c557',8,t*.4);circle(e.x,e.y,r*.6,null,'#ecedc754',1);}
+   else if(e.kind==='lightning'){const endX=e.x2??e.x+25,endY=e.y2??e.y-50;ctx.strokeStyle='#f7f1c7';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(e.x,e.y);for(let i=1;i<6;i++)ctx.lineTo(e.x+(endX-e.x)*i/6+Math.sin(i*27+e.x)*11,e.y+(endY-e.y)*i/6+Math.cos(i*14)*9);ctx.lineTo(endX,endY);ctx.stroke();circle(endX,endY,6,'#f5edbf');}
+-  else if(e.kind==='heal'||e.kind==='revive'){circle(e.x,e.y,r*(1.3-ratio*.4),null,'#dcefb5',2);star(e.x,e.y,9,'#e8f1ca');}
++  else if(e.kind==='heal'||e.kind==='revive'){
++    const x=e.x-36,y=e.y-14-(reducedMotion?0:12*(1-ratio));
++    for(const w of [7,4]){
++      const color=w===7?'#1d5442':'#a3f4ae';
++      line(x-6,y,x+6,y,color,w);line(x,y-6,x,y+6,color,w);
++    }
++  }
+   else if(e.kind==='dash'){circle(e.x,e.y,r*(1.4-ratio*.5),null,'#e3e8bc',1.5);}
+   else if(e.kind==='spawn'){circle(e.x,e.y,r*(1.7-ratio*.7),null,'#e7c89e',2);}
+   else if(e.kind==='slash'){ctx.strokeStyle='#edf0c3';ctx.lineWidth=4*ratio;ctx.beginPath();ctx.arc(e.x,e.y,r,-.9,.9);ctx.stroke();}
+@@ -1978,7 +1989,7 @@
+ }
+ // 花医 / 风伴 施法特效：脚下法阵 + 花瓣波纹 / 旋风羽刃环
+ function drawHeroCastPulses(t,dt){
+-  if(!state||!heroCastPulses.size)return;
++  if(!state||reducedMotion||!heroCastPulses.size)return;
+   const now=performance.now();
+   for(const [id,pulse] of heroCastPulses){
+     const left=pulse.until-now;
+@@ -1990,15 +2001,10 @@
+     const total=pulse.slot==='auto'?650:900,k=clamp(1-left/total,0,1),fade=clamp(left/420,0,1);
+     ctx.save();ctx.globalAlpha=fade;
+     if(pulse.character==='bloom'){
+-      const radius=22+k*32,petals=performanceMode?5:8;
+-      ctx.save();ctx.translate(pos.x,pos.y+12);ctx.scale(1,.42);ctx.rotate(t*1.1+k*.6);
+-      ctx.strokeStyle='#f6d6e2';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,radius,0,TAU);ctx.stroke();
+-      ctx.strokeStyle='#e8b3c8aa';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,radius*.66,0,TAU);ctx.stroke();
+-      for(let i=0;i<petals;i++){ctx.save();ctx.rotate(i*TAU/petals);ctx.fillStyle=i%2?'#f5c9d9':'#ffe6ef';ctx.beginPath();ctx.ellipse(0,-radius*.82,radius*.2,radius*.34,0,0,TAU);ctx.fill();ctx.restore();}
+-      ctx.restore();
+-      if(!performanceMode&&!reducedMotion)for(let i=0;i<3;i++){
+-        ctx.globalAlpha=fade*(.32-i*.09);
+-        ctx.save();ctx.translate(pos.x,pos.y+12);ctx.scale(1,.4);ctx.strokeStyle='#ffe0ec';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,radius+16+i*15+k*8,0,TAU);ctx.stroke();ctx.restore();
++      const radius=24+k*16;
++      for(let i=0;i<5;i++){
++        const a=t*.8+i*TAU/5;
++        ellipse(pos.x+Math.cos(a)*radius,pos.y+8+Math.sin(a)*radius*.4,4,2.3,'#ffaed1');
+       }
+     }else if(pulse.character==='gale'){
+       const radius=20+k*28,blades=performanceMode?6:10;
+@@ -2018,30 +2024,20 @@
+     ctx.restore();ctx.globalAlpha=1;
+   }
+ }
+-// 双人协作光束：两位英雄之间的双层辉光弧线 + 流动星芒
++// Petal light travels between the two ends, always below the actors.
+ function drawComboBeams(t){
+-  const beams=state?.comboBeams;
+-  if(!beams?.length)return;
+-  const now=performance.now();
+-  for(const beam of beams){
+-    const fromX=beam.fromX,fromY=beam.fromY,toX=beam.toX,toY=beam.toY;
+-    if(![fromX,fromY,toX,toY].every(Number.isFinite))continue;
+-    const color=beam.color||'#f4d37a',length=Math.hypot(toX-fromX,toY-fromY)||1;
+-    const ctrlX=(fromX+toX)/2,ctrlY=(fromY+toY)/2-Math.min(180,length*.24);
+-    const point=f=>{const u=1-f;return {x:u*u*fromX+2*u*f*ctrlX+f*f*toX,y:u*u*fromY+2*u*f*ctrlY+f*f*toY};};
+-    const arc=()=>{ctx.beginPath();ctx.moveTo(fromX,fromY);ctx.quadraticCurveTo(ctrlX,ctrlY,toX,toY);ctx.stroke();};
+-    ctx.save();
+-    ctx.lineCap='round';
+-    if(!performanceMode&&!reducedMotion){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3;ctx.strokeStyle=color;ctx.lineWidth=16;arc();ctx.globalCompositeOperation='source-over';}
+-    ctx.globalAlpha=.85;ctx.strokeStyle='#fff6dc';ctx.lineWidth=performanceMode?3:4;arc();
+-    ctx.globalAlpha=.55;ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.setLineDash([7,9]);ctx.lineDashOffset=-((now/28)%16);arc();ctx.setLineDash([]);
+-    const motes=performanceMode?4:7;
+-    for(let i=0;i<motes;i++){
+-      const f=(i/motes+now/1600)%1,spot=point(f);
+-      ctx.globalAlpha=.9*(1-Math.abs(f-.5));
+-      star(spot.x,spot.y-6,2.6+Math.sin(t*4+i)*1.2,'#fff8dc',4,t+i);
+-    }
+-    ctx.restore();ctx.globalAlpha=1;
++  for(const b of state.comboBeams||[]){
++    const dx=b.toX-b.fromX,dy=b.toY-b.fromY,len=Math.hypot(dx,dy);
++    if(!Number.isFinite(len)||len<24)continue;
++    const arch=Math.min(85,len*.22),mx=b.fromX+dx/2,my=b.fromY+dy/2-arch;
++    ctx.save();ctx.lineCap='round';ctx.globalAlpha=clamp((b.until-state.elapsed)/.32,0,1);
++    ctx.beginPath();ctx.moveTo(b.fromX,b.fromY);ctx.quadraticCurveTo(mx,my,b.toX,b.toY);
++    ctx.lineWidth=5;ctx.strokeStyle='#244742a8';ctx.stroke();
++    ctx.lineWidth=2.2;ctx.strokeStyle='#fcd59d';ctx.stroke();
++    const f=(reducedMotion||performanceMode) ? .5 : .5+.19*Math.sin(t*4);
++    const x=b.fromX+f*dx,y=b.fromY+f*dy-2*f*(1-f)*arch;
++    star(x,y,9,'#ffe3a8',4,0);diamond(x,y,3,'#fff8e1');
++    ctx.restore();
+   }
+ }
+ // Canvas uses CSS pixels after the DPR transform. Only measure HUD geometry on layout changes.
+@@ -2058,6 +2054,23 @@
+ function overlapsHud(left,top,right,bottom){
+   for(const r of hudRects)if(left<r.right+8&&right>r.left-8&&top<r.bottom+8&&bottom>r.top-8)return true;
+   return false;
++}
++const combatText=[];
++function reserveCombatText(x,y,w,h){
++  const s=effectiveScale(),sx=(x-camera.x)*s+viewport.w/2,sy=(y-camera.y)*s+viewport.h/2;
++  if(sx<w*s||sy<h*s||sx>viewport.w-w*s||sy>viewport.h-h*s||overlapsHud(sx-w*s,sy-h*s,sx+w*s,sy+h*s))return false;
++  for(const b of combatText)if(Math.abs(x-b.x)<w+b.w+4&&Math.abs(y-b.y)<h+b.h+4)return false;
++  for(const e of renderEntities){
++    const pos=position(e,0),r=e.radius||18;
++    if(e.character){
++      if(Math.abs(x-pos.x)<w+Math.max(35,e.name.length*6)&&y+h>pos.y-114&&y-h<pos.y+20)return false;
++    }else{
++      const base=pos.y-(e.airborne?Math.sin(Math.min(1,e.airTime/1.4)*Math.PI)*130+35:0);
++      if(Math.abs(x-pos.x)<w+r*1.15&&y+h>base-r*1.65-10&&y-h<base+r)return false;
++    }
++  }
++  combatText.push({x,y,w,h});
++  return true;
+ }
+ function markerVisible(x,y){
+   return x>30&&x<viewport.w-30&&y>42&&y<viewport.h-30&&!overlapsHud(x-15,y-28,x+15,y+16);
+@@ -2213,14 +2226,41 @@
+     // WebGL now, so removing the compositor would leave nothing presenting the
+     // frame (permanent black screen with UI only). Switch it to passthrough
+     // instead — one composite draw, no bloom/grade passes.
+-    if(postfx)postfx.setPassthrough(performanceMode);
++    if(postfx)postfx.setPassthrough(performanceMode||reducedMotion);
+   }}else{frameCount=0;fpsSince=now;}
+ const dt=Math.min(.05,(now-previousFrame)/1000);previousFrame=now;userZoom+=(targetZoom-userZoom)*Math.min(1,dt*12);if(!state||$('game-screen').classList.contains('hidden'))return;if(pointerTracking)mouseWorld=worldFromPointer();consumeBufferedAction(now);const t=now/1000,own=me()||state.players[0];if(!own)return;const view=position(own,dt);camera.x+=(view.x-camera.x)*(1-Math.exp(-dt*18));camera.y+=(view.y-camera.y)*(1-Math.exp(-dt*18));const viewScale=effectiveScale(),halfW=viewport.w/viewScale/2,halfH=viewport.h/viewScale/2;camera.x=halfW>=state.world.width/2?state.world.width/2:clamp(camera.x,halfW,state.world.width-halfW);camera.y=halfH>=state.world.height/2?state.world.height/2:clamp(camera.y,halfH,state.world.height-halfH);
+-  ctx.setTransform(viewport.dpr,0,0,viewport.dpr,0,0);ctx.fillStyle=seasonFor().shadow;ctx.fillRect(0,0,viewport.w,viewport.h);ctx.save();const shakeOffset=cameraShake.offset(dt),shakeOn=screenShake&&!reducedMotion;ctx.translate(viewport.w/2+(shakeOn?shakeOffset.x:0),viewport.h/2+(shakeOn?shakeOffset.y:0));ctx.scale(viewScale,viewScale);ctx.translate(-camera.x,-camera.y);drawCachedWorld();drawInkStains(ctx,now);drawAfterglows(ctx,now);if(inView(CAMP.x,CAMP.y,240))drawCampAtmosphere(ctx,CAMP,t,presentationOptions);drawArena();drawExplorationSites(t);for(const p of state.pickups)drawPickup(p,t);for(const e of state.effects)if(['telegraph','frost','moon','garden','bloomCast','flower','corridor','poisonPool','laserBeam'].includes(e.kind))drawEffect(e,t);
++  ctx.setTransform(viewport.dpr,0,0,viewport.dpr,0,0);ctx.fillStyle=seasonFor().shadow;ctx.fillRect(0,0,viewport.w,viewport.h);ctx.save();const shakeOffset=cameraShake.offset(dt),shakeOn=screenShake&&!reducedMotion;ctx.translate(viewport.w/2+(shakeOn?shakeOffset.x:0),viewport.h/2+(shakeOn?shakeOffset.y:0));ctx.scale(viewScale,viewScale);ctx.translate(-camera.x,-camera.y);drawCachedWorld();drawInkStains(ctx,now);drawAfterglows(ctx,now);if(inView(CAMP.x,CAMP.y,240))drawCampAtmosphere(ctx,CAMP,t,presentationOptions);drawArena();drawExplorationSites(t);for(const p of state.pickups)drawPickup(p,t);
++  // Ground skills first, then the enemy contour. Only actors and live enemy
++  // projectiles outrank the warning; the label pass avoids faces and nametags.
++  let nextWarning=null;
++  for(const e of state.effects)if(!isDanger(e))drawEffect(e,reducedMotion?0:t);
+   drawHeroCastPulses(t,dt);
+-  renderEntities.length=0;for(const e of state.enemies)if(inView(e.x,e.y,180))renderEntities.push(e);for(const p of state.pets||[])if(p.hp>0&&inView(p.x,p.y,120))renderEntities.push(p);for(const p of state.players)renderEntities.push(p);renderEntities.sort((a,b)=>a.y-b.y);for(const e of renderEntities)e.character?drawPlayer(e,t,dt):e.ownerId?drawPet(e,t,dt):drawEnemyReactive(e,t,dt);drawDeathGhosts(t);addProjectileTrail(state.projectiles,dt,now,projectileTrailColor);for(const p of state.projectiles)drawProjectile(p,t,dt);drawProjectileTrails(ctx,now);for(const e of state.effects)if(!['telegraph','frost','moon','garden','bloomCast','flower','corridor','poisonPool','laserBeam'].includes(e.kind))drawEffect(e,t);drawComboBeams(t);drawDevOverlay();
++  drawComboBeams(t);
++  addProjectileTrail(state.projectiles,dt,now,projectileTrailColor);
++  if(!reducedMotion&&!performanceMode)drawProjectileTrails(ctx,now);
++  for(const p of state.projectiles)if(!p.enemy)drawProjectile(p,t,dt);
++  if(reducedMotion){particles.length=0;deathGhosts.length=0;bursts.clear();}
++  else{
++    drawDeathGhosts(t);
+   for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;if(p.life<=0){particles.splice(i,1);continue;}if(p.attract){const ax=p.attract.x-p.x,ay=p.attract.y-p.y,d=Math.hypot(ax,ay)||1;p.vx+=ax/d*260*dt;p.vy+=ay/d*260*dt;}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.attract?0:p.ink?-6*dt:28*dt;ctx.globalAlpha=p.life/p.max;if(p.streak){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.035,p.y-p.vy*.035);ctx.strokeStyle=p.color;ctx.lineWidth=p.r;ctx.lineCap='round';ctx.stroke();}else if(p.petal){ctx.save();ctx.translate(p.x,p.y);ctx.rotate((p.spin||0)+(1-p.life/p.max)*1.2);ctx.beginPath();ctx.ellipse(0,0,p.r*1.55,p.r*.6,0,0,TAU);ctx.fillStyle=p.color;ctx.fill();ctx.restore();}
+ else circle(p.x,p.y,p.r*(p.ink?1:p.life/p.max),p.color);}ctx.globalAlpha=1;drawShards(ctx,dt);bursts.draw(ctx,dt,{critFlare:performanceMode||reducedMotion?null:drawCritFlare});
++  }
++  for(const e of state.effects){
++    if(!isDanger(e))continue;
++    drawDangerTelegraph(ctx,e,t,presentationOptions);
++    if(e.enemy&&(inView(e.x,e.y,0)||Number.isFinite(e.x2)&&inView((e.x+e.x2)/2,(e.y+e.y2)/2,0))&&(!nextWarning||e.ttl<nextWarning.ttl||
++      e.ttl===nextWarning.ttl&&Math.hypot(e.x-own.x,e.y-own.y)<Math.hypot(nextWarning.x-own.x,nextWarning.y-own.y)))nextWarning=e;
++  }
++  renderEntities.length=0;
++  for(const e of state.enemies)if(inView(e.x,e.y,180))renderEntities.push(e);
++  for(const p of state.pets||[])if(p.hp>0&&inView(p.x,p.y,120))renderEntities.push(p);
++  renderEntities.sort((a,b)=>a.y-b.y);
++  for(const e of renderEntities)e.ownerId?drawPet(e,t,dt):drawEnemyReactive(e,t,dt);
++  for(const p of state.players){drawPlayer(p,t,dt);renderEntities.push(p);}
++  for(const p of state.projectiles)if(p.enemy)drawProjectile(p,t,dt);
++  drawDevOverlay();
++  combatText.length=0;
++  if(nextWarning)drawDangerTimer(ctx,nextWarning,reserveCombatText);
+   damageNumbers.draw(ctx,dt,presentationOptions);ctx.globalAlpha=1;
+   ctx.restore();drawWeather(t);drawEdgeArrows(t);drawOffscreenFriends();drawDevStats();damageFlash=Math.max(0,damageFlash-dt);ambientFlash=Math.max(0,ambientFlash-dt*.55);if(ambientFlash>0&&!reducedMotion){const pulse=ambientFlash*(0.82+.18*Math.sin(t*6));const g=ctx.createRadialGradient(viewport.w/2,viewport.h/2,Math.min(viewport.w,viewport.h)*.32,viewport.w/2,viewport.h/2,Math.max(viewport.w,viewport.h)*.72);g.addColorStop(0,'rgba(255,214,150,0)');g.addColorStop(1,`rgba(255,214,150,${(pulse*.22).toFixed(3)})`);ctx.fillStyle=g;ctx.fillRect(0,0,viewport.w,viewport.h);}if(damageFlash>0){ctx.fillStyle=`rgba(135,54,40,${damageFlash*.28})`;ctx.fillRect(0,0,viewport.w,viewport.h);}syncMainSlot();if(now-lastSnapshotAt>2200&&online&&state.status==='playing'){$('pause-banner').textContent='等待同步…';show('pause-banner');}if(now-lastMinimap>=100){drawMinimap();lastMinimap=now;}drawCursor();frameStats.add(frameInterval,performance.now()-frameStarted);
+   // Post-processing: upload the finished 2D frame (fxSurface) through WebGL and
+diff --git a/public/hit-feedback.js b/public/hit-feedback.js
+--- a/public/hit-feedback.js
++++ b/public/hit-feedback.js
+@@ -29,7 +29,8 @@
+   hurt: { size: 15, weight: 700, color: '#ff8f76', ttl: .8, rise: -20 },
+   heal: { size: 13, weight: 600, color: '#b6e3a0', ttl: .85, rise: 16 },
+ };
+-const MERGE_WINDOW = .15, MERGE_DISTANCE = 30;
++const MERGE_WINDOW = .28, MERGE_DISTANCE = 30;
++const TEXT_LANES = [[0,-22],[0,-48],[0,-78],[0,44],[0,78],[0,-124],[112,-50],[-112,-50],[0,110]];
+ 
+ export function createDamageNumbers() {
+   const items = [];
+@@ -62,28 +63,39 @@
+       items.push(item);
+       return item;
+     },
+-    draw(ctx, dt, { reducedMotion = false } = {}) {
++    draw(ctx, dt, { reducedMotion = false, reserve } = {}) {
+       dt = clamp(dt, 0, .1);
+       ctx.save();
+       ctx.textAlign = 'center';
+       ctx.textBaseline = 'middle';
+       ctx.lineJoin = 'round';
++      let drawn = 0;
+       for (let i = items.length - 1; i >= 0; i--) {
+         const item = items[i], style = NUMBER_STYLES[item.style];
+         item.age += dt; item.pop += dt;
+         if (item.age >= item.ttl) { items.splice(i, 1); continue; }
+         const life = item.age / item.ttl;
+         // Ease-out travel: fast at first so the number clears the sprite, then it hangs.
+-        const travel = 1 - (1 - life) * (1 - life);
++        const travel = reducedMotion ? 0 : 1 - (1 - life) * (1 - life);
+         const x = item.x + item.drift * travel, y = item.y - style.rise * travel;
+-        const pop = reducedMotion ? 1 : 1 + (item.style === 'crit' ? .45 : .18) * Math.max(0, 1 - item.pop / .16);
++        const pop = reducedMotion ? 1 : 1 + (item.style === 'crit' ? .2 : .09) * Math.max(0, 1 - item.pop / .16);
++        const text = item.style === 'heal' ? `+${item.amount}` : item.style === 'hurt' ? `-${item.amount}` : item.style === 'crit' ? `${item.amount}!` : String(item.amount);
++        ctx.font = `${style.weight} ${style.size}px Georgia,"Microsoft YaHei",serif`;
++        let laneX = 0, laneY = 0;
++        if (reserve) {
++          if (drawn >= (reducedMotion ? 4 : 8)) continue;
++          const w = Math.ceil(ctx.measureText(text).width * .62) + 3, h = style.size * .72 + 2;
++          const fits = ([dx,dy]) => reserve(x+dx, y+dy, w, h);
++          if (!item.lane || !fits(item.lane)) item.lane = TEXT_LANES.find(fits);
++          if (!item.lane) continue;
++          [laneX, laneY] = item.lane;
++        }
++        drawn++;
+         ctx.save();
+-        ctx.translate(x, y);
++        ctx.translate(x + laneX, y + laneY);
+         if (item.tilt && !reducedMotion) ctx.rotate(item.tilt);
+         ctx.scale(pop, pop);
+         ctx.globalAlpha = clamp((1 - life) * 3.2);
+-        ctx.font = `${style.weight} ${style.size}px Georgia,"Microsoft YaHei",serif`;
+-        const text = item.style === 'heal' ? `+${item.amount}` : item.style === 'hurt' ? `-${item.amount}` : item.style === 'crit' ? `${item.amount}!` : String(item.amount);
+         ctx.lineWidth = item.style === 'crit' ? 4 : 3;
+         ctx.strokeStyle = '#231509d9';
+         ctx.strokeText(text, 0, 0);
+diff --git a/public/presentation.js b/public/presentation.js
+--- a/public/presentation.js
++++ b/public/presentation.js
+@@ -1,4 +1,5 @@
+ // Presentation-only helpers. They never change simulation state or hitboxes.
++import { obstaclesNear } from './collision.js';
+ import { horizontalFacingScale } from './sprite-art.js';
+ const TAU = Math.PI * 2;
+ const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
+@@ -370,91 +371,170 @@
+   return true;
+ }
+ 
+-function warningLabel(ctx, text, x, y) {
+-  ctx.font = '600 13px "Microsoft YaHei",sans-serif';
+-  ctx.textAlign = 'center';
+-  ctx.textBaseline = 'middle';
+-  const width = ctx.measureText(text).width + 22;
+-  ctx.fillStyle = '#2f302be8';
+-  ctx.fillRect(x - width / 2, y - 13, width, 26);
+-  ctx.fillStyle = '#ffedcf';
+-  ctx.fillText(text, x, y);
+-}
+-
+-// Returns true only for handled warnings. Call before the legacy drawEffect branches.
+-// Radius remains the authoritative radius; the progress arc never replaces the boundary.
+-export function drawDangerTelegraph(ctx, effect, time, options = {}) {
+-  if (!['telegraph', 'slamWarning', 'waveWarning', 'shockwave'].includes(effect.kind)) return false;
+-  const x = finite(effect.x), y = finite(effect.y), r = Math.max(1, finite(effect.radius, 16));
+-  const progress = warningProgress(effect);
+-  const color = effect.poison ? '#dce8a2' : '#ffdfb3';
+-  ctx.save();
+-  ctx.lineCap = 'butt';
+-  if (effect.kind === 'shockwave') {
+-    // updateAreas tests radius +/- 46 (and sweeps the travelled interval).
+-    // Match that nominal band instead of the legacy 48-pixel-wide visual.
+-    ring(ctx, x, y, r, '#f1b47750', 92);
+-    ring(ctx, x, y, Math.max(0, r - 46), '#713f3199', 2);
+-    ring(ctx, x, y, r + 46, '#ffedca', 2.5);
+-    ring(ctx, x, y, r, '#ffdeb2', 3);
+-  } else if (Number.isFinite(effect.x2) && Number.isFinite(effect.y2)) {
+-    const x2 = effect.x2, y2 = effect.y2;
+-    const angle = Math.atan2(y2 - y, x2 - x), nx = Math.sin(angle) * r, ny = -Math.cos(angle) * r;
+-    ctx.beginPath();
+-    ctx.moveTo(x + nx, y + ny);
+-    ctx.lineTo(x2 + nx, y2 + ny);
+-    ctx.lineTo(x2 - nx, y2 - ny);
+-    ctx.lineTo(x - nx, y - ny);
++const dangerKinds = new Set(['telegraph', 'slamWarning', 'waveWarning', 'shockwave', 'laserBeam', 'poisonPool']);
++export const isDanger = e => dangerKinds.has(e.kind);
++
++// The contour is for the player's foot point. updateAreas expands different
++// attacks by 16 or 22 units; the wave sweeps the entire last simulation step.
++export function dangerShape(e) {
++  const r = Math.max(0, finite(e.radius));
++  if (e.kind === 'shockwave') return { inner: Math.max(0, finite(e.sweepFrom, r) - 46), outer: r + 46 };
++  if (e.kind === 'waveWarning') return { outer: 46 }; // origin, never a safe range
++  if (Number.isFinite(e.x2) && Number.isFinite(e.y2)) {
++    const laser = e.attack === 'laser' || e.kind === 'laserBeam';
++    return { line: true, laser, outer: r + (laser ? 22 : e.attack === 'charge' ? 16 : 0) };
++  }
++  const fullBody = e.kind === 'slamWarning' || e.kind === 'poisonPool' || e.attack === 'poison';
++  return { outer: r + (fullBody ? 22 : 16) };
++}
++
++// The beam's hit test also requires clear sight from the cast origin. Cut each
++// trunk/rock and its shadow out of the capsule, using the collision grid.
++function clipBeam(ctx, e, length) {
++  const reach = length + e.radius + 64;
++  for (const o of obstaclesNear((e.x + e.x2) / 2, (e.y + e.y2) / 2, length / 2 + 100)) {
++    const dx = o.x - e.x, dy = o.y - e.y, d = Math.hypot(dx, dy), r = o.projectileRadius + e.radius;
++    if (d > reach + r) continue;
++    if (d < r) return false;
++    const a = Math.atan2(dy, dx), half = Math.asin(r / d);
++    const shadow = new Path2D();
++    shadow.rect(e.x - reach, e.y - reach, 2 * reach, 2 * reach);
++    shadow.moveTo(e.x + reach * Math.cos(a - half), e.y + reach * Math.sin(a - half));
++    shadow.arc(e.x, e.y, reach, a - half, a + half);
++    shadow.arc(o.x, o.y, r, a + Math.PI/2 + half, a + 3*Math.PI/2 - half);
++    shadow.closePath();
++    ctx.clip(shadow, 'evenodd');
++  }
++  return true;
++}
++
++const edgeInk = '#481729', hotEdge = '#ff6049', lightEdge = '#fff0bd';
++function outline(ctx, progress, fill) {
++  ctx.fillStyle = fill;
++  ctx.fill('evenodd');
++  ctx.strokeStyle = edgeInk;
++  ctx.lineWidth = 6;
++  ctx.stroke();
++  ctx.strokeStyle = progress > .78 ? '#ff9160' : hotEdge;
++  ctx.lineWidth = 3.4;
++  ctx.stroke();
++}
++function teeth(ctx, x, y, radius, count) {
++  ctx.save();
++  ctx.translate(x, y);
++  ctx.beginPath();
++  for (let i = 0; i < count; i++) {
++    ctx.rotate(TAU / count);
++    ctx.moveTo(-5, -radius + 1);
++    ctx.lineTo(0, -radius + 10);
++    ctx.lineTo(5, -radius + 1);
+     ctx.closePath();
+-    ctx.fillStyle = '#b14e3638';
+-    ctx.fill();
+-    ctx.strokeStyle = '#603b31';
+-    ctx.lineWidth = 3.5;
+-    ctx.stroke();
+-    ctx.strokeStyle = color;
+-    ctx.lineWidth = 1.4;
+-    ctx.stroke();
+-    ctx.beginPath();
+-    ctx.moveTo(x, y);
+-    ctx.lineTo(x + (x2 - x) * progress, y + (y2 - y) * progress);
+-    ctx.strokeStyle = color;
+-    ctx.lineWidth = 3;
+-    ctx.stroke();
+-    ctx.save();
+-    ctx.translate(x2, y2);
+-    ctx.rotate(angle);
+-    ctx.beginPath();
+-    ctx.moveTo(-10, -5);
+-    ctx.lineTo(0, 0);
+-    ctx.lineTo(-10, 5);
+-    ctx.stroke();
+-    ctx.restore();
++  }
++  ctx.fillStyle = lightEdge;
++  ctx.fill();
++  ctx.strokeStyle = edgeInk;
++  ctx.lineWidth = 1.6;
++  ctx.stroke();
++  ctx.restore();
++}
++
++export function drawDangerTelegraph(ctx, e, time, options = {}) {
++  if (!isDanger(e)) return false;
++  const { x, y } = e, { inner, outer: r, line, laser } = dangerShape(e);
++  const active = e.kind === 'laserBeam' || e.kind === 'poisonPool' || e.kind === 'shockwave';
++  const progress = active ? 1 : warningProgress(e);
++  const fill = e.kind === 'poisonPool' ? '#abc84060' : active ? '#f0433b55' : '#d52c3c30';
++  ctx.save();
++  ctx.lineJoin = 'round';
++  if (line) {
++    const length = Math.hypot(e.x2 - x, e.y2 - y);
++    if (laser && !clipBeam(ctx, e, length)) { ctx.restore(); return true; }
++    ctx.translate(x, y);
++    ctx.rotate(Math.atan2(e.y2 - y, e.x2 - x));
++    if (laser || e.attack === 'charge') {
++      ctx.beginPath();
++      ctx.roundRect(-r, -r, length + r * 2, r * 2, r);
++      outline(ctx, progress, fill);
++    }
++    // Salvos are directions of fire; an arrow does not imply a solid hitbox.
++    const angles = e.attack === 'volley' ? [-.2, 0, .2] : e.double ? [0, .09] : [0];
++    for (const a of angles) {
++      ctx.save();
++      ctx.rotate(a);
++      ctx.beginPath();
++      ctx.moveTo(0, 0); ctx.lineTo(length, 0);
++      ctx.moveTo(length - 12, -7); ctx.lineTo(length, 0); ctx.lineTo(length - 12, 7);
++      ctx.strokeStyle = edgeInk; ctx.lineWidth = active ? 8 : 5; ctx.stroke();
++      ctx.strokeStyle = hotEdge; ctx.lineWidth = active ? 6 : 3; ctx.stroke();
++      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(length * progress, 0);
++      ctx.strokeStyle = lightEdge; ctx.lineWidth = 2; ctx.stroke();
++      ctx.restore();
++    }
+   } else {
+     ctx.beginPath();
+     ctx.arc(x, y, r, 0, TAU);
+-    ctx.fillStyle = effect.poison ? '#6f812b38' : '#b34d3533';
+-    ctx.fill();
+-    ring(ctx, x, y, r, '#603b31b8', 5);
+-    ring(ctx, x, y, r, color, 1.8);
+-    ring(ctx, x, y, Math.max(1, r - 5), color, 3, -Math.PI / 2, -Math.PI / 2 + TAU * progress);
+-    if (!options.performanceMode && r > 30) {
+-      ctx.setLineDash([5, 9]);
+-      ring(ctx, x, y, r * .72, '#ffdfb370', 1);
+-      ctx.setLineDash([]);
+-    }
+-    ctx.beginPath();
+-    ctx.moveTo(x - 5, y); ctx.lineTo(x + 5, y);
+-    ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5);
+-    ctx.strokeStyle = color;
+-    ctx.lineWidth = 2;
+-    ctx.stroke();
+-    if (effect.kind === 'slamWarning' || effect.kind === 'waveWarning') {
+-      const title = effect.kind === 'slamWarning' ? '下砸 · 离开圈内' : '冲击波 · 波纹到达时闪避';
+-      warningLabel(ctx, `${title}  ${Math.max(0, finite(effect.ttl)).toFixed(1)}s`, x, y - 28);
++    if (inner > 0) { ctx.moveTo(x + inner, y); ctx.arc(x, y, inner, 0, TAU, true); }
++    outline(ctx, progress, fill);
++    if (!active) ring(ctx, x, y, r - 3, lightEdge, 2, -Math.PI / 2, TAU * progress - Math.PI / 2);
++    teeth(ctx, x, y, r, r > 120 ? 8 : 6);
++    if (e.kind === 'waveWarning') {
++      // The boss covers the launch point. Open chevrons indicate outward
++      // travel beyond its silhouette without implying a stationary safe edge.
++      ctx.save();
++      ctx.translate(x, y);
++      const reach = 106 + (options.reducedMotion ? 0 : 14 * progress);
++      ctx.beginPath();
++      for (let i = 0; i < 6; i++) {
++        ctx.rotate(TAU / 6);
++        for (const d of [reach, reach + 10]) {
++          ctx.moveTo(d - 7, -9); ctx.lineTo(d, 0); ctx.lineTo(d - 7, 9);
++        }
++      }
++      ctx.strokeStyle = edgeInk; ctx.lineWidth = 6; ctx.stroke();
++      ctx.strokeStyle = '#ff835d'; ctx.lineWidth = 3; ctx.stroke();
++      ctx.restore();
++    }
++    if (e.kind === 'poisonPool') {
++      for (let i = 0; i < 5; i++) {
++        const a = i * TAU/5 + (options.reducedMotion ? 0 : time * .4);
++        ring(ctx, x + Math.cos(a)*r*.6, y + Math.sin(a)*r*.6, 4, '#d9ed76', 2);
++      }
+     }
+   }
+   ctx.restore();
+   return true;
++}
++
++const warningNames = { bossSlam: '下砸', bossWave: '冲击波 · 闪避', charge: '冲锋', poison: '毒池',
++  venomDeath: '毒爆', fuse: '自爆', snare: '缠绕', laser: '激光', volley: '齐射', snipe: '狙击', leap: '扑击' };
++
++// One countdown for the imminent cast. Try alternate points on its edge
++// instead of printing a label across a nameplate, a face or a HUD control.
++export function drawDangerTimer(ctx, e, free) {
++  const { outer: r, line } = dangerShape(e);
++  const title = (warningNames[e.attack] || '爆裂') + '  ' + (Math.ceil(e.ttl * 10) / 10).toFixed(1) + 's';
++  ctx.save();
++  ctx.font = '700 14px "Microsoft YaHei",sans-serif';
++  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
++  const w = Math.ceil(ctx.measureText(title).width / 2) + 18;
++  const offset = e.kind === 'waveWarning' ? 70 : 0;
++  for (let n = 0; n < 48; n++) {
++    // Search the rim first, then offset in two steps around the HUD and actors.
++    const step = n % 16, margin = Math.floor(n / 16) * 38;
++    const a = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * TAU / 16;
++    const f = .5 + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * .06;
++    const x = line ? e.x + (e.x2 - e.x) * f : e.x + Math.sin(a) * (r + w + offset + margin);
++    const y = line ? e.y + (e.y2 - e.y) * f + (n < 16 ? -1 : 1) * (r + 18 + margin)
++      : e.y + Math.cos(a) * (r + 19 + offset + margin);
++    if (!free(x, y, w, 14)) continue;
++    ctx.beginPath(); ctx.roundRect(x - w, y - 13, 2*w, 26, 6);
++    ctx.fillStyle = '#411626f5'; ctx.fill();
++    ctx.strokeStyle = '#ff946d'; ctx.lineWidth = 1.5; ctx.stroke();
++    ctx.fillStyle = '#ff8466'; ctx.fillText('!', x - w + 12, y + .5);
++    ctx.fillStyle = '#fff2ce'; ctx.fillText(title, x + 6, y + .5);
++    break;
++  }
++  ctx.restore();
+ }
+ 
+ // Draw in world coordinates after static terrain; caller culls the camp off-screen.

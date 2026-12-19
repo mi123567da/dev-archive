@@ -1,0 +1,36 @@
+{
+  "manifest_version": 2,
+  "version": "1.0.1",
+  "name": "麦麦拟人回复速度",
+  "description": "根据回复文本长度模拟真人打字耗时，让麦麦像正在输入后再发送消息",
+  "author": {
+    "name": "Neko_RTHsama",
+    "url": "https://github.com/RaTaiHok"
+  },
+  "license": "MIT License",
+  "urls": {
+    "repository": "https://github.com/RaTaiHok/human_reply_speed",
+    "homepage": "https://github.com/RaTaiHok/human_reply_speed",
+    "documentation": "https://github.com/RaTaiHok/human_reply_speed",
+    "issues": "https://github.com/RaTaiHok/human_reply_speed/issues"
+  },
+  "host_application": {
+    "min_version": "1.0.0",
+    "max_version": "1.1.99"
+  },
+  "sdk": {
+    "min_version": "2.4.0",
+    "max_version": "2.99.99"
+  },
+  "dependencies": [],
+  "capabilities": [],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "locales_path": "i18n",
+    "supported_locales": [
+      "zh-CN",
+      "en-US"
+    ]
+  },
+  "id": "local.human-reply-speed"
+}

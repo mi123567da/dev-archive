@@ -1,0 +1,82 @@
+[
+  {
+    "id": "original",
+    "title": "原片",
+    "aperture": 0,
+    "flash": 0,
+    "desc": "保留原来的光色和景深。",
+    "refs": "",
+    "prompt": "以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。保持现场光线、人物与背景之间的自然距离，只修整个别不自然的纹理。避免改变脸型、磨皮、锐化白边和假发丝。",
+    "pos": "a candid photograph, existing ambient light, natural color, realistic fine details, consistent focus"
+  },
+  {
+    "id": "balance",
+    "title": "轻闪浅景深",
+    "aperture": 43,
+    "flash": 32,
+    "desc": "轻微正面补光，背景适度柔化。",
+    "refs": "041 构图，045 补光",
+    "prompt": "以输入照片为准，保持原人物的五官比例、表情、动作、衣着、构图、文字与物件位置。保留现场的主光方向和色温，像朋友用相机在镜头上方开了很弱的补闪。脸、发丝和衣料接到一层干净的光，亮面留住细节，肤质有自然起伏。近眼清楚，与人同距离的物体仍然清晰，越远的背景越柔和。只有已有的小光源形成轻微圆斑。不要加灯、换脸、磨皮、轮廓光或均匀糊掉整面背景。",
+    "pos": "candid everyday portrait, subtle on-camera fill flash, original ambient color, smooth gradual defocus, relaxed expression, nearby eye in focus, authentic skin and hair texture"
+  },
+  {
+    "id": "indoor",
+    "title": "书店随拍",
+    "aperture": 8,
+    "flash": 12,
+    "desc": "近处书架和衣料清楚，人物略提亮。",
+    "refs": "041, 053, 093, 096",
+    "prompt": "以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。像朋友在店内用手机主摄拍的一张半身照。以原有的室内顶灯和侧面漫反射为主，头顶和发丝接住灯光，脸颊只有轻微正面补光。中等景深，近处物件的边缘清楚，远处细节随距离略软。保留高光层次和暗部颜色，避免全画面提亮。避免改变脸型、磨皮、锐化白边和假发丝。",
+    "pos": "casual indoor smartphone photo, overhead practical lights, subtle frontal fill, natural hair sheen, moderate depth of field, recognizable surroundings, candid colors"
+  },
+  {
+    "id": "window",
+    "title": "暖窗柔光",
+    "aperture": 27,
+    "flash": 0,
+    "desc": "偏暖的环境光，背景轻柔过渡。",
+    "refs": "002, 016, 027, 063",
+    "prompt": "以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。朋友在室内靠窗的位置抓拍。沿现有主光方向，一大片柔和窗光掠过额头、颧骨和肩膀，另一侧保留柔软阴影。亮部微暖，暗部仍然中性。焦点在近眼，后方空间柔和退开，仍看得见环境的材质和轮廓。没有直闪，保留自然肤色和发际线碎发。避免改变脸型、磨皮、锐化白边和假发丝。",
+    "pos": "candid portrait, broad soft window light, warm highlights and neutral shadows, smooth tonal transitions, nearby eye in focus, softly receding background, fine hair"
+  },
+  {
+    "id": "day",
+    "title": "日光浅景深",
+    "aperture": 60,
+    "flash": 0,
+    "desc": "眼睛和发梢清楚，远处自然化开。",
+    "refs": "020, 060, 084, 095",
+    "prompt": "以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。自然光下的日常人像，视角像标准镜头。近眼清晰，头发和服装仍有细节。通过焦点区分已有的近景和远景，焦外随距离连续变化，靠近人物的物体只略微变软，远处树叶和反光化为柔和的小光斑。只有真实高光才能形成光斑，头发边缘可见细缝，不做剪纸式虚化，不打闪。避免改变脸型、磨皮、锐化白边和假发丝。",
+    "pos": "ambient daylight portrait, natural skin tones, standard lens, sharp eyes, gradual shallow depth of field, subtle foreground softness, distant highlights out of focus, fine flyaway hair"
+  },
+  {
+    "id": "flash",
+    "title": "暗室直闪",
+    "aperture": 0,
+    "flash": 84,
+    "desc": "正面直闪，近处有短影，背景依然清楚。",
+    "refs": "001, 011, 037, 045",
+    "prompt": "以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。像朋友在昏暗室内用小型相机内置闪光灯拍下。闪光从镜头上方近轴直射，面部、头发和衣料有干净的亮面，皮肤亮而有层次。光照随距离快速衰减，近墙上可见略偏侧下方的短投影，远处保留原有灯光和暗部。环境仍可辨认，使用较深景深，不添加散景圆斑。避免改变脸型、磨皮、锐化白边和假发丝。",
+    "pos": "compact camera snapshot, direct on-camera flash just above the lens, bright face with retained highlights, small specular reflections, short cast shadow on a nearby wall, darker surroundings, deep focus"
+  },
+  {
+    "id": "dusk",
+    "title": "蓝调补闪",
+    "aperture": 19,
+    "flash": 63,
+    "desc": "环境偏冷，人物补光，保留街景层次。",
+    "refs": "009, 026, 054, 078",
+    "prompt": "以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。日落后蓝调时刻的环境人像。先为远景和已有灯光保留曝光，暮色偏靛蓝，地平线仍有少量暖色。机顶闪光只把近处人物提亮，面部中性，头发和衣物接到同向光。保留建筑、街道或栏杆的清晰轮廓，灯点轻微失焦。原图没有天空时只调整现有环境的冷暖。避免改变脸型、磨皮、锐化白边和假发丝。",
+    "pos": "blue hour portrait, cool ambient shadows, warm practical lights, balanced front fill flash, neutral skin, existing skyline detail, gentle depth separation, subtle specular highlights"
+  },
+  {
+    "id": "night",
+    "title": "夜灯散景",
+    "aperture": 85,
+    "flash": 69,
+    "desc": "直闪照亮人物，远处灯点变成圆形光斑。",
+    "refs": "100（散景），065、069（夜闪）",
+    "prompt": "以输入照片为准，保留原人物的五官比例、表情、姿势、衣着、取景、文字和物件位置。只调整光线和镜头表现，不增加人物和场景元素。像夜间朋友在几步外用大光圈标准镜头和机顶小闪灯拍摄。近眼对焦，发丝与衣服边缘自然，人物亮度高于环境，肤色中性。远处路灯、车灯或现有小光源在焦外形成大小不一的圆形光斑，暖灯和深色背景分层。近处环境仅轻微柔化。保留暗处的空间感，不在脸上、衣服或无光源的地方铺圆点。避免改变脸型、磨皮、锐化白边和假发丝。",
+    "pos": "night portrait, fast normal lens, crisp eyes, restrained direct camera flash, neutral skin, warm distant point lights rendered as round optical bokeh, gradual defocus, dark ambient detail and natural falloff"
+  }
+]

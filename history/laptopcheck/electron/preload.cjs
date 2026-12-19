@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('laptop',{call:(action,data={})=>ipcRenderer.invoke('laptop',action,data),onState:listener=>{const fn=(_,state)=>listener(state);ipcRenderer.on('state',fn);return()=>ipcRenderer.removeListener('state',fn);},onCleanup:listener=>{const fn=()=>listener();ipcRenderer.on('cleanup-shortcut',fn);return()=>ipcRenderer.removeListener('cleanup-shortcut',fn);}});

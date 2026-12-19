@@ -1,0 +1,11 @@
+{
+  "id": "local.model-attribution-footer",
+  "name": "模型落款（主模型 / 子代理模型）",
+  "version": "2.1.1",
+  "description": "在聊天回复末尾显示本轮主模型和实际调用的子代理模型。GPT 与 Gemini 的 5 小时限额消耗仅显示可归于本轮的数值，缺少数据时标注状态。",
+  "author": "local",
+  "main": "main.mjs",
+  "engines": { "alma": "*" },
+  "type": "integration",
+  "contributes": {}
+}

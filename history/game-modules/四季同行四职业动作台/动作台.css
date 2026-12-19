@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#eceddf;--muted:#a9b9af;--gold:#f2c883;--line:#364640;--accent:#cda6f3;--panel:#182824}
+body{margin:0;background:radial-gradient(ellipse at 50% 12%,#1f3530,#0e1a18 88%);color:var(--paper);font:14px/1.4 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;min-height:100vh}
+main{margin:auto;max-width:1620px;padding:clamp(12px,1.8vw,30px)}
+header,.title,nav,.row,footer,.section,.old,.overlay,.legend{display:flex;align-items:center}
+header,.overlay,.legend,.section{justify-content:space-between}
+header{padding-bottom:18px;gap:12px}
+h1{font:600 24px "STSong","SimSun",serif;letter-spacing:2px;margin:0}
+.title{gap:12px}.flower{font-size:31px;color:var(--gold)}i{font:italic 22px Georgia;color:#809483}
+small,footer{font-size:12px;color:var(--muted)}
+nav{gap:5px}
+button,select{font:inherit;color:inherit;background:#223531;border:1px solid transparent;cursor:pointer;padding:7px 12px;border-radius:7px}
+button:hover,select:hover,a:hover{color:#fff5d1;border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff6af;outline-offset:2px}
+nav button{font-size:15px;font-weight:600;min-width:88px}
+nav button:before{content:'';display:inline-block;width:7px;height:7px;background:var(--dot);transform:rotate(45deg);margin:0 10px 2px 0}
+nav .active{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border-color:var(--accent);color:var(--accent)}
+.work{display:grid;grid-template-columns:clamp(140px,13vw,205px) minmax(0,1fr) clamp(220px,19.8vw,288px);gap:14px;min-height:min(80vh,810px)}
+aside,.center{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}
+aside{padding:16px}
+.section{font-weight:600;color:var(--gold);font-size:13px;letter-spacing:1px}
+.section small{font-weight:400;letter-spacing:0}
+#clips{display:grid;gap:2px;margin-top:10px}
+#clips button{width:100%;text-align:left;background:transparent;padding:7px 8px;display:flex;align-items:center;gap:12px}
+#clips .active{background:#374640;color:var(--accent)}
+#clips button:nth-child(9){border-top:1px solid #45564f;margin-top:6px}
+#clips span{width:15px;font:12px Consolas;color:var(--muted)}
+#clips .active span{color:var(--accent)}
+.center{display:flex;flex-direction:column;min-width:0}
+.stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#314946,#142524 90%);isolation:isolate;min-height:295px}
+#screen{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;z-index:-1}
+.overlay,.legend{position:absolute;left:18px;right:18px;gap:5px;pointer-events:none}
+.overlay{top:15px;align-items:flex-start}
+.overlay select{pointer-events:auto;background:#142320ee;border-color:#45594e}
+.legend{bottom:11px;color:#b4c7ba;font:12px Consolas,"Microsoft YaHei";flex-wrap:wrap}
+#shot{font-weight:600;font-size:20px;letter-spacing:1px}
+#subtitle{margin-top:3px;color:var(--accent);font-size:12px}
+#contact{font-family:"Microsoft YaHei";color:var(--gold)}
+.transport{padding:14px 17px;display:grid;gap:9px;border-top:1px solid var(--line)}
+.row{gap:7px}
+.track{position:relative;margin:0 0 2px}
+input{accent-color:var(--gold);cursor:pointer}
+#seek{width:100%;margin:0;display:block}
+#ticks{position:absolute;top:100%;left:8px;right:8px;pointer-events:none}
+#ticks i{position:absolute;width:3px;height:4px;background:var(--accent);border-radius:2px}
+#go{background:var(--gold);color:#2e271c;min-width:80px;font-weight:600}
+#next,#prev{font:22px/1 Consolas;padding:5px 11px}
+#time{font:14px Consolas;font-variant-numeric:tabular-nums;color:#e0e6d8;margin-left:6px}
+#speed,#impact{margin-left:auto}
+.toggles{font-size:13px;gap:13px}
+label{cursor:pointer;display:flex;align-items:center;gap:5px}label input{margin:0}
+#impact{background:transparent;color:var(--gold);padding:4px 3px}
+.old{gap:8px;min-height:104px}
+#old{width:85px;height:100px;flex:none;background:#253935;border-radius:7px}
+.old strong,.old small{display:block;overflow-wrap:anywhere;font:12px/1.5 Consolas,"Microsoft YaHei";margin-top:6px}
+.data{display:flex;flex-direction:column;gap:12px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;row-gap:8px;align-items:center;border-block:1px solid var(--line);padding:13px 0;font-size:13px}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#events{display:grid;gap:4px;max-height:160px;overflow-y:auto;scrollbar-width:thin}
+#events button{text-align:left;font-size:12px;padding:6px 5px}
+#events b{font:12px Consolas;color:var(--accent);margin-right:6px}
+#events .active{border-color:#7b8e80}
+.note{font-size:12px;color:#c2cfc3;line-height:1.65;padding:10px 11px;border:1px solid #364c43;border-radius:7px;background:#1d302b;margin-top:auto}
+footer{gap:18px;padding-top:14px}
+footer span{margin-right:auto}a{color:var(--gold);text-decoration:none}
+@media(min-width:1380px){.work{min-height:min(78vh,830px)}#clips button{padding:clamp(8px,1.2vh,15px) 12px}.data{gap:16px}#events{max-height:240px}}
+@media(max-height:760px),(max-width:1150px){
+ main{padding:11px 15px}header{padding-bottom:10px}h1{font-size:21px}.work{gap:9px}aside{padding:12px}
+ #clips{margin-top:6px}#clips button{padding:6px 5px;gap:8px}
+ .data{gap:8px}.old{min-height:88px}#old{width:76px;height:89px}
+ dl{padding:9px 0;row-gap:6px}.transport{padding:10px 14px}.note{padding:8px}
+ #events{max-height:132px}footer{padding-top:9px}
+}
+@media(max-height:650px){#clips button{padding:4px 5px}#events{max-height:93px}.work{min-height:470px}.transport{gap:7px}.note{line-height:1.5}}
+@media(min-height:651px) and (max-width:1379px){#events{max-height:156px}.data{gap:14px}}
+@media(max-width:900px){header{flex-wrap:wrap}.work{grid-template-columns:130px minmax(0,1fr)}.data{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.data>.section{display:none}footer{flex-wrap:wrap}nav button{min-width:0}.stage{min-height:320px}}
+@media(max-width:620px){.work{display:flex;flex-direction:column}#clips{grid-template-columns:repeat(3,1fr)}.title small{display:none}.row{flex-wrap:wrap}.data{display:flex}.stage{min-height:310px}#time{font-size:12px}nav button{padding:6px 8px}.toggles{gap:9px}}

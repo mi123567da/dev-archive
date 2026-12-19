@@ -1,0 +1,5 @@
+'use strict';
+const path=require('node:path'),{promisify}=require('node:util'),{execFile}=require('node:child_process');const run=promisify(execFile);
+function fanStatus(fans){const valid=fans.filter(f=>Number.isFinite(f.rpm)&&f.rpm>=0);return {fans:valid,status:valid.length?valid.some(f=>f.rpm>0)?'已读到风扇转动':'当前读数为0 RPM，可能处于停转策略':'无法读取转速',meaning:'正转速表示本次传感器报告转动，不能单独保证轴承、噪声或散热正常；0 RPM不直接判定故障'};}
+async function readFans(hardware){const script=path.join(__dirname,'fans.ps1').replace('app.asar','app.asar.unpacked');try{const {stdout}=await run(path.join(process.env.WINDIR|| process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe'),['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',script,'-Manufacturer',hardware.system.manufacturer||''],{timeout:12000,windowsHide:true,encoding:'utf8'});const result=JSON.parse(stdout.replace(/^\ufeff/,''));return {...result,...fanStatus(result.fans),compatibilityVerified:false};}catch(e){return {timestamp:new Date().toISOString(),...fanStatus([]),errors:[e.message],compatibilityVerified:false};}}
+module.exports={readFans,fanStatus};

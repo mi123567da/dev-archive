@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>四季同行 · 双人路线推演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#1b3a38;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1320px;margin:auto;padding:24px 4% 50px}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}h1,h2,p{margin:0}h1,h2{font-family:Georgia,"SimSun",serif;font-size:clamp(24px,3vw,36px);letter-spacing:2px}h2{font-size:24px}small,.sub{font-size:13px;color:#56706c}header{padding-bottom:17px;border-bottom:1px solid #b7c7b9}header b,.cap{letter-spacing:3px;font-size:12px}nav{padding:16px 0;justify-content:start;gap:16px}button,select{font:inherit;color:inherit;background:#fffcf6;border:1px solid #b9c7be;border-radius:8px;padding:7px 15px;cursor:pointer}button:hover:not(:disabled),button[aria-pressed=true],.primary{background:#115c56;color:white;border-color:#115c56}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ca7027}button:disabled{opacity:.45;cursor:default}.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}#reset{margin-left:auto}article{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.paper,aside,details{border:1px solid #cad1c2;border-radius:16px;background:#fffdf7;overflow:hidden}.paper{position:relative}.bar{padding:12px 18px;font-size:13px}#map{display:block;width:100%;background:#dfebda}aside{padding:20px;display:grid;gap:14px}#hint{min-height:73px}#tip{padding:10px 12px;background:#edf3e9;border-radius:8px;font-size:14px}#crew>div{padding:10px 0;border-top:1px solid #e0e4d9}#crew button{padding:4px 10px;font-size:13px}.one{color:#086989}.two{color:#aa4714}.controls{display:flex;gap:8px}.primary{flex:1}.progress{display:flex;justify-content:space-between;gap:4px}.progress button{padding:0;height:22px;flex:1;border:0;border-radius:0;background:linear-gradient(transparent 7px,#e1e7dc 7px 14px,transparent 14px)}.progress .visited{background:linear-gradient(transparent 7px,#258276 7px 14px,transparent 14px)}.progress button[aria-pressed=true]{background:#115c56;border-radius:5px}details{margin-top:16px;padding:14px 20px}summary{cursor:pointer;font-weight:700}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px;margin:12px 0}th,td{padding:8px 12px;border-bottom:1px solid #e1e4d8}.scroll{overflow:auto}footer{margin-top:16px;font-size:13px;color:#4f635d}svg text{font-family:"Microsoft YaHei",sans-serif;text-anchor:middle;font-weight:bold;fill:#274741;paint-order:stroke;stroke:#fffdf4;stroke-width:9;stroke-linejoin:round;font-size:43px}svg .badge{font:bold 38px Arial;stroke:none;fill:white}#trail{font-size:13px}.mono{font:600 14px Consolas,monospace}#tag{color:#a34b24}#navline{padding:12px 18px;border-top:1px solid #e6e5d8;font-size:14px}
+@media(max-width:960px){article{grid-template-columns:1fr}aside{gap:10px}#hint{min-height:0}main{padding:14px}#reset{margin:0}nav{gap:8px}button,select{padding:7px 10px}header{gap:2px}.bar{padding:9px 12px}}@media(max-width:580px){body{font-size:14px}.bar{font-size:12px;gap:4px}svg text{font-size:57px}svg .badge{font-size:43px}details,aside{padding:13px}.seg button{padding:7px 10px}#navline{font-size:13px}}
+</style>
+<main><header><div><b>四季同行　 /　 S13</b><h1>双人路线推演</h1></div><div class="sub">离线战术图　·　原版 2.1.0<br>路线预演，不含实机战斗或联机</div></header>
+<nav><div class="seg"><button id="ring">A　环形</button><button id="branch">B　分支</button></div><div class="seg"><button id="standard">普通局</button><button id="stage">舞台局</button></div>
+<select id="who" aria-label="选择倒地角色"><option value="0">P1 倒地</option><option value="1">P2 倒地</option></select><button id="reset">回到起点</button></nav>
+<article><section class="paper"><div class="row bar"><b id="route"></b><span id="spawn"></span></div><svg viewBox="1150 840 2500 1710" id="map" role="img" aria-label="双人位置、四季古碑、首领预留区和撤离路径"></svg>
+<div class="row bar"><span><b class="one">● P1</b>　　 <b class="two">◆ P2</b>　　 虚线为下一段</span><span>北 ↑　 · 　树石按碰撞位置标出</span></div><div id="navline"></div></section>
+<aside aria-live="polite"><div class="row"><b class="cap" id="tag"></b><span class="mono" id="clock"></span></div><h2 id="name"></h2><p id="hint"></p><div class="progress" id="marks"></div><div id="crew"></div><div id="tip"></div><div class="controls"><button id="prev">上一步</button><button id="next" class="primary"></button></div><small id="trail"></small></aside></article>
+<details open><summary>两条路怎样选</summary><div id="compare"></div><p><b>优先试 B 分支。</b> 双人步进时，最大间距从 1,998.94 降到 1,240，救援多走 9.16 个世界单位。A 环形保留给前期探索，北侧横切更直接，两翼分开更远。<br><span id="late"></span></p></details>
+<details><summary>两人同步走动与缩圈复验</summary><div id="motion" class="scroll"></div><p>用 2.1.0 的 setInput 和 tick 按每秒 30 次输入驱动两名角色。测试时清空敌人，抑制杂兵生成，移除自动技能，注入倒地和救援伤害。表内战斗钟在入营时暂停，页面行程计时包含营内移动。缩圈只检查指定时刻的空间，未保证剩余时间够用。</p></details>
+<details><summary>S11　六处障碍双向复测</summary><div id="samples" class="scroll"></div><p>坐标为世界单位。原点净距小于零表示静置时与障碍重叠。春区取整点仍余 0.37 单位，不能据此判卡死。旁路从营地经表中折点抵达对应区域地标，再沿原线返回。半径 22 的双人按间距 80 依次走折线，正反向并互换领走者，共 24 组通过。实际 AI 跟随、镜头和树根可见性仍待实机。</p></details>
+<details><summary>推演依据与边界</summary><p>普通局 720 秒，舞台局 210 秒。原版 gameArena 分别在 60 秒、32 秒后收缩。页面按原版移速 230 估算各段较慢一人的耗时，救援每击另计 1 秒。无战斗、停顿或减速。时间为行程估值，实际有人入营时战斗钟暂停。</p><p>古碑中心 92 单位内需停留 2 秒才尝试触发守卫，本图只经过。首领圈为候选空间，实际刷点受存活人数、上限、时间及随机数影响。回营只表示到达。舞台模式不存档，演示结束不代表通关。</p><p>按原碰撞模块测单人半径 22 的每段路径，原救援函数验证首次倒地累计 200 伤害，复活恢复 55% 生命并无敌 3 秒。命中为注入测试，双人步进另测了角色相互碰撞，未复现实际技能施放、敌群与网络。图上角色与地标适度放大。</p></details>
+<footer>切换路线、模式或倒地者会保留当前步，便于对照。方向键 ← → 翻步。<span>数据内嵌 · 无需联网</span></footer></main>
+<script>
+const D=@@DATA@@,$=id=>document.getElementById(id),colors=['#076e92','#b74a16'],labels=['春芽古碑','流萤望台','金叶祭石','冰镜星碑'];
+let kind='branch',mode='standard',down=0,n=0,solo=-1;
+const poly=(p,c,w,d='')=>'<polyline points="'+p.map(x=>x.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+d+'"/>',
+circle=(x,y,r,f,s='none',w=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>',
+label=(x,y,t,cl='')=>'<text x="'+x+'" y="'+y+'" class="'+cl+'">'+t+'</text>';
+function render(){
+ const choices=D.runs.filter(x=>x.mode===mode&&x.down===down),r=choices.find(x=>x.kind===kind),s=r.steps[n],next=r.steps[n+1],dead=n>=2&&n<5,k=down+1,other=2-down;
+ for(let id of ['standard','stage','ring','branch'])$(id).setAttribute('aria-pressed',id===mode||id===kind);
+ $('route').textContent=kind==='ring'?'A　北侧横切 · 两翼外绕':'B　双口分支 · 沿营绕行';
+ $('spawn').textContent=mode==='stage'?'营外出发 · 210 秒 · 不存档':'营内出发 · 720 秒';
+ let map='<path d="M1150 840H2400V1600H1150Z" fill="#d1e6c6"/><path d="M2400 840H3650V1600H2400Z" fill="#f6e7b8"/><path d="M1150 1600H2400V2550H1150Z" fill="#dbe9f0"/><path d="M2400 1600H3650V2550H2400Z" fill="#efd4b8"/>';
+ for(let [x,y,t] of [[1320,1020,'春'],[3480,1020,'夏'],[3480,2440,'秋'],[1320,2440,'冬']])map+=circle(x,y-20,78,'#ffffff77')+label(x,y,t);
+ for(let a of r.steps)for(let p of a.paths)map+=poly(p,'#fff9e9',39)+poly(p,'#b7b599',5);
+ for(let [x,y,z,t] of D.obs)map+=circle(x,y,z,t==='t'?'#699375':'#858981','#fffcf0',3);
+ map+=circle(2400,1600,155,'#fffdf2','#326658',9)+label(2400,1720,'营地')+circle(2400,2350,112,'#d37c4f22','#a85c36',7)+label(2400,2364,'首领位');
+ for(let [i,a] of D.sites.entries())map+=circle(a.x,a.y,92,'#ffffff55','#6a8571',5)+label(a.x,a.y+(i<2?-130:155),labels[i]);
+ map+=label(2400,1190,'北口')+label(2400,2010,'南口');
+ for(let j=1;j<=n;j++)r.steps[j].paths.forEach((p,i)=>map+=poly(p,colors[i],10));
+ const paths=solo<0?(next?.paths||[[],[]]):s.exits.map((p,i)=>i===solo?p:[]);
+ paths.forEach((p,i)=>{if(p.length>1)map+=poly(p,'white',25)+poly(p,colors[i],16,'29 24')+circle(...p.at(-1),23,'#fff',colors[i],9)});
+ s.at.forEach(([x,y],i)=>{let c=dead&&i===down?'#922635':colors[i];map+=i?'<rect x="'+(x-36)+'" y="'+(y-36)+'" width="72" height="72" rx="9" transform="rotate(45 '+x+' '+y+')" fill="'+c+'" stroke="white" stroke-width="7"/>':circle(x,y,44,c,'white',7);map+=label(x,y+13,dead&&down===i?'+':i+1,'badge')});
+ $('map').innerHTML=map;$('tag').textContent='步骤 '+(n+1)+' / 12';$('clock').textContent='约 '+s.time.toFixed(1)+' s';$('name').textContent=s.name;
+ $('hint').textContent=[mode==='standard'?'两人在营地内。向西北和东北出营，分别找春碑、夏台。':'两人在营地北侧出生。沿北缘分开，不使用导演传送。','P1 在西北春碑，P2 在东北夏台。下步模拟 P'+k+' 首次倒地。','P'+k+' 原地等待。P'+other+(kind==='ring'?' 沿北侧直达队友。':' 先回北口，再从支路靠近队友。'),'与倒地者相距 70。救援射线已检查，分两次注入有效伤害。','累计 100 / 200。继续救援，倒地者此时仍不能独自撤离。','累计 200 / 200，恢复 55% 生命，获得 3 秒无敌。两人回北口。','两人相隔 100。P1 转西南冬碑，P2 转东南秋石，避开营地内圈。','冬、秋两路已到。向中间靠拢，在营地正南集结。','由南口展开，左右各留一条回营路线。','预留首领位置在正南。这里不触发击杀，先让 P1 退回营地。','P1 已入营，战斗钟暂停。P2 仍能移动，双方到齐前无法交易。','两人都已到营地，满足本次交易测试的位置条件。'+(mode==='stage'?'舞台局不会存档。':'回营不等于通关。')][n];
+ $('marks').innerHTML=r.steps.map((a,i)=>'<button title="'+a.name+'" aria-label="'+a.name+'" aria-pressed="'+(n===i)+'" class="'+(i<n?'visited':'')+'" onclick="go('+i+')"></button>').join('');
+ $('crew').innerHTML=s.at.map((p,i)=>'<div class="row"><b class="'+(i?'two':'one')+'">P'+(i+1)+'　'+(dead&&i===down?'倒地':p.join(' , '))+'</b><button id="exit'+i+'" '+((dead||n===11||(n===0&&mode==='standard')||(n===10&&i===0))?'disabled':'')+' aria-pressed="'+(solo===i)+'" onclick="solo=solo==='+i+'?-1:'+i+';render()">看返程</button></div>').join('');
+ $('tip').textContent=n===11?'双人回营已验证。切换模式可对比同一步。':n===0&&mode==='standard'?'当前位于营内。分流后可查看每个人的撤离路线。':dead?'先完成救援。单人进营会暂停战斗，无法靠等待救起队友。':solo<0?'选择「看返程」查看落单者的独立撤离线。':'P'+(solo+1)+' 撤离预览 · 再点一次恢复双人路径。';
+ $('navline').textContent=paths.map((p,i)=>p.length>1?'P'+(i+1)+'　'+p.map(x=>'('+x.join(', ')+')').join(' → '):'').filter(Boolean).join('　 /　 ')||'原地 · '+(next?.name||'双人已回营');
+ $('prev').disabled=!n;$('next').textContent=next?'下一步 · '+next.name:'再走一次';
+ $('trail').textContent='当前方案合计 '+r.length+' 单位 · 救援段 '+r.rescue+' 单位';
+ const group=D.walk.replays.filter(x=>x.mode===mode&&x.down===down+1), times=mode==='stage'?[180,205]:[600,710];
+ $('late').textContent='本局到 '+times[0]+' 秒时，环形两翼越界，分支折点仍在圈内，首领预留圈已不完整。到 '+times[1]+' 秒，两案均应跳过南侧首领前沿，从冬、秋两点直接回营。';
+ $('motion').innerHTML='<table><tr><th>本模式</th><th>输入帧</th><th>最大间距</th><th>回营战斗钟</th></tr>'+group.map(x=>'<tr><td>'+(x.route==='ring'?'A 环形':'B 分支')+'</td><td>'+x.ticks+'</td><td>'+x.peak+'</td><td>'+x.details.at(-1).active+' 秒</td></tr>').join('')+'</table><table><tr><th>当前路线</th><th>越界折点</th><th>冬秋直返</th><th>首领圈</th></tr>'+D.walk.late.filter(x=>x.mode===mode&&x.kind===kind).map(x=>'<tr><td>'+x.t+' 秒</td><td>'+x.blocked.length+' 处</td><td>'+(x.exits.every(Boolean)?'圈内':'越界')+'</td><td>'+(x.fullBossSpace?'完整':'需撤离')+'</td></tr>').join('')+'</table>';
+ $('compare').innerHTML='<div class="scroll"><table><tr><th>同一场景</th><th>双人总路程</th><th>救援段</th><th>预计行程</th></tr>'+choices.map(x=>'<tr><td>'+(x.kind==='ring'?'A 环形':'B 分支')+'</td><td>'+x.length+'</td><td>'+x.rescue+'</td><td>'+x.finish+' 秒</td></tr>').join('')+'</table></div>';
+}
+function go(i){n=Math.max(0,i%12);solo=-1;render()}
+for(let id of ['ring','branch'])$(id).onclick=()=>{kind=id;go(n)};
+for(let id of ['standard','stage'])$(id).onclick=()=>{mode=id;go(n)};
+$('who').onchange=e=>{down=+e.target.value;go(n)};$('next').onclick=()=>go(n+1);$('prev').onclick=()=>go(n-1);$('reset').onclick=()=>go(0);
+document.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&e.key.startsWith('Arrow')&&['ArrowLeft','ArrowRight'].includes(e.key))go(n+(e.key==='ArrowRight'?1:-1))};
+$('samples').innerHTML='<table><tr><th>复测点</th><th>原坐标</th><th>障碍</th><th>原点净距</th><th>旁路折点</th><th>全程最小净距</th></tr>'+D.samples.map((a,i)=>'<tr><td>S-C0'+(i+1)+'</td><td>'+a.at+'</td><td>'+a.object+'</td><td>'+a.rawGap+'</td><td>'+a.bypass+'</td><td>'+a.min+'</td></tr>').join('')+'</table>';go(0)
+</script></html>

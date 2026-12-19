@@ -1,0 +1,150 @@
+.water-progress {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(56, 120, 185, 0.14);
+  border-radius: var(--radius-card);
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.water-progress__circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.water-circle {
+  width: 100%;
+  height: 100%;
+}
+
+.water-circle__progress {
+  transition: stroke-dasharray 0.5s ease;
+}
+
+.water-progress__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.water-progress__percent {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1565C0;
+}
+
+.water-progress__text {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.water-progress__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.water-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.62rem 0.7rem;
+  border-radius: var(--radius-card);
+  background: var(--water-soft);
+}
+
+.water-info__label {
+  font-size: 0.8rem;
+  color: #33638f;
+  font-weight: 800;
+}
+
+.water-info__value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #174c89;
+  overflow-wrap: anywhere;
+}
+
+/* Today log */
+.water-today-log,
+.water-history {
+  margin-bottom: 1rem;
+}
+
+.water-today-log h3,
+.water-history h3 {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 0 0 0.625rem;
+  font-weight: 900;
+}
+
+.water-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.water-log-item {
+  display: grid;
+  grid-template-columns: minmax(3.2rem, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(122, 139, 158, 0.12);
+  padding: 0.58rem 0.72rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.water-log__time {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-width: 0;
+  font-weight: 750;
+}
+
+.water-log__amount {
+  font-weight: 600;
+  color: #1565C0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.water-history-group {
+  margin-bottom: 0.875rem;
+}
+
+.water-history__date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+  padding: 0 0.25rem;
+}
+
+.water-history__total {
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+@media (min-width: 640px) {
+  .water-progress {
+    gap: 1.25rem;
+  }
+}

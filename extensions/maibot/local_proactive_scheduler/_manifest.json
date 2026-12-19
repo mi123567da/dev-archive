@@ -1,0 +1,34 @@
+{
+  "manifest_version": 2,
+  "id": "local.proactive.scheduler",
+  "name": "可控主动发言与定时计划消息",
+  "version": "1.0.0",
+  "description": "支持白名单、冷却、每日上限、静默时间、定时计划、dry_run演练模式的主动发言插件",
+  "author": {
+    "name": "local",
+    "url": "https://github.com"
+  },
+  "license": "MIT",
+  "urls": {
+    "repository": "https://github.com/local/local_proactive_scheduler",
+    "homepage": "https://github.com/local/local_proactive_scheduler"
+  },
+  "host_application": {
+    "min_version": "1.0.0",
+    "max_version": "9.99.99"
+  },
+  "sdk": {
+    "min_version": "1.0.0",
+    "max_version": "9.99.99"
+  },
+  "capabilities": [
+    "send.text",
+    "llm.generate",
+    "config.get"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": ["zh-CN"]
+  },
+  "dependencies": []
+}

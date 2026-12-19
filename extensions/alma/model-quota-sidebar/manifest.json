@@ -1,0 +1,14 @@
+{
+  "id": "model-quota-sidebar",
+  "name": "GPT / Argon Quota",
+  "version": "0.2.3",
+  "description": "GPT account overall plus optional Argon account quota from Magpie. Official Antigravity quota source not connected. Commands only; no public left-sidebar-bottom slot.",
+  "author": "local",
+  "main": "index.js",
+  "engines": {
+    "alma": ">=0.4.0"
+  },
+  "type": "ui",
+  "permissions": [],
+  "contributes": {}
+}

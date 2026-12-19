@@ -1,0 +1,16 @@
+# AutoCut Pro V3 精简运行依赖（已移除 openai-whisper / moviepy 等基准对比包）
+# 使用前请先按本机显卡情况安装对应版本的 PyTorch（GPU CUDA 版或 CPU 版），再执行：
+#   pip install -r requirements.txt
+# 切勿将 av 升级到 19+，否则会触发 faster-whisper 的 metadata_errors 兼容异常。
+
+av==15.1.0
+faster-whisper>=1.2.0
+silero-vad>=6.0
+opencc-python-reimplemented>=0.1.7
+srt>=3.5.3
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.0
+numpy>=1.26.0
+onnxruntime>=1.18.0

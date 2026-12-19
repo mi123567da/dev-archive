@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {parseFps}=require('../core/furmark.cjs');
+test('使用实测FurMark逐秒格式，保留启动0并拒绝摘要冒充序列',()=>{const s=parseFps('frame 1 ; FPS: 0 ; dt: 0.002 ms ; time: 0.0 sec\nframe 154 ; FPS: 154 ; dt: 7.492 ms ; time: 1.0 sec\n- FPS (min/avg/max) : 153 / 173 / 180');assert.equal(s.length,2);assert.equal(s[0].warming,true);assert.equal(s[1].fps,154);assert.equal(s[1].elapsedSeconds,1);assert.deepEqual(parseFps('- average framerate: 20 FPS'),[]);});

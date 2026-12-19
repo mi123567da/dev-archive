@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<title>云钟山境 · 轻行版</title>
+<style>
+:root{--cream:#fff1cd;--muted:#eadabd;--ink:#102421;--amber:#edbd72;--rule:#e8ca8c70;--text:KaiTi,STKaiti,'Kaiti SC','FangSong',SimSun,serif;--sans:system-ui,"PingFang SC",sans-serif;--space:clamp(20px,4vw,68px)}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#192d2e;width:100%;height:100%;height:100dvh;color:var(--cream);font-family:var(--sans);user-select:none;overscroll-behavior:none;touch-action:none}
+canvas,.layer,#shade{position:fixed;inset:0;width:100%;height:100%;height:100dvh}canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}.layer{pointer-events:none}#shade{background:radial-gradient(ellipse at 49% 39%,transparent 47%,#081c2133 91%,#05151580 110%);pointer-events:none}
+[hidden]{display:none!important}button{color:inherit;cursor:pointer;border:1px solid var(--rule);background:#0c2323cf;font-family:inherit;font-size:14px;letter-spacing:.07em;padding:11px 19px;line-height:1.5;border-radius:5px;min-height:43px;transition:background .2s,color .2s,border-color .2s;pointer-events:auto;touch-action:manipulation}
+button:hover,button:focus-visible{background:#27463e;border-color:var(--cream)}button:focus-visible{outline:2px solid #fcd580;outline-offset:4px}button:disabled{opacity:.58;cursor:wait}button.main{background:#f1d59b;color:#203d33;border-color:#f4d49f;font-weight:600}button.main:hover{background:#ffecbc}
+h1,h2,p{margin:0}#loader{z-index:50;display:grid;place-content:center;text-align:center;background:#112624;pointer-events:auto}#loader b{font:normal 40px var(--text);letter-spacing:.23em}#loader p{margin:18px 0;color:var(--amber);font-size:14px;letter-spacing:.2em}
+#home{background:linear-gradient(90deg,#07181999 0,#0b191734 25%,transparent 55%),linear-gradient(0deg,#081b1dd4,transparent 45%);z-index:2}
+#intro{position:absolute;bottom:12%;left:6.1%;max-width:90%;text-shadow:0 2px 20px #13150d88}
+.cat{font-size:12px;letter-spacing:.34em;color:#ffe3ab;display:flex;gap:12px;align-items:center}.cat:before{content:"";height:1px;width:39px;display:inline-block;background:#e3bd79}h1{font:normal clamp(60px,7.45vw,123px)/1.32 var(--text);letter-spacing:.06em;margin:12px 0 6px -.045em;white-space:nowrap}h1 span{font:normal .195em/1.1 var(--text);letter-spacing:.08em;background:#a23119;writing-mode:vertical-rl;vertical-align:.1em;padding:.34em .17em;border:1px solid #f09164;display:inline-block;box-shadow:0 0 0 3px #922917;border-radius:3px}
+#intro>p{font:normal clamp(17px,1.6vw,25px)/1.9 var(--text);letter-spacing:.14em;color:#fff2d5}#intro .buttons{margin-top:clamp(22px,4.4vh,50px)}
+.buttons{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.buttons .play{font:600 22px/1.3 var(--text);padding:14px 25px;min-width:191px;text-align:left;letter-spacing:.23em}.play b{margin-left:26px;font:18px system-ui;float:right}#helpHome,#continue{min-height:53px;background:#0d241f8c;border-color:#ebddb58f}
+#homeFoot{position:absolute;bottom:4.8%;left:6.1%;right:5%;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#f3e7ce;letter-spacing:.105em}
+#controls{position:fixed;z-index:5;top:var(--space);right:var(--space);display:flex;gap:10px}#controls button,.glass{background:#102524bf;border:1px solid #f7e1b746;box-shadow:0 4px 18px #0d151119;backdrop-filter:blur(12px)}
+#controls button{display:flex;align-items:center;justify-content:center;min-width:44px;gap:8px;padding:9px 13px;border-radius:7px}button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+#hud{z-index:3}#quest{position:absolute;top:var(--space);left:var(--space);min-width:236px;padding:15px 22px;border-radius:4px 13px 4px 13px;border-left:3px solid #ffcf76}#place{font:24px/1.3 var(--text);letter-spacing:.12em}#objective{font-size:13px;margin-top:7px;letter-spacing:.05em}#beads{display:flex;gap:9px;align-items:center;margin-top:12px}#beads i{width:36px;height:3px;background:#fff3d345;border-radius:6px}#beads i.done{background:#f2c06b;box-shadow:0 0 14px #ffbc6e6b}#progress{font-size:11px;font-variant-numeric:tabular-nums;color:#fff0c9}
+#wishes{background:none;padding:7px 0 0;min-height:0;font-size:12px;border:0;color:#ffd28b;cursor:pointer;letter-spacing:.06em}#wishes:hover{text-decoration:underline}
+#aim{position:absolute;left:50%;top:50%;height:5px;width:5px;transform:translate(-50%,-50%);background:#fff5cb;border-radius:50%;box-shadow:0 0 3px #000}
+#pin{position:absolute;left:0;top:0;will-change:transform;transform:translate(-50%,-100%);display:grid;justify-items:center;gap:8px}
+#pin b{padding:6px 11px;white-space:nowrap;font:17px/1.15 var(--text);border-radius:4px;background:#162929dd;color:#ffe7ac;border:1px solid #ead4a380;box-shadow:0 0 15px #241c181d}
+#pin i{display:block;width:13px;height:13px;transform:rotate(45deg);background:#fff5b3;border:2px solid #ffe390;box-shadow:0 0 0 4px #74401f9a,0 0 20px 8px #ffad20a1}
+#foot{position:absolute;left:var(--space);bottom:max(25px,5vh);right:var(--space);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#foot .glass{font-size:13px;color:#fff4dd;padding:11px 15px;border-radius:6px}kbd{font:600 12px/1.25 var(--sans);background:#fcf2d218;color:#fff1cc;padding:3px 6px;border:1px solid #efe2be80;border-radius:4px;white-space:nowrap}
+#interact{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);font-size:17px;padding:12px 25px;box-shadow:0 0 34px #ffba4b55;white-space:nowrap}#guide.active{background:#e7c88d;color:#203934}
+#toast{will-change:opacity;position:absolute;top:69%;left:50%;transform:translateX(-50%);font:clamp(17px,1.9vw,29px) var(--text);text-align:center;white-space:nowrap;color:#fff3d1;background:linear-gradient(90deg,transparent,#132922ed 15%,#132922ed 85%,transparent);padding:13px 4em;opacity:0;transition:opacity .3s;letter-spacing:.09em}#toast.visible{opacity:1}
+#modal{pointer-events:auto;display:grid;place-items:center;z-index:15;background:#061e20a6;backdrop-filter:blur(5px);padding:16px}
+.sheet{padding:clamp(20px,4vw,46px);width:min(524px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(128deg,#203c39f5,#0e2120f7);border:1px solid var(--rule);border-radius:12px;box-shadow:0 25px 120px #0005;touch-action:pan-y}
+.sheet h2{font:normal 36px/1.45 var(--text);margin:10px 0 12px;letter-spacing:.09em}.sheet p{font-size:15px;line-height:1.85;color:#f6e7cb}.sheet .buttons{margin-top:21px}.sheet .hint{font-size:13px;color:#dec6a0;margin:12px 0}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff19;font-size:14px;align-items:center}
+#notes{display:flex;gap:12px;margin:19px 0}#notes button{flex:1;min-width:65px;font:34px var(--text);padding:17px 4px}#notes button span{font:12px var(--sans);display:block;margin-top:10px}#notes button.lit{background:#ffe5a4;color:#1b2f2b;box-shadow:0 0 36px #efb45d42}
+#tune{display:flex;justify-content:space-evenly;align-items:center;padding:10px 12px;background:#0002;border-radius:5px;font:24px var(--text);color:#fff0cd}
+#tune b{font-weight:normal;color:#fff9}.correct{color:#99ebc5!important}.pending{color:#ffda80!important;text-decoration:underline;text-underline-offset:6px}
+#cameraMode{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);opacity:.66;display:flex;gap:10px;z-index:8;white-space:nowrap}#cameraMode:hover{opacity:1}
+@media(max-width:550px){#cameraMode{gap:4px}#cameraMode button{font-size:12px;padding:8px 10px}}
+@media(max-width:355px){#homeFoot{font-size:9px}#controls{right:9px}#quest{left:9px}}
+#joystick{position:absolute;bottom:9%;left:32px;width:108px;height:108px;border-radius:100%;background:#0b211f47;border:1px solid #fff6ce70;pointer-events:auto;touch-action:none;display:none}
+#nub{position:absolute;top:32px;left:32px;width:42px;height:42px;border-radius:50%;background:#f4dfb7c7}
+@media(pointer:coarse),(max-width:780px){#joystick{display:block}#foot .glass,#homeFoot span:first-child,.pc{display:none}#foot{justify-content:flex-end;bottom:8%}#quest{padding:10px 13px;min-width:145px;max-width:52vw}#place{font-size:20px}#objective{font-size:12px}#beads{margin-top:5px}#wishes{padding-top:5px;font-size:11px}#beads i{width:22px}#controls{gap:5px}#controls button{min-width:38px;min-height:38px;padding:8px}#controls span{display:none}#toast{top:59%;max-width:97vw;font-size:16px;padding:11px 2em;white-space:normal;width:max-content}#interact{bottom:25%}#intro{bottom:14%}#intro .buttons{gap:7px}#intro .buttons button{min-width:auto;font-size:15px;min-height:46px;padding:10px 15px}#intro h1{font-size:clamp(46px,12.6vw,79px)}#intro>p{font-size:16px}#homeFoot{font-size:10px}#home{background:linear-gradient(0deg,#081b1ddf,transparent 65%)}}
+@media(max-height:550px){#homeFoot{display:none}#intro{bottom:7%}#intro h1{font-size:45px}.cat{font-size:10px}#intro .buttons{margin-top:14px}#quest{top:15px}#controls{top:15px}#toast{top:47%}.sheet h2{font-size:27px}}
+#quest{background:#0b2424e8}.quest-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}#clock{color:#ffdf99;font:600 16px/1.3 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:780px),(pointer:coarse){#place{font-size:18px;letter-spacing:.055em}#clock{font-size:13px}.quest-line{gap:7px}}
+@media(max-width:393px){#place{font-size:16px}#clock{font-size:12px}.quest-line{gap:4px}#quest{min-width:134px;padding:9px 10px}}
+body #controls button,body .glass,body #quest,body #foot span,body #guide,body #pin b{backdrop-filter:none}#controls button,.glass{background:#102524e8}#quest{background:#0b2424f2}</style></head>
+<body>
+<canvas id="view" aria-label="三维山谷场景"></canvas><div id="shade"></div>
+<div id="loader" class="layer"><b>云钟山境</b><p id="loadText">正在铺设山路…</p></div>
+<div id="home" class="layer">
+<div id="intro"><div class="cat">山寺漫游　/　轻行版</div><h1>云钟山境<span>山行</span></h1><p>循三声古钟，赴云上一场日照。</p>
+<div class="buttons"><button class="main play" id="start">入山 <b>⟶</b></button><button id="continue" hidden>继续上次</button><button id="helpHome">玩法</button></div></div>
+<div id="homeFoot"><span>WASD 行走　·　拖动看景　·　G 循光引路　·　N 昼夜</span><span>壹　/　渡云　　贰　/　松涛　　叁　/　日照</span></div></div>
+<div id="controls">
+<button id="audio" title="M · 声音开关" aria-label="声音开关"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>声音</span></button>
+<button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="pause" title="Esc · 菜单" aria-label="暂停菜单" hidden><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="3"/></svg></button>
+</div>
+<div id="hud" class="layer" hidden>
+<div id="quest" class="glass"><div class="quest-line"><div id="place">渡云台</div><time id="clock" aria-label="本机时间" title="本机时间">--:--</time></div><p id="objective">敲响渡云钟</p><div id="beads"><i></i><i></i><i></i><span id="progress">0 / 3</span></div><button id="wishes" title="点击查看支线提示">愿灯　○ ○ ○</button></div>
+<div id="aim"></div><div id="pin"><b>渡云钟</b><i></i></div>
+<button id="interact" class="main" hidden>敲钟</button><div id="toast" role="status"></div>
+<div id="foot"><span class="glass"><kbd>W A S D</kbd> 移动　拖动看景　<kbd>Shift</kbd> 跑　<kbd>N</kbd> 昼夜　<kbd>P</kbd> 留影　<kbd>Esc</kbd> 菜单</span><button id="guide"><span class="pc">G　</span>循光引路</button></div><div id="joystick"><div id="nub"></div></div>
+</div>
+<div id="cameraMode" hidden><button id="photoLight">昼夜</button><button id="zoom" title="点击切换焦段，也可以滚轮变焦">1.0×</button><button id="photoSave">保存画面</button><button id="photoEnd">退出留影</button></div>
+<div id="modal" class="layer" hidden>
+<section class="sheet" id="help" hidden>
+<div class="cat">登山手记</div><h2 id="helpTitle">三钟一莲</h2>
+<p>循金色路标，依次敲响渡云、松涛、日照三座古钟。穿过山门，在金莲台复奏山间回音。</p>
+<div class="row"><span>行走 / 奔跑</span><span>WASD　/　Shift</span></div>
+<div class="row"><span>转头看景</span><span>拖动鼠标 / 方向键</span></div>
+<div class="row"><span>敲钟或触碰金莲</span><span>E / 点击提示</span></div>
+<div class="row"><span>引路至下一站 / 取消</span><span>G / 手动移动</span></div>
+<div class="row"><span>留影 / 夜景 / 声音 / 暂停</span><span>P / N / M / Esc</span></div>
+<p class="hint" id="clue"></p>
+<p class="hint">触屏可用左侧摇杆行走、右侧拖动转向。敲钟和收灯时会尝试本机存档。留影时滚轮变焦。</p>
+<div class="buttons"><button class="main" id="resume">返回</button><button id="quality">画质 · 自动</button><button id="night">切换夜景</button><button id="photoStart">留影</button><button id="backHome">回到山下</button></div></section>
+<section id="puzzle" class="sheet" hidden><div class="cat">终章　/　金莲回音</div><h2>应山之声</h2><p id="puzzleInfo">听四声钟，再按同样顺序回应。</p><div id="notes"><button data-n="0">云<span>1　渡云</span></button><button data-n="1">松<span>2　松涛</span></button><button data-n="2">日<span>3　日照</span></button></div><div id="tune"></div><p class="hint">可以按数字键 1、2、3，也可以点击。金色下划线提示下一声。</p><div class="buttons"><button id="replay">再听一遍</button><button id="leaveTune">先看看山</button></div></section>
+<section id="win" class="sheet" hidden><div class="cat">山行圆满　/　云钟山境</div><h2>群山回响</h2><p>三钟已鸣，金莲已开。你站在山寺尽头，云海与大佛就在眼前。</p><p class="hint" id="timing"></p><div class="buttons"><button class="main" id="roam">继续漫游</button><button id="winPhoto">拍照留念</button><button id="again">再走一次</button></div></section>
+</div>
+<script>window.LOD_INDEX=/*LODS*/;window.STONE_MAPS=/*STONE_MAPS*/;window.MODEL_DATA=/*STATUE*/;window.BELL_DATA=/*BELL*/;window.onerror=()=>{let e=document.getElementById('loadText');if(e)e.textContent='请使用支持 WebGL 2 的 Chrome 或 Edge 浏览器，并开启硬件加速。'};</script>
+<script>/*GAME*/</script></body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaptopCheck 验机</title>
+<link rel="icon" href="../assets/laptopcheck.ico">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="../assets/laptopcheck.png" alt="LaptopCheck">
+    <div><strong>LaptopCheck</strong><span>免安装验机 · 清灰前后对比</span></div>
+  </div>
+  <div class="top-actions">
+    <span id="adminBadge" class="badge">权限读取中</span>
+    <span id="version" class="muted"></span>
+    <button id="openDataBtn" class="ghost small">数据目录</button>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="column left">
+    <section class="card device-card">
+      <div class="card-head"><h2>本机配置</h2><button id="refreshBtn" class="ghost small">刷新</button></div>
+      <div id="deviceInfo" class="device-info">正在读取设备…</div>
+      <div class="tool-row">
+        <button class="tool-btn" data-tool="aida64"><b>AIDA64</b><span>硬件信息</span></button>
+        <button class="tool-btn" data-tool="cpuz"><b>CPU-Z</b><span>处理器检测</span></button>
+        <button class="tool-btn" data-tool="furmark"><b>甜甜圈</b><span>FurMark 烤机</span></button>
+      </div>
+    </section>
+
+    <section class="card run-card">
+      <div class="card-head"><h2>一键验机</h2><span id="runState" class="badge idle">待机</span></div>
+      <p class="hint">CPU-Z 单核 / 多核各 3 轮取平均，随后 FurMark 单烤；HWiNFO 在后台记录温度与功耗。</p>
+      <div class="settings-row">
+        <label>烤机时长
+          <select id="durationSelect">
+            <option value="60">1 分钟</option>
+            <option value="180">3 分钟</option>
+            <option value="300">5 分钟</option>
+          </select>
+        </label>
+        <label>烤机分辨率
+          <select id="resolutionSelect">
+            <option value="1080p">1920×1080</option>
+            <option value="720p">1280×720</option>
+          </select>
+        </label>
+        <label>测试类型
+          <select id="kindSelect">
+            <option value="before">清灰前</option>
+            <option value="after">清灰后复测</option>
+          </select>
+        </label>
+      </div>
+      <label id="baselineWrap" class="baseline" hidden>对比基线
+        <select id="baselineSelect"></select>
+      </label>
+      <button id="startBtn" class="primary big">开始验机</button>
+      <div id="progressBox" class="progress-box" hidden>
+        <div class="progress-head"><b id="stepText">准备中</b><span id="elapsedText">00:00</span></div>
+        <progress id="progress" max="100" value="0"></progress>
+        <div class="telemetry">
+          <span>CPU <b id="cpuTemp">—</b>℃</span>
+          <span>GPU <b id="gpuTemp">—</b>℃</span>
+          <span>FPS <b id="fps">—</b></span>
+          <span>剩余 <b id="remain">—</b></span>
+        </div>
+        <button id="cancelBtn" class="danger">紧急停止</button>
+      </div>
+    </section>
+
+    <section class="card records-card">
+      <div class="card-head"><h2>测试记录</h2><button id="openDataBtn2" class="ghost small">打开目录</button></div>
+      <div id="recordList" class="record-list"><p class="empty">还没有测试记录。</p></div>
+    </section>
+  </section>
+
+  <section class="column right">
+    <section class="card result-card">
+      <div class="card-head"><h2>本次结果</h2><span id="resultBadge" class="badge">未测试</span></div>
+      <div id="resultSummary" class="result-grid"><p class="empty">完成一次测试后显示实测数据。</p></div>
+      <div class="actions">
+        <button id="reportBtn" class="primary" disabled>生成对比表</button>
+        <button id="exportPngBtn" class="ghost" disabled>导出 PNG</button>
+        <button id="exportXlsxBtn" class="ghost" disabled>导出 Excel</button>
+      </div>
+    </section>
+
+    <section class="card preview-card">
+      <div class="card-head"><h2>手机对比表</h2><span id="previewMeta" class="muted"></span></div>
+      <div id="previewEmpty" class="empty">完成清灰前、清灰后两次测试后，生成一张可直接发到手机的表格。</div>
+      <img id="previewImg" alt="验机对比表" hidden>
+    </section>
+  </section>
+</main>
+
+<dialog id="prepareDialog">
+  <form method="dialog">
+    <h2>开始前确认</h2>
+    <p id="powerStatus" class="hint">正在读取供电状态…</p>
+    <label class="check"><input id="powerConfirm" type="checkbox"> 电源适配器已插好</label>
+    <label class="check"><input id="modeConfirm" type="checkbox"> 已手动设置性能 / 狂暴 / 野兽模式</label>
+    <label class="check"><input id="loadConfirm" type="checkbox"> 已知晓将运行 CPU / GPU 高负载测试</label>
+    <div class="dialog-note">
+      <b>本次参数</b>
+      <span id="prepareSummary">CPU-Z 3 轮 → FurMark 60 秒</span>
+      <span id="prepareBaseline"></span>
+    </div>
+    <div class="dialog-actions">
+      <button id="cleanupOpenBtn" type="button" class="ghost">清理后台（可选）</button>
+      <button value="cancel" class="ghost">取消</button>
+      <button id="confirmStartBtn" type="button" class="primary" disabled>确认并开始</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cleanupDialog">
+  <h2>后台程序</h2>
+  <p class="hint">只正常关闭窗口，不强制结束进程。系统、驱动、安全软件和测试工具会跳过。</p>
+  <div id="cleanupLoad" class="hint"></div>
+  <div id="cleanupList" class="cleanup-list"></div>
+  <div class="dialog-actions">
+    <button id="cleanupCloseBtn" class="ghost">关闭</button>
+    <button id="cleanupApplyBtn" class="primary">关闭选中程序</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
